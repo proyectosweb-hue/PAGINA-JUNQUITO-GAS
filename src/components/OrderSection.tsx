@@ -326,16 +326,16 @@ const tankHints: Record<string, string> = {
 
 function FormBlock({ n, title, hint, children }: {n: number;title: string;hint?: string;children: React.ReactNode;}) {
   return (
-    <fieldset className="space-y-5">
-      <legend className="flex items-center gap-3 mb-5">
+    <fieldset className="space-y-4 sm:space-y-5">
+      <legend className="flex items-start sm:items-center gap-3 mb-4 sm:mb-5">
         <span
           className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black flex-shrink-0"
           style={{ backgroundColor: '#FCEE02', color: '#251F1F' }}>
           {n}
         </span>
         <span>
-          <span className="block text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{title}</span>
-          {hint && <span className="block text-sm" style={{ color: 'var(--text-muted)' }}>{hint}</span>}
+          <span className="block text-[17px] leading-snug sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{title}</span>
+          {hint && <span className="block text-[13px] sm:text-sm mt-0.5" style={{ color: 'var(--text-muted)' }}>{hint}</span>}
         </span>
       </legend>
       {children}
@@ -1016,7 +1016,7 @@ export function OrderSection() {
   };
   // --- Render ---
   const renderStepIndicator = () =>
-  <div className="flex items-center justify-center mb-10 gap-2 sm:gap-4">
+  <div className="flex items-center justify-center mb-7 sm:mb-10 gap-2 sm:gap-4">
       {[
     {
       num: 1,
@@ -1071,6 +1071,33 @@ export function OrderSection() {
     )}
     </div>;
 
+  const renderMobileSummary = () => {
+    const loc = [tankFormData.sector, tankFormData.municipio].filter(Boolean).join(', ');
+    const name = [tankFormData.nombre, tankFormData.apellido].filter(Boolean).join(' ');
+    const missing = !selectedSize ? 'Elige el tamaño de tu tanque.' :
+    !name || !tankFormData.telefono || !tankFormData.email ? 'Completa tus datos para continuar.' :
+    !tankFormData.provincia || !tankFormData.municipio || !tankFormData.sector || !tankFormData.calle ? 'Indica dónde lo instalamos.' :
+    null;
+    const item = (label: string, value: string) =>
+    <div className="min-w-0">
+        <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: '#6B5E57' }}>{label}</p>
+        <p className="text-sm font-black truncate" style={{ color: value ? '#251F1F' : '#9A8F88' }}>{value || 'Pendiente'}</p>
+      </div>;
+    return (
+      <div className="lg:hidden rounded-2xl border p-4 flex gap-4 items-center" style={{ backgroundColor: '#FFF7DF', borderColor: '#F3E2B3' }}>
+        <img src="/dispensador-glp.webp" alt="" width={300} height={450} loading="lazy" className="h-28 w-auto flex-shrink-0" aria-hidden="true" />
+        <div className="min-w-0 flex-1 space-y-2">
+          <p className="text-lg font-black leading-none" style={{ color: '#251F1F' }}>Tu solicitud</p>
+          {item('Tanque', selectedSize ? `${Number(selectedSize).toLocaleString('en-US')} galones` : '')}
+          {item('A nombre de', name)}
+          {item('Entrega en', loc)}
+          <p className={`text-xs ${missing ? 'italic' : 'font-semibold'}`} style={{ color: missing ? '#4A403B' : '#166534' }}>
+            {missing || 'Todo listo. Pulsa “Siguiente paso”.'}
+          </p>
+        </div>
+      </div>);
+
+  };
   const renderSummary = () => {
     const loc = [tankFormData.sector, tankFormData.municipio, tankFormData.provincia].filter(Boolean).join(', ');
     const name = [tankFormData.nombre, tankFormData.apellido].filter(Boolean).join(' ');
@@ -1117,16 +1144,16 @@ export function OrderSection() {
 
   };
   const renderTankForm = () =>
-  <form onSubmit={handleTankSubmit} className="space-y-10">
+  <form onSubmit={handleTankSubmit} className="space-y-7 sm:space-y-10">
       {/* 1. Tanque */}
       <FormBlock n={1} title="Elige el tamaño de tu tanque" hint="60–120 galones para casas · 250–1,000 para negocios y operaciones">
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3">
           {tankSizes.map((tank, i) => {
           const active = selectedSize === tank.size;
           return (
             <label
               key={tank.size}
-              className={`cursor-pointer relative px-3 py-5 border-2 transition-all duration-200 flex flex-col items-center justify-center gap-0.5 rounded-xl hover:border-[#FB900D] text-center ${i === tankSizes.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
+              className={`cursor-pointer relative px-2 py-3.5 sm:px-3 sm:py-5 border-2 transition-all duration-200 flex flex-col items-center justify-center gap-0.5 rounded-xl hover:border-[#FB900D] text-center ${i === tankSizes.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
               style={{
                 backgroundColor: active ? 'rgba(251,144,13,0.10)' : 'var(--card-bg)',
                 borderColor: active ? '#FB900D' : 'var(--border-color-strong)'
@@ -1141,7 +1168,7 @@ export function OrderSection() {
                 className="sr-only"
                 required />
               
-                <span className="text-3xl font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>
+                <span className="text-[26px] leading-none sm:text-3xl font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>
                   {Number(tank.size).toLocaleString('en-US')}
                 </span>
                 <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
@@ -1150,7 +1177,7 @@ export function OrderSection() {
                 <span className="mt-1 text-xs font-semibold" style={{ color: active ? '#EA580C' : 'var(--text-secondary)' }}>
                   {tankHints[tank.size]}
                 </span>
-                {active && <CheckCircle className="absolute top-2 right-2 w-5 h-5 text-[#FB900D]" />}
+                {active && <CheckCircle className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-4 h-4 sm:w-5 sm:h-5 text-[#FB900D]" />}
               </label>);
 
         })}
@@ -1161,7 +1188,7 @@ export function OrderSection() {
 
       {/* 2. Datos */}
       <FormBlock n={2} title="Tus datos" hint="Para confirmar tu solicitud y coordinar la instalación.">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-2 gap-3 sm:gap-5">
           <div>
             <label htmlFor="nombre" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Nombre *</label>
             <input type="text" id="nombre" autoComplete="given-name" value={tankFormData.nombre} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="Su nombre" />
@@ -1170,11 +1197,11 @@ export function OrderSection() {
             <label htmlFor="apellido" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Apellido *</label>
             <input type="text" id="apellido" autoComplete="family-name" value={tankFormData.apellido} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="Su apellido" />
           </div>
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <label htmlFor="telefono" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Teléfono / WhatsApp *</label>
             <input type="tel" id="telefono" autoComplete="tel" inputMode="tel" value={tankFormData.telefono} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="(809) 000-0000" />
           </div>
-          <div>
+          <div className="col-span-2 md:col-span-1">
             <label htmlFor="email" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Correo electrónico *</label>
             <input type="email" id="email" autoComplete="email" value={tankFormData.email} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="correo@ejemplo.com" />
           </div>
@@ -1185,7 +1212,7 @@ export function OrderSection() {
 
       {/* 3. Ubicación */}
       <FormBlock n={3} title="¿Dónde lo instalamos?" hint="Entregamos en toda la República Dominicana.">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           <div>
             <label htmlFor="provincia" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Provincia *</label>
             <div className="relative">
@@ -1273,9 +1300,11 @@ export function OrderSection() {
         </div>
       </FormBlock>
 
+      {renderMobileSummary()}
+
       {/* Enviar */}
-      <div className="pt-6 border-t flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4" style={{ borderColor: 'var(--border-color)' }}>
-        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+      <div className="pt-5 sm:pt-6 border-t flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4" style={{ borderColor: 'var(--border-color)' }}>
+        <p className="text-[13px] sm:text-sm text-center sm:text-left" style={{ color: 'var(--text-muted)' }}>
           Al continuar recibimos tu solicitud. Si eres empresa, en el siguiente paso puedes pedir crédito.
         </p>
         <button
@@ -1790,7 +1819,7 @@ export function OrderSection() {
       {/* Encabezado oscuro */}
       <div className="relative pt-20 sm:pt-28 text-white overflow-hidden" style={{ backgroundColor: 'var(--panel-dark)' }}>
         <BlurBg src="/despacho-glp.webp" position="50% 40%" />
-        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl pt-8 sm:pt-10 pb-28 sm:pb-32">
+        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl pt-5 sm:pt-10 pb-24 sm:pb-32">
           <button
             onClick={() => {
               navigate('/');
@@ -1801,33 +1830,34 @@ export function OrderSection() {
             <ArrowLeft className="w-4 h-4" />
             Volver al inicio
           </button>
-          <span className="mt-8 flex items-center gap-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/80">
+          <span className="mt-6 sm:mt-8 hidden sm:flex items-center gap-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/80">
             <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: YELLOW }} />
             Tanques de GLP y crédito comercial
           </span>
-          <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
+          <h1 className="mt-4 sm:mt-5 text-[2.1rem] sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
             Solicitar <span style={{ color: YELLOW }}>servicio</span>
           </h1>
-          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-white/75">
-            Elige el tamaño de tu tanque y déjanos tus datos. Si eres empresa, en el siguiente paso puedes
-            solicitar crédito comercial.
+          <p className="mt-3 sm:mt-5 max-w-2xl text-[15px] sm:text-lg leading-relaxed text-white/75">
+            <span className="sm:hidden">Elige tu tanque y déjanos tus datos. Te contactamos para la instalación.</span>
+            <span className="hidden sm:inline">Elige el tamaño de tu tanque y déjanos tus datos. Si eres empresa, en el siguiente paso puedes
+            solicitar crédito comercial.</span>
           </p>
           <a
             href={waLink('Hola Junquito Gas, quiero pedir GLP o gasoil a domicilio.')}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-white/90 underline underline-offset-4 decoration-[#25D366] decoration-2 transition-opacity hover:opacity-80">
+            className="mt-4 sm:mt-6 inline-flex items-start sm:items-center gap-2 text-[13px] sm:text-sm font-bold text-white/90 underline underline-offset-4 decoration-[#25D366] decoration-2 transition-opacity hover:opacity-80">
             
-            <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
-            ¿Solo necesitas GLP o gasoil a domicilio? Pídelo por WhatsApp
+            <WhatsAppIcon className="w-4 h-4 mt-0.5 sm:mt-0 flex-shrink-0 text-[#25D366]" />
+            <span><span className="hidden sm:inline">¿Solo necesitas GLP o gasoil a domicilio? </span><span className="sm:hidden">¿Solo GLP o gasoil? </span>Pídelo por WhatsApp</span>
           </a>
         </div>
       </div>
 
-      <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-screen-2xl -mt-20 pb-20 sm:pb-24 relative z-10">
+      <div className="container mx-auto px-3 sm:px-6 md:px-12 max-w-screen-2xl -mt-16 sm:-mt-20 pb-16 sm:pb-24 relative z-10">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
         <div
-          className="p-6 sm:p-10 md:p-12 border relative shadow-xl transition-colors duration-300 rounded-2xl overflow-hidden"
+          className="px-4 pt-6 pb-6 sm:p-10 md:p-12 border relative shadow-xl transition-colors duration-300 rounded-2xl overflow-hidden"
           style={{
             backgroundColor: 'var(--card-bg)',
             borderColor: 'var(--border-color)'

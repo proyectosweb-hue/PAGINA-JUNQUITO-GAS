@@ -1,4 +1,5 @@
 import React from 'react'
+import { useLocation } from 'react-router-dom'
 
 const WA_PATH =
   'M16.04 3C9.4 3 4 8.36 4 14.96c0 2.3.66 4.45 1.8 6.27L4 29l7.97-1.75a12.1 12.1 0 0 0 4.07.7C22.67 27.95 28 22.6 28 16S22.67 3 16.04 3Zm0 22.83c-1.3 0-2.58-.24-3.78-.7l-.27-.1-4.73 1.04 1.06-4.58-.18-.29a9.85 9.85 0 0 1-1.6-5.24c0-5.42 4.5-9.83 9.5-9.83 5.46 0 9.9 4.41 9.9 9.83 0 5.47-4.44 9.87-9.9 9.87Zm5.44-7.36c-.3-.15-1.76-.86-2.03-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.78-1.49-1.75-1.66-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.57-.48-.5-.67-.5h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.01-1.04 2.47 0 1.45 1.06 2.86 1.21 3.06.15.2 2.09 3.18 5.07 4.46.71.3 1.26.48 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z'
@@ -17,6 +18,8 @@ export function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) 
 }
 
 export function WhatsAppButton() {
+  const { pathname } = useLocation()
+  const hideOnMobile = pathname === '/solicitar'
   return (
     <a
       href={WA_URL}
@@ -24,7 +27,7 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
       title="Escríbenos por WhatsApp"
-      className="group fixed z-40 bottom-5 right-5 sm:bottom-6 sm:right-6 flex items-center gap-3 rounded-full text-white shadow-xl transition-transform duration-200 hover:-translate-y-0.5"
+      className={`group fixed z-40 bottom-5 right-5 sm:bottom-6 sm:right-6 ${hideOnMobile ? 'hidden lg:flex' : 'flex'} items-center gap-3 rounded-full text-white shadow-xl transition-transform duration-200 hover:-translate-y-0.5`}
       style={{ backgroundColor: '#25D366', boxShadow: '0 14px 30px -10px rgba(37,211,102,0.7)' }}
     >
       <span className="w-14 h-14 flex items-center justify-center">
