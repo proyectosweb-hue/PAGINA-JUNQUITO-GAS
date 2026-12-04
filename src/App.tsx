@@ -15,6 +15,7 @@ import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { PAGES } from './seo';
 import { DeliveryBar, DeliverySection } from './components/DeliverySection';
+import { CreditBanner } from './components/CreditBanner';
 import { SolicitarPage } from './pages/SolicitarPage';
 import { ContactoPage } from './pages/ContactoPage';
 import { Sun, Moon, Menu, X, ArrowRight } from 'lucide-react';
@@ -311,6 +312,10 @@ function HomePage() {
 
       <section id="domicilio">
         <DeliverySection />
+      </section>
+
+      <section id="credito">
+        <CreditBanner />
       </section>
 
       <StatsGrid />
