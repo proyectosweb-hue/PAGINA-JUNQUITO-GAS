@@ -79,14 +79,24 @@ export function StationsSection() {
             accent="estaciones"
             description="Encuentra la estación más cercana a ti. Estamos estratégicamente ubicados para brindarte el mejor servicio."
             aside={
-            <img
-              src="/despacho-glp.webp"
-              alt="Despachador de Junquito Gas llenando GLP a un vehículo"
-              width={900}
-              height={900}
-              loading="lazy"
-              className="w-full max-w-sm lg:w-[300px] aspect-[4/3] lg:aspect-square object-cover object-[50%_35%] rounded-2xl" />
-
+            <div className="grid grid-cols-2 gap-3 w-full max-w-md lg:w-[440px]">
+                <img
+                src="/estacion-burende.webp"
+                alt="Estación Burende Gas de Junquito Gas"
+                width={635}
+                height={800}
+                loading="lazy"
+                className="w-full aspect-[4/5] object-cover rounded-2xl" />
+              
+                <img
+                src="/despacho-glp.webp"
+                alt="Despachador de Junquito Gas llenando GLP a un vehículo"
+                width={900}
+                height={900}
+                loading="lazy"
+                className="w-full aspect-[4/5] object-cover object-[45%_40%] rounded-2xl" />
+              
+              </div>
             } />
           
         </AnimateOnScroll>

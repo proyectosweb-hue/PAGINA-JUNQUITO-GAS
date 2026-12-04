@@ -33,7 +33,7 @@ const offers = [
   key: 'operacion',
   icon: Truck,
   color: DARK,
-  image: '',
+  image: '/camion-glp.webp',
   product: 'Gasoil y GLP',
   title: 'Para tu operación',
   text: 'Flotas, plantas eléctricas, maquinaria, construcción y fincas: llevamos el combustible hasta donde trabajas.',
@@ -79,7 +79,7 @@ export function DeliverySection() {
                 className="relative h-44 sm:h-52 overflow-hidden"
                 style={{ backgroundColor: o.color === DARK ? 'var(--panel-dark)' : o.color }}>
                   {o.image ?
-                <img src={o.image} alt={o.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" /> :
+                <img src={o.image} alt={`${o.title}: camión cisterna de Junquito Gas`} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[60%_55%]" /> :
 
                 <>
                       <o.icon
