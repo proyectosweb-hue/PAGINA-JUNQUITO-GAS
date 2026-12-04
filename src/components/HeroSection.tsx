@@ -153,10 +153,15 @@ export function HeroSection() {
               </h1>
 
               <p className="text-base sm:text-xl leading-relaxed text-white/85 mb-7 sm:mb-9">
-                <strong className="text-white">GLP, gasolina y gasoil</strong> para hogares, vehículos y negocios
-                <span className="hidden sm:inline">, con suministro confiable, seguridad y un
-                excelente servicio en nuestras estaciones de República Dominicana</span>
-                <span className="sm:hidden">, con entrega en todo el país</span>.
+                <span className="hidden sm:inline">
+                  Ofrecemos <strong className="text-white">GLP, gasolina y gasoil</strong> de alta calidad para hogares,
+                  vehículos y negocios, con suministro confiable, seguridad y un excelente servicio en nuestras estaciones
+                  de República Dominicana.
+                </span>
+                <span className="sm:hidden">
+                  <strong className="text-white">GLP, gasolina y gasoil</strong> para hogares, vehículos y negocios, con
+                  entrega en todo el país.
+                </span>
               </p>
 
               <div className="grid grid-cols-2 sm:flex sm:flex-row gap-3 sm:gap-4">
