@@ -77,7 +77,17 @@ export function StationsSection() {
             kicker={`${stations.length} ubicaciones`}
             title="Nuestras"
             accent="estaciones"
-            description="Encuentra la estación más cercana a ti. Estamos estratégicamente ubicados para brindarte el mejor servicio." />
+            description="Encuentra la estación más cercana a ti. Estamos estratégicamente ubicados para brindarte el mejor servicio."
+            aside={
+            <img
+              src="/despacho-glp.webp"
+              alt="Despachador de Junquito Gas llenando GLP a un vehículo"
+              width={900}
+              height={900}
+              loading="lazy"
+              className="w-full max-w-sm lg:w-[300px] aspect-[4/3] lg:aspect-square object-cover object-[50%_35%] rounded-2xl" />
+
+            } />
           
         </AnimateOnScroll>
 
