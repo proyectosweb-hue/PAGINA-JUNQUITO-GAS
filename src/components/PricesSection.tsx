@@ -17,7 +17,7 @@ import { DARK, RED, YELLOW } from './brand';
 // ║     trend:  1 = subió | -1 = bajó | 0 = igual              ║
 // ║     change: el monto en pesos del cambio (0 si igual)      ║
 // ╚══════════════════════════════════════════════════════════╝
-export const VIGENCIA = '28 Nov – 4 Dic 2026';
+export const VIGENCIA = '5 – 11 Dic 2026';
 
 const prices = [
 { name: 'Gas Licuado (GLP)', price: '135.20', trend: 0, change: '0.00' },
