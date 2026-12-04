@@ -12,6 +12,7 @@ import {
 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
+import { SectorSearch } from './SectorSearch';
 import { Droplets, MapPin, User, Info, Phone } from 'lucide-react';
 import { YELLOW, BlurBg } from './brand';
 import { waLink, WhatsAppIcon } from './WhatsAppButton';
@@ -1071,7 +1072,7 @@ export function OrderSection() {
     </div>;
 
   const renderSummary = () => {
-    const loc = [tankFormData.municipio, tankFormData.provincia].filter(Boolean).join(', ');
+    const loc = [tankFormData.sector, tankFormData.municipio, tankFormData.provincia].filter(Boolean).join(', ');
     const name = [tankFormData.nombre, tankFormData.apellido].filter(Boolean).join(' ');
     const missing = !selectedSize ? 'Elige el tamaño de tu tanque.' :
     !name || !tankFormData.telefono || !tankFormData.email ? 'Completa tus datos para continuar.' :
@@ -1219,7 +1220,13 @@ export function OrderSection() {
           </div>
           <div>
             <label htmlFor="sector" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Sector o barrio *</label>
-            <input type="text" id="sector" value={tankFormData.sector} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="Ej.: Los Jardines" />
+            <SectorSearch
+              value={tankFormData.sector}
+              onChange={(v) => setTankFormData((prev) => withDir({ ...prev, sector: v }))}
+              municipio={tankFormData.municipio}
+              provincia={tankFormData.provincia}
+              inputClass={inputClass}
+              inputStyle={inputStyle} />
           </div>
           <div>
             <label htmlFor="calle" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Calle y número *</label>
