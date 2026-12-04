@@ -41,7 +41,7 @@ export function ContactoPage() {
 
         <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10">
           <AnimateOnScroll className="mb-12 sm:mb-16 max-w-3xl">
-            <h2
+            <h1
               className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tighter mb-6 transition-colors duration-300"
               style={{
                 color: 'var(--text-primary)'
@@ -50,7 +50,7 @@ export function ContactoPage() {
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FCEE02] to-[#FB900D]">
                 Contáctanos
               </span>
-            </h2>
+            </h1>
             <p
               className="text-lg sm:text-xl border-l-4 border-[#FCEE02] pl-4 sm:pl-6 transition-colors duration-300"
               style={{

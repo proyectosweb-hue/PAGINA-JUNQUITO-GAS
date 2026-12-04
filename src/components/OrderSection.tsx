@@ -1851,7 +1851,7 @@ export function OrderSection() {
       
       <div className="container mx-auto px-6 md:px-12 relative z-10">
         <div className="mb-12 text-center max-w-3xl mx-auto">
-          <h2
+          <h1
             className="text-5xl md:text-6xl font-black uppercase tracking-tighter mb-6"
             style={{
               color: 'var(--text-primary)'
@@ -1861,7 +1861,7 @@ export function OrderSection() {
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FB900D] to-[#EC2424]">
               Servicio
             </span>
-          </h2>
+          </h1>
           {renderStepIndicator()}
         </div>
 

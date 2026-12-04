@@ -13,6 +13,7 @@ import { PricesSection } from './components/PricesSection';
 import { StationsSection } from './components/StationsSection';
 import { CareersSection } from './components/CareersSection';
 import { Footer } from './components/Footer';
+import { WhatsAppButton } from './components/WhatsAppButton';
 import { SolicitarPage } from './pages/SolicitarPage';
 import { ContactoPage } from './pages/ContactoPage';
 import { Sun, Moon, Menu, X, ArrowRight } from 'lucide-react';
@@ -310,9 +311,25 @@ function HomePage() {
     </main>);
 
 }
+const TITLES: Record<string, string> = {
+  '/': 'Junquito Gas | GLP, gasolina y gasoil en República Dominicana',
+  '/solicitar': 'Solicitar servicio | Junquito Gas',
+  '/contacto': 'Contacto | Junquito Gas'
+};
+
+// Título de la pestaña según la página
+function PageTitle() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = TITLES[pathname] ?? TITLES['/'];
+  }, [pathname]);
+  return null;
+}
+
 export function App() {
   return (
     <BrowserRouter>
+      <PageTitle />
       <div className="min-h-screen font-sans selection:bg-[#FCEE02] selection:text-[#251F1F] transition-colors duration-300 bg-[var(--bg-primary)]">
         <Navbar />
         <Routes>
@@ -320,6 +337,7 @@ export function App() {
           <Route path="/solicitar" element={<SolicitarPage />} />
           <Route path="/contacto" element={<ContactoPage />} />
         </Routes>
+        <WhatsAppButton />
       </div>
     </BrowserRouter>);
 
