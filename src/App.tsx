@@ -15,7 +15,7 @@ import { CareersSection } from './components/CareersSection';
 import { Footer } from './components/Footer';
 import { SolicitarPage } from './pages/SolicitarPage';
 import { ContactoPage } from './pages/ContactoPage';
-import { Sun, Moon, Menu, X } from 'lucide-react';
+import { Sun, Moon, Menu, X, ArrowRight } from 'lucide-react';
 const scrollNavItems = [
 {
   label: 'Nosotros',
@@ -125,7 +125,7 @@ function Navbar() {
           backgroundColor: 'var(--bg-nav)'
         }}>
         
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 h-20 sm:h-28 flex items-center justify-between">
+        <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-screen-2xl h-20 sm:h-28 flex items-center justify-between">
           <div
             className="flex items-center cursor-pointer"
             onClick={() => {
@@ -138,17 +138,28 @@ function Navbar() {
               alt="Junquito Gas"
               width={600}
               height={320}
-              className="h-14 sm:h-20 w-auto object-contain drop-shadow-md" />
+              className="h-12 sm:h-16 w-auto object-contain" />
+            <span className="hidden sm:block w-px h-10 mx-4 bg-gray-300 dark:bg-gray-600" />
+            <span
+              className="hidden sm:block text-2xl xl:text-3xl font-black tracking-tight whitespace-nowrap"
+              style={{ color: 'var(--text-primary)' }}>
+              Junquito{' '}
+              <span
+                className="text-transparent bg-clip-text"
+                style={{ backgroundImage: 'linear-gradient(90deg, #F59E0B, #EA580C)' }}>
+                Gas
+              </span>
+            </span>
             
           </div>
 
           {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden xl:flex items-center gap-2">
             {scrollNavItems.map((item) =>
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className="text-sm font-bold uppercase tracking-widest hover:text-[#FCEE02] transition-colors relative group px-4 py-2 border-2 border-transparent hover:border-[#FCEE02] rounded-lg"
+              className="text-sm font-bold uppercase tracking-widest hover:text-[#FCEE02] transition-colors relative group px-3 py-2 border-2 border-transparent hover:border-[#FCEE02] rounded-lg"
               style={{
                 color: 'var(--text-primary)'
               }}>
@@ -160,7 +171,7 @@ function Navbar() {
             <button
               key={item.route}
               onClick={() => goToRoute(item.route)}
-              className="text-sm font-bold uppercase tracking-widest hover:text-[#FCEE02] transition-colors relative group px-4 py-2 border-2 border-transparent hover:border-[#FCEE02] rounded-lg"
+              className="text-sm font-bold uppercase tracking-widest hover:text-[#FCEE02] transition-colors relative group px-3 py-2 border-2 border-transparent hover:border-[#FCEE02] rounded-lg"
               style={{
                 color: 'var(--text-primary)'
               }}>
@@ -185,18 +196,19 @@ function Navbar() {
 
             <button
               onClick={() => goToRoute('/solicitar')}
-              className="hidden md:block px-6 lg:px-8 py-3 text-white font-black uppercase text-sm tracking-wider rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
+              className="hidden md:inline-flex items-center gap-2 px-6 py-3 text-white font-black uppercase text-sm tracking-wider rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
               style={{
-                backgroundImage: 'linear-gradient(135deg, #F59E0B, #EA580C)',
-                boxShadow: '0 12px 24px -12px rgba(234,88,12,0.7)'
+                backgroundColor: '#EC2424',
+                boxShadow: '0 12px 24px -12px rgba(236,36,36,0.8)'
               }}>
               
-              Solicitar
+              Solicitar servicio
+              <ArrowRight className="w-4 h-4" />
             </button>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg transition-colors"
+              className="xl:hidden p-2 rounded-lg transition-colors"
               style={{
                 color: 'var(--text-primary)'
               }}
@@ -214,7 +226,7 @@ function Navbar() {
 
       {/* MOBILE MENU OVERLAY */}
       <div
-        className={`fixed inset-0 z-40 lg:hidden transition-all duration-300 ${mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
+        className={`fixed inset-0 z-40 xl:hidden transition-all duration-300 ${mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
         
         <div
           className="absolute inset-0 bg-black/50 backdrop-blur-sm"
@@ -256,7 +268,7 @@ function Navbar() {
               onClick={() => goToRoute('/solicitar')}
               className="w-full mt-6 px-6 py-4 text-white font-black uppercase tracking-wider text-center rounded-xl"
               style={{
-                backgroundImage: 'linear-gradient(135deg, #F59E0B, #EA580C)',
+                backgroundColor: '#EC2424',
                 opacity: mobileMenuOpen ? 1 : 0,
                 transition: 'all 0.3s ease 0.4s'
               }}>

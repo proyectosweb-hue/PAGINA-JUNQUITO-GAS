@@ -1,306 +1,254 @@
-import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import {
-  ArrowRight,
-  Fuel,
-  Flame,
-  Droplets,
-  ArrowUpRight,
-  ArrowDownRight,
-} from 'lucide-react'
+import { ArrowRight, Cylinder, Car, Building2 } from 'lucide-react'
 import { fuels, VIGENCIA } from './PricesSection'
 
-function TrendBadge({ trend, change }: { trend: number; change: string }) {
-  const base = 'inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide whitespace-nowrap'
-  if (trend === 1)
-    return (
-      <span className={base} style={{ color: '#DC2626' }}>
-        <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.75} />
-        Sube {change}
-      </span>
-    )
-  if (trend === -1)
-    return (
-      <span className={base} style={{ color: '#16A34A' }}>
-        <ArrowDownRight className="w-3.5 h-3.5" strokeWidth={2.75} />
-        Baja {change}
-      </span>
-    )
+// Colores de la marca (los mismos de --color-* en index.css)
+const DARK = '#251F1F'
+const RED = '#EC2424'
+const YELLOW = '#FCEE02'
+const ORANGE = '#FB900D'
+
+const features = [
+  {
+    icon: Cylinder,
+    bg: ORANGE,
+    fg: '#FFFFFF',
+    title: 'GLP para hogares',
+    text: 'Energía segura, eficiente y confiable para tu hogar.',
+  },
+  {
+    icon: Car,
+    bg: RED,
+    fg: '#FFFFFF',
+    title: 'Combustibles para vehículos',
+    text: 'Gasolina y gasoil de alta calidad para un mejor desempeño.',
+  },
+  {
+    icon: Building2,
+    bg: YELLOW,
+    fg: DARK,
+    title: 'Soluciones para negocios',
+    text: 'Suministro de combustibles y GLP adaptado a las necesidades de tu empresa.',
+  },
+]
+
+function PriceRow({ label, sub, price, big }: { label: string; sub?: string; price: string; big?: boolean }) {
   return (
-    <span className={base} style={{ color: 'var(--text-muted)' }}>
-      Sin cambio
-    </span>
+    <div className="flex items-baseline justify-between gap-4">
+      <div className="min-w-0">
+        <span
+          className={big ? 'block text-xl xl:text-2xl font-black' : 'block text-base xl:text-lg font-semibold'}
+          style={{ color: 'var(--text-primary)' }}
+        >
+          {label}
+        </span>
+        {sub && (
+          <span className="hidden sm:block text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
+            {sub}
+          </span>
+        )}
+      </div>
+      <span className="whitespace-nowrap tabular-nums" style={{ color: 'var(--text-primary)' }}>
+        <span className="text-xs font-semibold mr-1.5" style={{ color: 'var(--text-muted)' }}>
+          RD$
+        </span>
+        <span className={big ? 'text-3xl xl:text-4xl font-black' : 'text-xl xl:text-2xl font-bold'}>{price}</span>
+      </span>
+    </div>
+  )
+}
+
+function GroupLabel({ color, children }: { color: string; children: string }) {
+  return (
+    <div className="flex items-center gap-3 mb-3">
+      <span className="w-1 h-4 rounded-full" style={{ backgroundColor: color }} />
+      <span
+        className="text-[11px] font-bold uppercase tracking-[0.18em]"
+        style={{ color: 'var(--text-muted)' }}
+      >
+        {children}
+      </span>
+      <span className="flex-1 h-px" style={{ backgroundColor: 'var(--border-color)' }} />
+    </div>
+  )
+}
+
+function PriceCard() {
+  const [glp, premium, regular, optimo, gasoilRegular] = fuels
+  return (
+    <div
+      className="w-full rounded-3xl overflow-hidden shadow-2xl"
+      style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)' }}
+    >
+      {/* Encabezado */}
+      <div className="relative px-6 xl:px-7 py-5" style={{ backgroundColor: DARK }}>
+        <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
+        <div className="flex items-center justify-between gap-4">
+          <span className="text-base sm:text-lg xl:text-xl font-black uppercase tracking-wide text-white whitespace-nowrap">
+            Precios de hoy
+          </span>
+          <span className="text-right text-xs leading-snug text-white/70">
+            Semana
+            <span className="block text-sm font-semibold text-white whitespace-nowrap">{VIGENCIA}</span>
+          </span>
+        </div>
+      </div>
+
+      <div className="px-6 xl:px-7 pt-5 pb-6 space-y-5">
+        {/* GLP destacado */}
+        <div
+          className="rounded-2xl px-5 py-4 border-l-4"
+          style={{ backgroundColor: 'rgba(251,144,13,0.08)', borderColor: ORANGE }}
+        >
+          <PriceRow label="GLP" sub="Gas licuado de petróleo" price={glp.price} big />
+        </div>
+
+        <div>
+          <GroupLabel color={RED}>Gasolina</GroupLabel>
+          <div className="space-y-3 pl-4 pr-5">
+            <PriceRow label="Premium" price={premium.price} />
+            <PriceRow label="Regular" price={regular.price} />
+          </div>
+        </div>
+
+        <div>
+          <GroupLabel color={DARK}>Gasoil</GroupLabel>
+          <div className="space-y-3 pl-4 pr-5">
+            <PriceRow label="Óptimo" price={optimo.price} />
+            <PriceRow label="Regular" price={gasoilRegular.price} />
+          </div>
+        </div>
+      </div>
+
+      <div
+        className="px-6 xl:px-7 py-3 text-xs flex items-center justify-between gap-3 border-t"
+        style={{ color: 'var(--text-muted)', borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-secondary)' }}
+      >
+        <span>Fuente: MICM · Precio por galón</span>
+        <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--text-secondary)' }}>
+          <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
+          Vigente
+        </span>
+      </div>
+    </div>
   )
 }
 
 export function HeroSection() {
-  const [loaded, setLoaded] = useState(false)
   const navigate = useNavigate()
 
-  useEffect(() => {
-    const timer = setTimeout(() => setLoaded(true), 100)
-    return () => clearTimeout(timer)
-  }, [])
-
   const scrollToSection = (id: string) => {
-    const element = document.getElementById(id)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
-    }
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const ease = 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
-  const rise = (delay: number) => ({
-    opacity: loaded ? 1 : 0,
-    transform: loaded ? 'translateY(0)' : 'translateY(24px)',
-    transition: `all 0.7s ${ease} ${delay}s`,
-  })
-
-  const products = [
-    { label: 'GLP', icon: Flame, solid: '#F59E0B' },
-    { label: 'Gasolina', icon: Fuel, solid: '#EA580C' },
-    { label: 'Gasoil', icon: Droplets, solid: '#0EA5E9' },
-  ]
-
-  const glp = fuels[0]
-  const liquids = fuels.slice(1)
-
   return (
-    <section
-      className="relative w-full overflow-hidden pt-12 pb-12 sm:pt-16 sm:pb-14 lg:pt-16 lg:pb-16 transition-colors duration-300"
-      style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
-    >
-      {/* Halos de color suaves de fondo */}
-      <div
-        className="absolute -top-24 -right-24 w-[28rem] h-[28rem] rounded-full blur-3xl pointer-events-none opacity-[0.18]"
-        style={{ backgroundImage: 'radial-gradient(circle, #F59E0B, transparent 70%)' }}
-      />
-      <div
-        className="absolute bottom-0 -left-20 w-96 h-96 rounded-full blur-3xl pointer-events-none opacity-[0.12]"
-        style={{ backgroundImage: 'radial-gradient(circle, #EA580C, transparent 70%)' }}
-      />
+    <>
+      <section className="relative w-full overflow-hidden" style={{ backgroundColor: DARK }}>
+        {/* Fondo en pantallas grandes: foto + franjas diagonales */}
+        <div className="hidden lg:block absolute inset-0" aria-hidden="true">
+          <img
+            src="/hero-estacion.webp"
+            alt=""
+            className="absolute inset-y-0 right-0 w-[62%] h-full object-cover object-[8%_50%]"
+          />
+          <div
+            className="absolute inset-0 [clip-path:polygon(44%_100%,55.5%_86%,54.5%_100%)] xl:[clip-path:polygon(36%_100%,48%_86%,46.5%_100%)]"
+            style={{ backgroundColor: ORANGE }}
+          />
+          <div
+            className="absolute inset-0 [clip-path:polygon(0_0,67%_0,53.2%_100%,0_100%)] xl:[clip-path:polygon(0_0,60%_0,45.2%_100%,0_100%)]"
+            style={{ backgroundColor: YELLOW }}
+          />
+          <div
+            className="absolute inset-0 [clip-path:polygon(0_0,64%_0,52%_100%,0_100%)] xl:[clip-path:polygon(0_0,57%_0,44%_100%,0_100%)]"
+            style={{ backgroundColor: DARK }}
+          />
+        </div>
 
-      <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 xl:gap-16 items-center">
-          {/* Columna de texto */}
-          <div className="lg:col-span-7">
-            {/* Tagline / badge */}
-            <span
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] mb-6 px-3 py-1.5 rounded-full"
-              style={{
-                ...rise(0.2),
-                color: '#EA580C',
-                backgroundColor: 'rgba(234,88,12,0.10)',
-              }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C] animate-pulse" />
-              Comercialización de combustibles
-            </span>
-
-            {/* Título */}
-            <h1
-              className="text-6xl sm:text-7xl xl:text-[5.5rem] font-black tracking-tight leading-[0.92] mb-6 sm:mb-8"
-              style={{ ...rise(0.35), color: 'var(--text-primary)' }}
-            >
-              Junquito{' '}
-              <span
-                className="text-transparent bg-clip-text"
-                style={{ backgroundImage: 'linear-gradient(90deg, #F59E0B, #EA580C)' }}
-              >
-                Gas
+        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl py-14 sm:py-16 lg:py-24 xl:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            {/* Texto */}
+            <div className="lg:max-w-[440px] xl:max-w-[500px] 2xl:max-w-[600px]">
+              <span className="flex items-center gap-4 mb-6 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/90">
+                <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: YELLOW }} />
+                Comercialización de combustibles
               </span>
-            </h1>
 
-            {/* Descripción */}
-            <p
-              className="text-lg sm:text-xl md:text-2xl max-w-2xl mb-9 sm:mb-10 font-medium leading-relaxed"
-              style={{ ...rise(0.5), color: 'var(--text-secondary)' }}
-            >
-              Ofrecemos{' '}
-              <strong style={{ color: 'var(--text-primary)' }}>GLP</strong> para
-              hogares, vehículos y negocios. Además, operamos bajo la marca{' '}
-              <strong style={{ color: 'var(--text-primary)' }}>NEXT</strong>,
-              ofreciendo{' '}
-              <strong style={{ color: 'var(--text-primary)' }}>
-                gasolina y gasoil
-              </strong>{' '}
-              de alta calidad. Nuestro compromiso es brindar combustibles
-              confiables, seguridad y un excelente servicio en nuestras estaciones
-              de República Dominicana.
-            </p>
+              <h1 className="text-5xl sm:text-6xl 2xl:text-[5.25rem] font-black tracking-tight leading-[1.02] text-white mb-6">
+                Energía que mueve <span style={{ color: YELLOW }}>tu día.</span>
+              </h1>
 
-            {/* Tags de productos */}
-            <div className="flex flex-wrap gap-3 mb-10 sm:mb-12" style={rise(0.65)}>
-              {products.map((product) => (
-                <span
-                  key={product.label}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider rounded-full"
-                  style={{
-                    color: product.solid,
-                    backgroundColor: `${product.solid}15`,
+              <p className="text-lg sm:text-xl leading-relaxed text-white/85 mb-9">
+                Ofrecemos <strong className="text-white">GLP, gasolina y gasoil</strong> de alta
+                calidad para hogares, vehículos y negocios, con suministro confiable, seguridad y un
+                excelente servicio en nuestras estaciones de República Dominicana.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-4">
+                <button
+                  onClick={() => {
+                    navigate('/solicitar')
+                    window.scrollTo(0, 0)
                   }}
+                  className="group inline-flex items-center justify-center gap-2 px-6 xl:px-7 py-4 rounded-xl text-white text-sm xl:text-base font-black uppercase tracking-wider whitespace-nowrap transition-transform duration-200 hover:-translate-y-0.5"
+                  style={{ backgroundColor: RED, boxShadow: '0 16px 32px -14px rgba(236,36,36,0.8)' }}
                 >
-                  <product.icon className="w-4 h-4" />
-                  {product.label}
-                </span>
-              ))}
-              <span
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-bold uppercase tracking-wider rounded-full"
-                style={{
-                  color: 'var(--text-secondary)',
-                  backgroundColor: 'var(--card-bg)',
-                  border: '1px solid var(--border-color)',
-                }}
-              >
-                <Fuel className="w-4 h-4" />
-                Estaciones NEXT
-              </span>
-            </div>
-
-            {/* Botones CTA */}
-            <div className="flex flex-col sm:flex-row gap-4" style={rise(0.8)}>
-              <button
-                onClick={() => {
-                  navigate('/solicitar')
-                  window.scrollTo(0, 0)
-                }}
-                className="group relative px-8 py-4 font-black uppercase tracking-wider text-white text-sm sm:text-base rounded-2xl transition-transform duration-300 hover:-translate-y-1"
-                style={{
-                  backgroundImage: 'linear-gradient(135deg, #F59E0B, #EA580C)',
-                  boxShadow: '0 16px 32px -14px rgba(234,88,12,0.7)',
-                }}
-              >
-                <span className="flex items-center justify-center gap-2">
                   Solicitar servicio
                   <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </span>
-              </button>
-
-              <button
-                onClick={() => scrollToSection('estaciones')}
-                className="px-8 py-4 font-bold uppercase tracking-wider text-sm sm:text-base rounded-2xl transition-colors duration-200"
-                style={{
-                  border: '2px solid var(--border-color)',
-                  color: 'var(--text-primary)',
-                  backgroundColor: 'var(--card-bg)',
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--text-primary)'
-                  e.currentTarget.style.color = 'var(--bg-primary)'
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--card-bg)'
-                  e.currentTarget.style.color = 'var(--text-primary)'
-                }}
-              >
-                Ver estaciones
-              </button>
+                </button>
+                <button
+                  onClick={() => scrollToSection('estaciones')}
+                  className="inline-flex items-center justify-center px-6 xl:px-7 py-4 rounded-xl text-white text-sm xl:text-base font-black uppercase tracking-wider whitespace-nowrap border-2 border-white/90 transition-colors duration-200 hover:bg-white hover:text-[#251F1F]"
+                >
+                  Ver estaciones
+                </button>
+              </div>
             </div>
-          </div>
 
-          {/* Columna derecha: precios de hoy (solo pantallas grandes) */}
-          <div className="hidden lg:block lg:col-span-5" style={rise(0.6)}>
-            <div
-              className="rounded-3xl p-7 xl:p-9 relative overflow-hidden"
-              style={{
-                backgroundColor: 'var(--card-bg)',
-                border: '1px solid var(--border-color)',
-                boxShadow: '0 30px 60px -30px rgba(234,88,12,0.55)',
-              }}
-            >
-              <div className="flex items-center justify-between gap-3 mb-6">
-                <span
-                  className="text-sm font-black uppercase tracking-wider"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  Precios de hoy
-                </span>
-                <span
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full"
-                  style={{
-                    color: 'var(--text-secondary)',
-                    backgroundColor: 'var(--bg-secondary)',
-                    border: '1px solid var(--border-color)',
-                  }}
-                >
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                  {VIGENCIA}
-                </span>
-              </div>
+            {/* Foto en celular */}
+            <img
+              src="/hero-estacion.webp"
+              alt="Estación Herradura Gas"
+              className="lg:hidden w-full h-56 sm:h-72 object-cover object-[40%_55%] rounded-2xl"
+            />
 
-              {/* GLP destacado */}
-              <div
-                className="rounded-2xl p-6 xl:p-7 mb-5 flex items-center justify-between relative overflow-hidden"
-                style={{ backgroundImage: `linear-gradient(135deg, ${glp.from}, ${glp.to})` }}
-              >
-                <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/15 blur-2xl pointer-events-none" />
-                <div className="flex items-center gap-3 relative z-10">
-                  <div className="p-2 rounded-xl bg-white/20">
-                    <Flame className="w-6 h-6 text-white" strokeWidth={2.25} />
-                  </div>
-                  <span className="text-sm font-bold uppercase tracking-wider text-white">
-                    {glp.name}
-                  </span>
-                </div>
-                <div className="text-right relative z-10">
-                  <span className="text-4xl xl:text-5xl font-black tabular-nums text-white">
-                    <span className="text-lg font-bold mr-1">RD$</span>
-                    {glp.price}
-                  </span>
-                </div>
-              </div>
-
-              {/* Resto de combustibles */}
-              <ul>
-                {liquids.map((fuel) => (
-                  <li
-                    key={fuel.name}
-                    className="flex items-center justify-between gap-4 py-4 border-b last:border-b-0"
-                    style={{ borderColor: 'var(--border-color)' }}
-                  >
-                    <span className="flex items-center gap-3">
-                      <span
-                        className="w-2.5 h-2.5 rounded-full flex-shrink-0"
-                        style={{ backgroundColor: fuel.solid }}
-                      />
-                      <span
-                        className="text-base font-semibold"
-                        style={{ color: 'var(--text-secondary)' }}
-                      >
-                        {fuel.name}
-                      </span>
-                    </span>
-                    <span className="flex flex-col items-end">
-                      <span
-                        className="text-xl xl:text-2xl font-black tabular-nums leading-tight"
-                        style={{ color: 'var(--text-primary)' }}
-                      >
-                        <span className="text-xs font-bold mr-1" style={{ color: fuel.solid }}>
-                          RD$
-                        </span>
-                        {fuel.price}
-                      </span>
-                      <TrendBadge trend={fuel.trend} change={fuel.change} />
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-              <button
-                onClick={() => scrollToSection('precios')}
-                className="mt-6 w-full flex items-center justify-center gap-2 px-5 py-4 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors duration-200"
-                style={{ color: '#EA580C', backgroundColor: 'rgba(234,88,12,0.10)' }}
-              >
-                Ver detalle de precios
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <p className="mt-3 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
-                Precios oficiales del MICM, por galón
-              </p>
+            {/* Tarjeta de precios */}
+            <div className="lg:justify-self-end w-full lg:max-w-[420px] xl:max-w-[460px]">
+              <PriceCard />
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Franja de servicios */}
+      <div style={{ backgroundColor: 'var(--bg-primary)' }}>
+        <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl py-10 sm:py-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0">
+            {features.map((f, i) => (
+              <div
+                key={f.title}
+                className={`flex items-start gap-5 ${i > 0 ? 'md:pl-8 md:border-l' : ''} ${i < 2 ? 'md:pr-8' : ''}`}
+                style={{ borderColor: 'var(--border-color)' }}
+              >
+                <span
+                  className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
+                  style={{ backgroundColor: f.bg }}
+                >
+                  <f.icon className="w-7 h-7" style={{ color: f.fg }} strokeWidth={2} />
+                </span>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-black mb-1.5" style={{ color: 'var(--text-primary)' }}>
+                    {f.title}
+                  </h3>
+                  <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {f.text}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
-    </section>
+    </>
   )
 }
