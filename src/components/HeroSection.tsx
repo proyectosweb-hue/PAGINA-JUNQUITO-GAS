@@ -112,7 +112,7 @@ function PriceCard() {
         </div>
 
         <div>
-          <GroupLabel color={DARK}>Gasoil</GroupLabel>
+          <GroupLabel color="var(--text-primary)">Gasoil</GroupLabel>
           <div className="space-y-3 pl-4 pr-5">
             <PriceRow label="Óptimo" price={optimo.price} />
             <PriceRow label="Regular" price={gasoilRegular.price} />

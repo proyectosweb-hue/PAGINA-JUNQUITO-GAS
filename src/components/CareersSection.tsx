@@ -9,6 +9,7 @@ import {
   MessageSquare } from
 'lucide-react';
 import { AnimateOnScroll } from './AnimateOnScroll';
+import { DARK, RED, YELLOW, SectionHeading } from './brand';
 const targetEmails = [
 'asistenciagestionhumana@grector.com',
 'gestionhumana@grector.com',
@@ -22,14 +23,14 @@ const positions = [
 'Chofer',
 'Otro'];
 
-const ACCENT = '#EA580C';
+const ACCENT = '#FB900D';
 const inputStyle = {
   backgroundColor: 'var(--input-bg)',
   borderColor: 'var(--border-color)',
   color: 'var(--text-primary)'
 };
 const inputClass =
-'w-full px-4 py-3 border focus:outline-none focus:border-[#EA580C] focus:ring-2 focus:ring-[#EA580C]/20 transition-all rounded-xl';
+'w-full px-4 py-3 border focus:outline-none focus:border-[#FB900D] focus:ring-2 focus:ring-[#FB900D]/25 transition-all rounded-xl';
 export function CareersSection() {
   const [formData, setFormData] = useState({
     nombre: '',
@@ -67,7 +68,7 @@ ${formData.mensaje}
     window.location.href = mailtoLink;
   };
   const labelClass =
-  'text-sm font-bold uppercase tracking-wider flex items-center gap-2';
+  'text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2';
   return (
     <section
       className="py-20 sm:py-28 transition-colors duration-300"
@@ -76,61 +77,45 @@ ${formData.mensaje}
       }}>
       
       <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
-        <AnimateOnScroll className="mb-14 max-w-3xl">
-          <span
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] mb-4 px-3 py-1.5 rounded-full"
-            style={{
-              color: ACCENT,
-              backgroundColor: 'rgba(234,88,12,0.10)'
-            }}>
-            
-            <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C] animate-pulse" />
-            Únete al equipo
-          </span>
-          <h2
-            className="text-5xl sm:text-6xl font-black tracking-tight mb-5"
-            style={{
-              color: 'var(--text-primary)'
-            }}>
-            
-            Trabaja con{' '}
-            <span
-              className="text-transparent bg-clip-text"
-              style={{
-                backgroundImage: 'linear-gradient(90deg, #F59E0B, #EA580C)'
-              }}>
-              
-              nosotros
-            </span>
-          </h2>
-          <p
-            className="text-lg sm:text-xl"
-            style={{
-              color: 'var(--text-secondary)'
-            }}>
-            
-            Únete a nuestro equipo. Buscamos talento comprometido con la
-            excelencia y el servicio. Envíanos tu CV y forma parte de la familia
-            Junquito Gas.
-          </p>
+        <AnimateOnScroll>
+          <SectionHeading
+            kicker="Únete al equipo"
+            title="Trabaja con"
+            accent="nosotros"
+            description="Buscamos talento comprometido con la excelencia y el servicio. Envíanos tu CV y forma parte de la familia Junquito Gas." />
+          
         </AnimateOnScroll>
 
-        <div className="max-w-3xl mx-auto">
-          <AnimateOnScroll direction="up">
+        <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-6 lg:gap-8 items-stretch">
+          <AnimateOnScroll direction="left" className="h-full">
+            <div className="h-full rounded-2xl overflow-hidden flex flex-col" style={{ backgroundColor: DARK }}>
+              <div className="relative flex-1 min-h-[320px]">
+                <img
+                  src="/equipo-junquito.webp"
+                  alt="Equipo de Junquito Gas en la estación Herradura Gas"
+                  width={1080}
+                  height={1350}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover object-[50%_60%]" />
+                
+              </div>
+              <div className="relative p-6 sm:p-7 text-white">
+                <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
+                <p className="text-xl sm:text-2xl font-black leading-tight">Forma parte de nuestra familia</p>
+                <p className="mt-2 text-sm text-white/70">
+                  Operadores, técnicos, choferes y personal administrativo en nuestras estaciones.
+                </p>
+              </div>
+            </div>
+          </AnimateOnScroll>
+
+          <AnimateOnScroll direction="up" className="h-full">
             <div
-              className="rounded-3xl p-7 sm:p-9 pl-8 sm:pl-10 relative overflow-hidden"
+              className="h-full rounded-2xl p-7 sm:p-9 border"
               style={{
                 backgroundColor: 'var(--card-bg)',
-                border: '1px solid var(--border-color)',
-                boxShadow: `0 16px 36px -22px ${ACCENT}`
+                borderColor: 'var(--border-color)'
               }}>
-              
-              {/* Barra de acento lateral */}
-              <div
-                className="absolute top-0 left-0 bottom-0 w-1.5"
-                style={{
-                  backgroundImage: 'linear-gradient(#F59E0B, #EA580C)'
-                }} />
               
 
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -285,11 +270,10 @@ ${formData.mensaje}
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-8 py-4 text-white font-black uppercase tracking-wider rounded-2xl flex items-center justify-center gap-3 group transition-transform duration-300 hover:-translate-y-1"
+                    className="w-full sm:w-auto px-8 py-4 text-white font-black uppercase tracking-wider rounded-xl flex items-center justify-center gap-3 group transition-transform duration-300 hover:-translate-y-0.5"
                     style={{
-                      backgroundImage:
-                      'linear-gradient(135deg, #F59E0B, #EA580C)',
-                      boxShadow: '0 16px 32px -14px rgba(234,88,12,0.7)'
+                      backgroundColor: RED,
+                      boxShadow: '0 16px 32px -14px rgba(236,36,36,0.8)'
                     }}>
                     
                     <FileText className="w-5 h-5" />

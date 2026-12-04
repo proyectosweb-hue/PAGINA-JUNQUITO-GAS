@@ -1,0 +1,51 @@
+import React from 'react'
+
+// Colores de la marca Junquito Gas (los mismos de --color-* en index.css)
+export const DARK = '#251F1F'
+export const RED = '#EC2424'
+export const YELLOW = '#FCEE02'
+export const ORANGE = '#FB900D'
+export const ACCENT_GRADIENT = 'linear-gradient(90deg, #F59E0B, #EA580C)'
+
+export function SectionHeading({
+  kicker,
+  title,
+  accent,
+  description,
+  aside,
+}: {
+  kicker: string
+  title: string
+  accent: string
+  description?: string
+  aside?: React.ReactNode
+}) {
+  return (
+    <div className="mb-10 sm:mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+      <div className="max-w-3xl">
+        <span
+          className="flex items-center gap-4 mb-5 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]"
+          style={{ color: 'var(--text-secondary)' }}
+        >
+          <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: ORANGE }} />
+          {kicker}
+        </span>
+        <h2
+          className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]"
+          style={{ color: 'var(--text-primary)' }}
+        >
+          {title}{' '}
+          <span className="text-transparent bg-clip-text" style={{ backgroundImage: ACCENT_GRADIENT }}>
+            {accent}
+          </span>
+        </h2>
+        {description && (
+          <p className="mt-5 text-lg sm:text-xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+            {description}
+          </p>
+        )}
+      </div>
+      {aside}
+    </div>
+  )
+}

@@ -1,6 +1,7 @@
 import React from 'react';
-import { MapPin, Navigation, ArrowUpRight } from 'lucide-react';
+import { MapPin, ArrowUpRight } from 'lucide-react';
 import { AnimateOnScroll } from './AnimateOnScroll';
+import { ORANGE, RED, SectionHeading } from './brand';
 
 const stations = [
 {
@@ -64,147 +65,62 @@ const stations = [
 }];
 
 
-// Paleta de acentos vivos (rota por estación), mismo lenguaje que PricesSection
-const PALETTE = [
-{ solid: '#F59E0B', from: '#F59E0B', to: '#EA580C' }, // ámbar
-{ solid: '#E11D48', from: '#F43F5E', to: '#BE123C' }, // rojo
-{ solid: '#EA580C', from: '#FB923C', to: '#EA580C' }, // naranja
-{ solid: '#0EA5E9', from: '#38BDF8', to: '#0284C7' }, // azul
-{ solid: '#14B8A6', from: '#2DD4BF', to: '#0D9488' } // turquesa
-];
-
 export function StationsSection() {
   return (
     <section
-      className="py-20 sm:py-28 transition-colors duration-300"
+      className="py-20 sm:py-24 transition-colors duration-300"
       style={{ backgroundColor: 'var(--bg-primary)' }}>
       
       <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
-        {/* Encabezado */}
-        <AnimateOnScroll className="mb-14 max-w-3xl">
-          <span
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] mb-4 px-3 py-1.5 rounded-full"
-            style={{ color: '#EA580C', backgroundColor: 'rgba(234,88,12,0.10)' }}>
-            
-            <span className="w-1.5 h-1.5 rounded-full bg-[#EA580C] animate-pulse" />
-            {stations.length} ubicaciones
-          </span>
-          <h2
-            className="text-5xl sm:text-6xl font-black tracking-tight mb-5"
-            style={{ color: 'var(--text-primary)' }}>
-            
-            Nuestras{' '}
-            <span
-              className="text-transparent bg-clip-text"
-              style={{ backgroundImage: 'linear-gradient(90deg, #F59E0B, #EA580C)' }}>
-              
-              estaciones
-            </span>
-          </h2>
-          <p
-            className="text-lg sm:text-xl"
-            style={{ color: 'var(--text-secondary)' }}>
-            
-            Encuentra la estación más cercana a ti. Estamos estratégicamente
-            ubicados para brindarte el mejor servicio.
-          </p>
+        <AnimateOnScroll>
+          <SectionHeading
+            kicker={`${stations.length} ubicaciones`}
+            title="Nuestras"
+            accent="estaciones"
+            description="Encuentra la estación más cercana a ti. Estamos estratégicamente ubicados para brindarte el mejor servicio." />
+          
         </AnimateOnScroll>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5">
-          {stations.map((station, index) => {
-            const c = PALETTE[index % PALETTE.length];
-            const num = index + 1 < 10 ? `0${index + 1}` : `${index + 1}`;
-            return (
-              <AnimateOnScroll key={index} delay={index % 3 * 0.1} direction="up">
-                <div
-                  className="group h-full rounded-3xl flex flex-col relative overflow-hidden transition-transform duration-300 hover:-translate-y-1.5"
-                  style={{
-                    backgroundColor: 'var(--card-bg)',
-                    border: '1px solid var(--border-color)',
-                    boxShadow: `0 12px 28px -18px ${c.solid}`
-                  }}>
+        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
+          {stations.map((station, index) =>
+          <AnimateOnScroll key={station.name} delay={index % 5 * 0.06} direction="up">
+              <a
+              href={station.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group h-full rounded-2xl border flex flex-col transition-colors duration-300 hover:border-[#FB900D]"
+              style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
+              
+                <div className="p-4 sm:p-6 flex-1">
+                  <span
+                  className="inline-flex w-9 h-9 sm:w-10 sm:h-10 rounded-xl items-center justify-center mb-4 sm:mb-5"
+                  style={{ backgroundColor: 'rgba(251,144,13,0.12)' }}>
                   
-                  {/* Barra de acento lateral con gradiente */}
-                  <div
-                    className="absolute top-0 left-0 bottom-0 w-1.5"
-                    style={{ backgroundImage: `linear-gradient(${c.from}, ${c.to})` }} />
+                    <MapPin className="w-5 h-5" style={{ color: ORANGE }} strokeWidth={2.25} />
+                  </span>
+                  <h3
+                  className="text-base sm:text-xl font-black tracking-tight leading-snug"
+                  style={{ color: 'var(--text-primary)' }}>
                   
-
-                  <div className="p-6 sm:p-7 pl-7 sm:pl-8 flex-1">
-                    <div className="flex justify-between items-start mb-6">
-                      {/* Ícono en círculo de color suave */}
-                      <div
-                        className="p-3 rounded-2xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3"
-                        style={{ backgroundColor: `${c.solid}18` }}>
-                        
-                        <MapPin
-                          className="w-6 h-6"
-                          style={{ color: c.solid }}
-                          strokeWidth={2} />
-                        
-                      </div>
-                      <span
-                        className="font-black text-4xl sm:text-5xl tabular-nums leading-none select-none"
-                        style={{ color: c.solid, opacity: 0.18 }}>
-                        
-                        {num}
-                      </span>
-                    </div>
-
-                    <h3
-                      className="text-xl sm:text-2xl font-black uppercase tracking-tight mb-2.5"
-                      style={{ color: 'var(--text-primary)' }}>
-                      
-                      {station.name}
-                    </h3>
-
-                    <div className="flex items-center gap-2">
-                      <Navigation
-                        className="w-4 h-4 flex-shrink-0"
-                        style={{ color: c.solid }}
-                        strokeWidth={2} />
-                      
-                      <span
-                        className="text-sm font-semibold uppercase tracking-wide leading-snug"
-                        style={{ color: 'var(--text-secondary)' }}>
-                        
-                        {station.location}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Botón Ver mapa */}
-                  <a
-                    href={station.mapsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 sm:px-7 py-4 flex justify-between items-center border-t transition-colors duration-300 cursor-pointer"
-                    style={{
-                      borderColor: 'var(--border-color)',
-                      backgroundColor: 'transparent'
-                    }}>
-                    
-                    <span
-                      className="text-xs font-bold uppercase tracking-[0.15em] transition-colors"
-                      style={{ color: c.solid }}>
-                      
-                      Ver mapa
-                    </span>
-                    <span
-                      className="p-1.5 rounded-lg transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      style={{ backgroundColor: `${c.solid}18` }}>
-                      
-                      <ArrowUpRight
-                        className="w-4 h-4"
-                        style={{ color: c.solid }}
-                        strokeWidth={2.5} />
-                      
-                    </span>
-                  </a>
+                    {station.name}
+                  </h3>
+                  <p className="mt-1 text-xs sm:text-sm leading-snug" style={{ color: 'var(--text-secondary)' }}>
+                    {station.location}
+                  </p>
                 </div>
-              </AnimateOnScroll>);
-
-          })}
+                <span
+                className="px-4 sm:px-6 py-3 sm:py-4 border-t flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em]"
+                style={{ borderColor: 'var(--border-color)', color: RED }}>
+                
+                  Ver en el mapa
+                  <ArrowUpRight
+                  className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={2.5} />
+                
+                </span>
+              </a>
+            </AnimateOnScroll>
+          )}
         </div>
       </div>
     </section>);
