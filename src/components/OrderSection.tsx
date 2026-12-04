@@ -12,6 +12,7 @@ import {
 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
+import { Droplets, MapPin, User, Info, Phone } from 'lucide-react';
 import { YELLOW, BlurBg } from './brand';
 import { waLink, WhatsAppIcon } from './WhatsAppButton';
 import { jsPDF } from 'jspdf';
@@ -1037,6 +1038,51 @@ export function OrderSection() {
     )}
     </div>;
 
+  const renderSummary = () => {
+    const loc = [tankFormData.municipio, tankFormData.provincia].filter(Boolean).join(', ');
+    const name = [tankFormData.nombre, tankFormData.apellido].filter(Boolean).join(' ');
+    const missing = !selectedSize ? 'Elige el tamaño de tu tanque.' :
+    !name || !tankFormData.telefono || !tankFormData.email ? 'Completa tus datos para continuar.' :
+    !tankFormData.provincia || !tankFormData.municipio || !tankFormData.direccion ? 'Indica dónde lo instalamos.' :
+    null;
+    const Row = ({ icon: Icon, label, value }: {icon: any;label: string;value: string;}) =>
+    <div className="flex items-start gap-3 py-4 border-t" style={{ borderColor: 'rgba(37,31,31,0.12)' }}>
+        <Icon className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#EA580C' }} />
+        <div className="min-w-0">
+          <p className="text-xs" style={{ color: '#6B5E57' }}>{label}</p>
+          <p className="font-black break-words" style={{ color: value ? '#251F1F' : '#9A8F88' }}>{value || 'Pendiente'}</p>
+        </div>
+      </div>;
+
+    return (
+      <aside className="hidden lg:block lg:sticky lg:top-32 rounded-2xl border p-6 sm:p-7" style={{ backgroundColor: '#FFF7DF', borderColor: '#F3E2B3' }}>
+        <div className="relative flex justify-center mb-4">
+          <span className="absolute bottom-0 w-40 h-5 rounded-full blur-md" style={{ backgroundColor: 'rgba(251,144,13,0.35)' }} aria-hidden="true" />
+          <img src="/dispensador-glp.webp" alt="Dispensador de GLP de Junquito Gas" width={300} height={450} loading="lazy" className="relative h-44 w-auto" />
+        </div>
+        <h3 className="text-2xl font-black mb-1" style={{ color: '#251F1F' }}>Tu solicitud</h3>
+        <Row icon={Droplets} label="Tanque" value={selectedSize ? `${Number(selectedSize).toLocaleString('en-US')} galones` : ''} />
+        <Row icon={User} label="A nombre de" value={name} />
+        <Row icon={MapPin} label="Ubicación de entrega" value={loc} />
+        <div className="flex items-start gap-3 pt-4 border-t" style={{ borderColor: 'rgba(37,31,31,0.12)' }}>
+          {missing ?
+          <>
+              <Info className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#6B5E57' }} />
+              <p className="text-sm italic" style={{ color: '#4A403B' }}>{step === 1 ? missing : 'Solicitud de tanque recibida.'}</p>
+            </> :
+
+          <>
+              <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0 text-[#16A34A]" />
+              <p className="text-sm font-semibold" style={{ color: '#166534' }}>{step === 1 ? 'Todo listo. Pulsa “Siguiente paso”.' : 'Solicitud de tanque recibida.'}</p>
+            </>
+          }
+        </div>
+        <a href="tel:+18092472104" className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: '#EC2424' }}>
+          <Phone className="w-4 h-4" /> ¿Dudas? 809-247-2104
+        </a>
+      </aside>);
+
+  };
   const renderTankForm = () =>
   <form onSubmit={handleTankSubmit} className="space-y-10">
       {/* 1. Tanque */}
@@ -1704,8 +1750,9 @@ export function OrderSection() {
       </div>
 
       <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-screen-2xl -mt-20 pb-20 sm:pb-24 relative z-10">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
         <div
-          className="max-w-4xl mx-auto p-6 sm:p-10 md:p-12 border relative shadow-xl transition-colors duration-300 rounded-2xl overflow-hidden"
+          className="p-6 sm:p-10 md:p-12 border relative shadow-xl transition-colors duration-300 rounded-2xl overflow-hidden"
           style={{
             backgroundColor: 'var(--card-bg)',
             borderColor: 'var(--border-color)'
@@ -1716,6 +1763,8 @@ export function OrderSection() {
           {step === 1 && renderTankForm()}
           {step === 2 && renderCreditForm()}
           {step === 3 && renderSuccess()}
+        </div>
+        {renderSummary()}
         </div>
       </div>
     </section>);
