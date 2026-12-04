@@ -94,7 +94,7 @@ export function PrivacidadPage() {
           title: 'Quién es responsable de tus datos',
           body: (
             <p>
-              Junquito Gas, S.R.L., con domicilio en {ADDRESS}. Puedes contactarnos en {b(EMAIL)} o al {b(PHONE_TXT)}.
+              Junquito Gas, S.R.L. (RNC 1-30-16152-6), con domicilio en {ADDRESS}. Puedes contactarnos en {b(EMAIL)} o al {b(PHONE_TXT)}.
             </p>
           )
         },
@@ -219,7 +219,7 @@ export function TerminosPage() {
           title: 'Quiénes somos',
           body: (
             <p>
-              Junquito Gas, S.R.L. comercializa GLP, gasolina y gasoil en la República Dominicana, con domicilio en {ADDRESS}.
+              Junquito Gas, S.R.L. (RNC 1-30-16152-6) comercializa GLP, gasolina y gasoil en la República Dominicana, con domicilio en {ADDRESS}.
             </p>
           )
         },
