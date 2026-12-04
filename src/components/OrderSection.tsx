@@ -313,7 +313,7 @@ const inputStyle = {
   color: 'var(--text-primary)'
 };
 const inputClass =
-'w-full px-4 py-3.5 border focus:outline-none focus:!border-[#FB900D] focus:ring-4 focus:ring-[#FB900D]/15 transition-all rounded-xl text-base';
+'w-full px-4 py-3.5 border focus:outline-none focus:!border-[#FB900D] focus:shadow-[inset_0_0_0_1px_#FB900D] transition-colors rounded-xl text-base';
 const labelCls = 'block text-xs font-bold uppercase tracking-wider mb-2';
 const tankHints: Record<string, string> = {
   '60': 'Casa pequeña',
