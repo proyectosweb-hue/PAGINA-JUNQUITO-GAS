@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  BrowserRouter,
   Routes,
   Route,
   useNavigate,
@@ -14,6 +13,7 @@ import { StationsSection } from './components/StationsSection';
 import { CareersSection } from './components/CareersSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { PAGES } from './seo';
 import { DeliveryBar, DeliverySection } from './components/DeliverySection';
 import { SolicitarPage } from './pages/SolicitarPage';
 import { ContactoPage } from './pages/ContactoPage';
@@ -158,28 +158,36 @@ function Navbar() {
           {/* Desktop Nav */}
           <div className="hidden xl:flex items-center gap-2">
             {scrollNavItems.map((item) =>
-            <button
+            <a
               key={item.id}
-              onClick={() => scrollToSection(item.id)}
+              href={`/#${item.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection(item.id);
+              }}
               className="text-sm font-bold uppercase tracking-widest hover:text-[#FCEE02] transition-colors relative group px-3 py-2 border-2 border-transparent hover:border-[#FCEE02] rounded-lg"
               style={{
                 color: 'var(--text-primary)'
               }}>
               
                 {item.label}
-              </button>
+              </a>
             )}
             {routeNavItems.map((item) =>
-            <button
+            <a
               key={item.route}
-              onClick={() => goToRoute(item.route)}
+              href={item.route}
+              onClick={(e) => {
+                e.preventDefault();
+                goToRoute(item.route);
+              }}
               className="text-sm font-bold uppercase tracking-widest hover:text-[#FCEE02] transition-colors relative group px-3 py-2 border-2 border-transparent hover:border-[#FCEE02] rounded-lg"
               style={{
                 color: 'var(--text-primary)'
               }}>
               
                 {item.label}
-              </button>
+              </a>
             )}
           </div>
 
@@ -196,8 +204,12 @@ function Navbar() {
               }
             </button>
 
-            <button
-              onClick={() => goToRoute('/solicitar')}
+            <a
+              href="/solicitar"
+              onClick={(e) => {
+                e.preventDefault();
+                goToRoute('/solicitar');
+              }}
               className="hidden md:inline-flex items-center gap-2 px-6 py-3 text-white font-black uppercase text-sm tracking-wider rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
               style={{
                 backgroundColor: '#EC2424',
@@ -206,7 +218,7 @@ function Navbar() {
               
               Solicitar servicio
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
 
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -244,14 +256,16 @@ function Navbar() {
           
           <div className="p-6 space-y-2">
             {allNavItems.map((item, index) =>
-            <button
+            <a
               key={item.id}
-              onClick={() =>
-              item.type === 'scroll' ?
-              scrollToSection(item.id) :
-              goToRoute((item as any).route)
-              }
-              className="w-full text-left px-4 py-4 font-bold uppercase tracking-widest text-base border-b transition-all duration-200 hover:pl-6 hover:text-[#FCEE02] rounded-lg"
+              href={item.type === 'scroll' ? `/#${item.id}` : (item as any).route}
+              onClick={(e) => {
+                e.preventDefault();
+                item.type === 'scroll' ?
+                scrollToSection(item.id) :
+                goToRoute((item as any).route);
+              }}
+              className="block w-full text-left px-4 py-4 font-bold uppercase tracking-widest text-base border-b transition-all duration-200 hover:pl-6 hover:text-[#FCEE02] rounded-lg"
               style={{
                 color: 'var(--text-primary)',
                 borderColor: 'var(--border-color)',
@@ -263,12 +277,16 @@ function Navbar() {
               }}>
               
                 {item.type === 'scroll' ? item.label : (item as any).label}
-              </button>
+              </a>
             )}
 
-            <button
-              onClick={() => goToRoute('/solicitar')}
-              className="w-full mt-6 px-6 py-4 text-white font-black uppercase tracking-wider text-center rounded-xl"
+            <a
+              href="/solicitar"
+              onClick={(e) => {
+                e.preventDefault();
+                goToRoute('/solicitar');
+              }}
+              className="block w-full mt-6 px-6 py-4 text-white font-black uppercase tracking-wider text-center rounded-xl"
               style={{
                 backgroundColor: '#EC2424',
                 opacity: mobileMenuOpen ? 1 : 0,
@@ -276,7 +294,7 @@ function Navbar() {
               }}>
               
               Solicitar Servicio
-            </button>
+            </a>
           </div>
         </div>
       </div>
@@ -317,24 +335,19 @@ function HomePage() {
     </main>);
 
 }
-const TITLES: Record<string, string> = {
-  '/': 'Junquito Gas | GLP, gasolina y gasoil en República Dominicana',
-  '/solicitar': 'Solicitar servicio | Junquito Gas',
-  '/contacto': 'Contacto | Junquito Gas'
-};
 
 // Título de la pestaña según la página
 function PageTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title = TITLES[pathname] ?? TITLES['/'];
+    document.title = (PAGES[pathname] ?? PAGES['/']).title;
   }, [pathname]);
   return null;
 }
 
 export function App() {
   return (
-    <BrowserRouter>
+    <>
       <PageTitle />
       <div className="min-h-screen font-sans selection:bg-[#FCEE02] selection:text-[#251F1F] transition-colors duration-300 bg-[var(--bg-primary)]">
         <Navbar />
@@ -345,6 +358,6 @@ export function App() {
         </Routes>
         <WhatsAppButton />
       </div>
-    </BrowserRouter>);
+    </>);
 
 }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import { DARK, YELLOW } from './brand';
 
@@ -15,6 +16,13 @@ const services = [
 'Gasolina y gasoil en Estación El Puente'];
 
 
+const navLinks = [
+{ label: 'Entrega a domicilio', href: '/#domicilio' },
+{ label: 'Precios de la semana', href: '/#precios' },
+{ label: 'Nuestras estaciones', href: '/#estaciones' },
+{ label: 'Trabaja con nosotros', href: '/#carreras' }];
+
+
 const headingClass = 'text-xs font-bold uppercase tracking-[0.2em] mb-6 text-white/50';
 const linkHover = 'transition-colors hover:text-[#FCEE02]';
 
@@ -23,8 +31,8 @@ export function Footer() {
     <footer className="relative text-white" style={{ backgroundColor: DARK }}>
       <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
       <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl pt-16 sm:pt-20 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-14">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-14">
+          <div className="sm:col-span-2">
             <div className="flex items-center mb-6">
               <img
                 src="/logo-junquito-gas.webp"
@@ -60,6 +68,23 @@ export function Footer() {
               )}
             </div>
           </div>
+
+          <nav aria-label="Navegación del sitio">
+            <h4 className={headingClass}>Navegación</h4>
+            <ul className="space-y-3.5 text-white/80">
+              {navLinks.map((l) =>
+              <li key={l.href}>
+                  <a href={l.href} className={linkHover}>{l.label}</a>
+                </li>
+              )}
+              <li>
+                <Link to="/solicitar" className={linkHover}>Solicitar servicio</Link>
+              </li>
+              <li>
+                <Link to="/contacto" className={linkHover}>Contacto</Link>
+              </li>
+            </ul>
+          </nav>
 
           <div>
             <h4 className={headingClass}>Servicios</h4>

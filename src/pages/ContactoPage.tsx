@@ -2,6 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { AnimateOnScroll } from '../components/AnimateOnScroll';
+import { Footer } from '../components/Footer';
 export function ContactoPage() {
   const navigate = useNavigate();
   return (
@@ -206,17 +207,7 @@ export function ContactoPage() {
         </div>
       </section>
 
-      {/* Simple footer */}
-      <div
-        className="border-t py-8 text-center text-sm transition-colors duration-300"
-        style={{
-          borderColor: 'var(--border-color)',
-          color: 'var(--text-muted)',
-          backgroundColor: 'var(--bg-primary)'
-        }}>
-        
-        <p>&copy; 2026 Junquito Gas. Todos los derechos reservados.</p>
-      </div>
+      <Footer />
     </div>);
 
 }
