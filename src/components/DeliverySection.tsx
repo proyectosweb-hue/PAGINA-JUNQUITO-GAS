@@ -9,9 +9,11 @@ import { waLink, WhatsAppIcon } from './WhatsAppButton';
 const offers = [
 {
   key: 'hogar',
+  alt: 'Técnico de Junquito Gas con la pistola de llenado de GLP',
+  pos: '50% 72%',
   icon: Home,
   color: ORANGE,
-  image: '',
+  image: '/llenado-glp-tecnico.webp',
   product: 'GLP',
   title: 'Para tu hogar',
   text: 'Instalamos tu tanque de GLP y lo llenamos en tu casa. Tú no tienes que salir a buscar el gas.',
@@ -20,9 +22,11 @@ const offers = [
 },
 {
   key: 'negocio',
+  alt: 'Cliente pagando con tarjeta a un despachador de Junquito Gas',
+  pos: '50% 55%',
   icon: Store,
   color: RED,
-  image: '',
+  image: '/pago-tarjeta-negocio.webp',
   product: 'GLP',
   title: 'Para tu negocio',
   text: 'Restaurantes, panaderías, lavanderías, hoteles y comercios: mantén tu negocio funcionando sin interrupciones.',
@@ -31,6 +35,8 @@ const offers = [
 },
 {
   key: 'operacion',
+  alt: 'Camión cisterna de Junquito Gas',
+  pos: '60% 55%',
   icon: Truck,
   color: DARK,
   image: '/camion-glp.webp',
@@ -79,7 +85,7 @@ export function DeliverySection() {
                 className="relative h-32 sm:h-52 overflow-hidden"
                 style={{ backgroundColor: o.color === DARK ? 'var(--panel-dark)' : o.color }}>
                   {o.image ?
-                <img src={o.image} alt={`${o.title}: camión cisterna de Junquito Gas`} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[60%_55%]" /> :
+                <img src={o.image} alt={o.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: o.pos }} /> :
 
                 <>
                       <o.icon
