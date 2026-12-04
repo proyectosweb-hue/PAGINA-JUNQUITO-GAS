@@ -10,6 +10,10 @@ export const PAGES: Record<string, { title: string; description: string }> = {
     description:
       'Solicita la instalación de tu tanque de GLP de 60 a 1,000 galones y crédito comercial para tu empresa con Junquito Gas.'
   },
+  '/404': {
+    title: 'Página no encontrada | Junquito Gas',
+    description: 'La página que buscas no existe. Vuelve al inicio de Junquito Gas: GLP y gasoil a domicilio en todo el país.'
+  },
   '/contacto': {
     title: 'Contacto | Junquito Gas',
     description:

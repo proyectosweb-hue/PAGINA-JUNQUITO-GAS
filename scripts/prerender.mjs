@@ -15,7 +15,8 @@ for (const [url, meta] of Object.entries(PAGES)) {
   const html = template
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`)
-    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(meta.description)}$2`);
+    .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(meta.description)}$2`)
+    .replace('</head>', url === '/404' ? '    <meta name="robots" content="noindex" />\n  </head>' : '</head>');
   // /solicitar -> solicitar.html (Vercel lo sirve en /solicitar con cleanUrls)
   const out = url === '/' ? path.join(dist, 'index.html') : path.join(dist, `${url.slice(1)}.html`);
   fs.mkdirSync(path.dirname(out), { recursive: true });

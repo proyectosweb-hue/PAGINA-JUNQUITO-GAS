@@ -18,6 +18,7 @@ import { DeliveryBar, DeliverySection } from './components/DeliverySection';
 import { CreditBanner } from './components/CreditBanner';
 import { SolicitarPage } from './pages/SolicitarPage';
 import { ContactoPage } from './pages/ContactoPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { Sun, Moon, Menu, X, ArrowRight } from 'lucide-react';
 const scrollNavItems = [
 {
@@ -345,7 +346,7 @@ function HomePage() {
 function PageTitle() {
   const { pathname } = useLocation();
   useEffect(() => {
-    document.title = (PAGES[pathname] ?? PAGES['/']).title;
+    document.title = (PAGES[pathname] ?? PAGES['/404']).title;
   }, [pathname]);
   return null;
 }
@@ -360,6 +361,7 @@ export function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/solicitar" element={<SolicitarPage />} />
           <Route path="/contacto" element={<ContactoPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <WhatsAppButton />
       </div>
