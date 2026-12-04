@@ -12,7 +12,7 @@ import {
 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
-import { YELLOW } from './brand';
+import { YELLOW, BlurBg } from './brand';
 import { waLink, WhatsAppIcon } from './WhatsAppButton';
 import { jsPDF } from 'jspdf';
 // --- Constants & Types ---
@@ -1829,8 +1829,9 @@ export function OrderSection() {
   return (
     <section className="transition-colors duration-300" style={{ backgroundColor: 'var(--bg-secondary)' }}>
       {/* Encabezado oscuro */}
-      <div className="relative pt-20 sm:pt-28 text-white" style={{ backgroundColor: 'var(--panel-dark)' }}>
-        <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl pt-8 sm:pt-10 pb-28 sm:pb-32">
+      <div className="relative pt-20 sm:pt-28 text-white overflow-hidden" style={{ backgroundColor: 'var(--panel-dark)' }}>
+        <BlurBg src="/despacho-glp.webp" position="50% 40%" />
+        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl pt-8 sm:pt-10 pb-28 sm:pb-32">
           <button
             onClick={() => {
               navigate('/');

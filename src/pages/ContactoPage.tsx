@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Phone, Mail, MapPin, Truck, FileText, Fuel, Briefcase, ChevronDown } from 'lucide-react';
 import { AnimateOnScroll } from '../components/AnimateOnScroll';
 import { Footer } from '../components/Footer';
-import { ORANGE, RED, YELLOW, SectionHeading } from '../components/brand';
+import { ORANGE, RED, YELLOW, SectionHeading, BlurBg } from '../components/brand';
 import { waLink, WhatsAppIcon } from '../components/WhatsAppButton';
 
 const PHONE = '+18092472104';
@@ -85,7 +85,8 @@ export function ContactoPage() {
     <div className="min-h-screen transition-colors duration-300" style={{ backgroundColor: 'var(--bg-primary)' }}>
       {/* Encabezado oscuro con foto */}
       <section className="relative pt-20 sm:pt-28 text-white overflow-hidden" style={{ backgroundColor: 'var(--panel-dark)' }}>
-        <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl pt-8 sm:pt-10">
+        <BlurBg src="/estacion-burende.webp" position="50% 35%" />
+        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl pt-8 sm:pt-10">
           <div className="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-10 lg:items-center">
             <div className="lg:py-12">
               <button

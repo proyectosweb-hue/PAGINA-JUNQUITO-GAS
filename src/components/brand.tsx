@@ -49,3 +49,26 @@ export function SectionHeading({
     </div>
   )
 }
+
+// Fondo de foto desenfocada con oscurecido encima (mismo efecto del tablero de precios)
+export function BlurBg({ src, position = 'center' }: { src: string; position?: string }) {
+  return (
+    <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+      <img
+        src={src}
+        alt=""
+        loading="lazy"
+        className="w-full h-full object-cover scale-110 blur-md"
+        style={{ objectPosition: position }}
+      />
+      <div className="absolute inset-0" style={{ backgroundColor: 'rgba(37,31,31,0.62)' }} />
+    </div>
+  )
+}
+
+// Variables de texto claras para usar encima de un fondo oscuro
+export const ON_DARK: React.CSSProperties = {
+  ['--text-primary' as any]: '#FFFFFF',
+  ['--text-secondary' as any]: 'rgba(255,255,255,0.78)',
+  ['--text-muted' as any]: 'rgba(255,255,255,0.6)'
+}

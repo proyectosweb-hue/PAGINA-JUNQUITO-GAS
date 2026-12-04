@@ -9,7 +9,7 @@ import {
   MessageSquare } from
 'lucide-react';
 import { AnimateOnScroll } from './AnimateOnScroll';
-import { DARK, RED, YELLOW, SectionHeading } from './brand';
+import { DARK, RED, YELLOW, SectionHeading, BlurBg, ON_DARK } from './brand';
 const targetEmails = [
 'asistenciagestionhumana@grector.com',
 'gestionhumana@grector.com',
@@ -71,19 +71,21 @@ ${formData.mensaje}
   'text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2';
   return (
     <section
-      className="py-20 sm:py-28 transition-colors duration-300"
+      className="relative py-20 sm:py-28 transition-colors duration-300"
       style={{
-        backgroundColor: 'var(--bg-primary)'
+        backgroundColor: DARK
       }}>
+      <BlurBg src="/equipo-junquito.webp" position="50% 40%" />
       
-      <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
+      <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl">
         <AnimateOnScroll>
+          <div style={ON_DARK}>
           <SectionHeading
             kicker="Únete al equipo"
             title="Trabaja con"
             accent="nosotros"
             description="Buscamos talento comprometido con la excelencia y el servicio. Envíanos tu CV y forma parte de la familia Junquito Gas." />
-          
+          </div>
         </AnimateOnScroll>
 
         <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-6 lg:gap-8 items-stretch">

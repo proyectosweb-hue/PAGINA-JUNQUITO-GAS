@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimateOnScroll } from './AnimateOnScroll';
-import { DARK, YELLOW } from './brand';
+import { DARK, YELLOW, BlurBg } from './brand';
 
 const stats = [
 { value: '10', suffix: '', label: 'Estaciones', desc: 'En toda la región' },
@@ -12,8 +12,9 @@ const stats = [
 export function StatsGrid() {
   return (
     <section className="relative" style={{ backgroundColor: DARK }}>
-      <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
-      <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl py-12 sm:py-14">
+      <BlurBg src="/camion-glp.webp" position="60% 50%" />
+      <span className="absolute inset-x-0 top-0 h-1 z-10" style={{ backgroundColor: YELLOW }} />
+      <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl py-14 sm:py-20">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-y-10">
           {stats.map((stat, index) =>
           <AnimateOnScroll key={stat.label} delay={index * 0.08} direction="up">
