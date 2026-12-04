@@ -9,6 +9,7 @@
 
 @layer base {
   :root {
+    --panel-dark: #251F1F;
     /* Brand Colors (Constant) */
     --color-yellow: #FCEE02;
     --color-orange: #FB900D;
@@ -36,6 +37,7 @@
     --dropdown-hover: #F3F4F6;
   }
   [data-theme='dark'] {
+    --panel-dark: #3A3131;
     --bg-primary: #251F1F;
     --bg-secondary: #2A2424;
     --bg-tertiary: #332D2D;

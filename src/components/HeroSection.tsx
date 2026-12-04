@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Cylinder, Car, Building2 } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { fuels, VIGENCIA } from './PricesSection'
 
 // Colores de la marca (los mismos de --color-* en index.css)
@@ -8,29 +8,6 @@ const RED = '#EC2424'
 const YELLOW = '#FCEE02'
 const ORANGE = '#FB900D'
 
-const features = [
-  {
-    icon: Cylinder,
-    bg: ORANGE,
-    fg: '#FFFFFF',
-    title: 'GLP para hogares',
-    text: 'Energía segura, eficiente y confiable para tu hogar.',
-  },
-  {
-    icon: Car,
-    bg: RED,
-    fg: '#FFFFFF',
-    title: 'Combustibles para vehículos',
-    text: 'Gasolina y gasoil de alta calidad para un mejor desempeño.',
-  },
-  {
-    icon: Building2,
-    bg: YELLOW,
-    fg: DARK,
-    title: 'Soluciones para negocios',
-    text: 'Suministro de combustibles y GLP adaptado a las necesidades de tu empresa.',
-  },
-]
 
 function PriceRow({ label, sub, price, big }: { label: string; sub?: string; price: string; big?: boolean }) {
   return (
@@ -216,35 +193,6 @@ export function HeroSection() {
         </div>
       </section>
 
-      {/* Franja de servicios */}
-      <div style={{ backgroundColor: 'var(--bg-primary)' }}>
-        <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl py-10 sm:py-12">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0">
-            {features.map((f, i) => (
-              <div
-                key={f.title}
-                className={`flex items-start gap-5 ${i > 0 ? 'md:pl-8 md:border-l' : ''} ${i < 2 ? 'md:pr-8' : ''}`}
-                style={{ borderColor: 'var(--border-color)' }}
-              >
-                <span
-                  className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0"
-                  style={{ backgroundColor: f.bg }}
-                >
-                  <f.icon className="w-7 h-7" style={{ color: f.fg }} strokeWidth={2} />
-                </span>
-                <div>
-                  <h3 className="text-lg sm:text-xl font-black mb-1.5 lg:whitespace-nowrap" style={{ color: 'var(--text-primary)' }}>
-                    {f.title}
-                  </h3>
-                  <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                    {f.text}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
     </>
   )
 }

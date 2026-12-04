@@ -59,7 +59,7 @@ const stations = [
   'https://www.google.com/maps/search/?api=1&query=Monumental+Gas+Santo+Domingo+Distrito+Nacional+RD'
 },
 {
-  name: 'NEXT',
+  name: 'Estación El Puente',
   location: 'Santiago - Plaza Jardines Bella Vista',
   mapsUrl: 'https://maps.app.goo.gl/WA1ZwSVmuasLcXxb8'
 }];

@@ -9,10 +9,10 @@ const socials = [
 
 
 const services = [
-'GLP para hogares',
-'GLP para vehículos y negocios',
-'Gasolina y gasoil (estaciones NEXT)',
-'Red de 10 estaciones'];
+'GLP para hogares, negocios y vehículos',
+'Instalación de tanques de GLP',
+'Entrega a domicilio en todo el país',
+'Gasolina y gasoil en Estación El Puente'];
 
 
 const headingClass = 'text-xs font-bold uppercase tracking-[0.2em] mb-6 text-white/50';
@@ -42,9 +42,9 @@ export function Footer() {
               </span>
             </div>
             <p className="max-w-md mb-8 leading-relaxed text-white/70">
-              Comercialización de combustibles. Ofrecemos GLP para hogares, vehículos y negocios, y
-              operamos bajo la marca NEXT con gasolina y gasoil en nuestras estaciones de República
-              Dominicana.
+              Comercialización de combustibles. Llevamos GLP y gasoil a hogares, negocios y operaciones
+              en todo el país con nuestra propia flota, y ofrecemos gasolina y gasoil en nuestra Estación
+              El Puente.
             </p>
             <div className="flex flex-wrap gap-3">
               {socials.map((s) =>

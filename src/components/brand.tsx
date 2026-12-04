@@ -35,7 +35,7 @@ export function SectionHeading({
           style={{ color: 'var(--text-primary)' }}
         >
           {title}{' '}
-          <span className="text-transparent bg-clip-text" style={{ backgroundImage: ACCENT_GRADIENT }}>
+          <span className="text-transparent bg-clip-text sm:whitespace-nowrap" style={{ backgroundImage: ACCENT_GRADIENT }}>
             {accent}
           </span>
         </h2>

@@ -7,7 +7,7 @@ const services = [
 {
   title: 'Combustibles de calidad',
   description:
-  'Además de ofrecer GLP, también operamos bajo la marca NEXT, suministrando gasolina y gasoil de alta calidad. Nuestro compromiso es brindar combustibles confiables, seguridad y un excelente servicio en cada una de nuestras estaciones.',
+  'Además de GLP, ofrecemos gasolina y gasoil de alta calidad en nuestra Estación El Puente. Nuestro compromiso es brindar combustibles confiables, seguridad y un excelente servicio en cada una de nuestras estaciones.',
   icon: Fuel,
   color: ORANGE,
   fg: '#FFFFFF'

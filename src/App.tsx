@@ -14,6 +14,7 @@ import { StationsSection } from './components/StationsSection';
 import { CareersSection } from './components/CareersSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { DeliveryBar, DeliverySection } from './components/DeliverySection';
 import { SolicitarPage } from './pages/SolicitarPage';
 import { ContactoPage } from './pages/ContactoPage';
 import { Sun, Moon, Menu, X, ArrowRight } from 'lucide-react';
@@ -140,7 +141,7 @@ function Navbar() {
               width={600}
               height={320}
               className="h-12 sm:h-16 w-auto object-contain" />
-            <span className="hidden sm:block w-px h-10 mx-4 bg-gray-300 dark:bg-gray-600" />
+            <span className="hidden sm:block w-px h-10 mx-4" style={{ backgroundColor: 'var(--border-color-strong)' }} />
             <span
               className="hidden sm:block text-2xl xl:text-3xl font-black tracking-tight whitespace-nowrap"
               style={{ color: 'var(--text-primary)' }}>
@@ -285,8 +286,13 @@ function Navbar() {
 function HomePage() {
   return (
     <main className="pt-20 sm:pt-28">
+      <DeliveryBar />
       <section id="nosotros">
         <HeroSection />
+      </section>
+
+      <section id="domicilio">
+        <DeliverySection />
       </section>
 
       <StatsGrid />
