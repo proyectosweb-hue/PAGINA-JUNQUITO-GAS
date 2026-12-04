@@ -207,7 +207,18 @@ interface TankFormData {
   municipio: string;
   direccion: string;
   email: string;
+  sector: string;
+  calle: string;
+  referencia: string;
+  gps: string;
 }
+// Arma la dirección completa a partir de los campos separados
+const withDir = (d: TankFormData): TankFormData => ({
+  ...d,
+  direccion: [d.calle, d.sector && `Sector ${d.sector}`, d.referencia && `Referencia: ${d.referencia}`].
+  filter(Boolean).
+  join(', ')
+});
 interface CreditFormData {
   nombreEmpresa: string;
   rnc: string;
@@ -353,7 +364,11 @@ export function OrderSection() {
     provincia: '',
     municipio: '',
     direccion: '',
-    email: ''
+    email: '',
+    sector: '',
+    calle: '',
+    referencia: '',
+    gps: ''
   });
   const [creditFormData, setCreditFormData] =
   useState<CreditFormData>(initialCreditData);
@@ -857,11 +872,28 @@ export function OrderSection() {
         municipio: ''
       }));
     } else {
-      setTankFormData((prev) => ({
+      setTankFormData((prev) => withDir({
         ...prev,
         [id]: value
       }));
     }
+  };
+  const [gpsState, setGpsState] = useState<'idle' | 'loading' | 'ok' | 'error'>('idle');
+  const useMyLocation = () => {
+    if (!navigator.geolocation) {
+      setGpsState('error');
+      return;
+    }
+    setGpsState('loading');
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+        setTankFormData((prev) => ({ ...prev, gps: `https://maps.google.com/?q=${latitude.toFixed(6)},${longitude.toFixed(6)}` }));
+        setGpsState('ok');
+      },
+      () => setGpsState('error'),
+      { enableHighAccuracy: true, timeout: 15000 }
+    );
   };
   const handleCreditChange = (
   e: React.ChangeEvent<
@@ -928,7 +960,7 @@ export function OrderSection() {
         provincia: tankFormData.provincia,
         direccion: fullAddress,
         tankSize: selectedSize,
-        gps_coords: 'No GPS',
+        gps_coords: tankFormData.gps || 'No enviada',
         type: 'SOLICITUD DE TANQUE'
       };
       await emailjs.send(
@@ -1043,7 +1075,7 @@ export function OrderSection() {
     const name = [tankFormData.nombre, tankFormData.apellido].filter(Boolean).join(' ');
     const missing = !selectedSize ? 'Elige el tamaño de tu tanque.' :
     !name || !tankFormData.telefono || !tankFormData.email ? 'Completa tus datos para continuar.' :
-    !tankFormData.provincia || !tankFormData.municipio || !tankFormData.direccion ? 'Indica dónde lo instalamos.' :
+    !tankFormData.provincia || !tankFormData.municipio || !tankFormData.sector || !tankFormData.calle ? 'Indica dónde lo instalamos.' :
     null;
     const Row = ({ icon: Icon, label, value }: {icon: any;label: string;value: string;}) =>
     <div className="flex items-start gap-3 py-4 border-t" style={{ borderColor: 'rgba(37,31,31,0.12)' }}>
@@ -1185,19 +1217,51 @@ export function OrderSection() {
               <Chevron />
             </div>
           </div>
+          <div>
+            <label htmlFor="sector" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Sector o barrio *</label>
+            <input type="text" id="sector" value={tankFormData.sector} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="Ej.: Los Jardines" />
+          </div>
+          <div>
+            <label htmlFor="calle" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Calle y número *</label>
+            <input type="text" id="calle" autoComplete="address-line1" value={tankFormData.calle} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="Ej.: Calle 5, casa #12" />
+          </div>
           <div className="md:col-span-2">
-            <label htmlFor="direccion" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Dirección (calle, sector, número) *</label>
-            <textarea
-            id="direccion"
-            value={tankFormData.direccion}
-            onChange={handleTankChange}
-            required
-            rows={2}
-            autoComplete="street-address"
-            className={inputClass + ' resize-none'}
-            style={inputStyle}
-            placeholder="Ej.: Calle Principal #5, Sector Los Jardines, cerca del parque central" />
-          
+            <label htmlFor="referencia" className={labelCls} style={{ color: 'var(--text-secondary)' }}>
+              Punto de referencia <span className="normal-case font-semibold tracking-normal" style={{ color: 'var(--text-muted)' }}>(opcional)</span>
+            </label>
+            <input type="text" id="referencia" value={tankFormData.referencia} onChange={handleTankChange} className={inputClass} style={inputStyle} placeholder="Ej.: Frente al colmado, casa verde de dos niveles" />
+          </div>
+          <div className="md:col-span-2">
+            <div
+              className="rounded-xl border-2 border-dashed p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between"
+              style={{ borderColor: gpsState === 'ok' ? '#16A34A' : 'var(--border-color-strong)', backgroundColor: gpsState === 'ok' ? 'rgba(22,163,74,0.06)' : 'transparent' }}>
+              
+              <div className="flex items-start gap-3">
+                <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: gpsState === 'ok' ? '#16A34A' : '#EA580C' }} />
+                <div>
+                  <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>
+                    {gpsState === 'ok' ? 'Ubicación agregada' : '¿Estás en el lugar de la instalación?'}
+                  </p>
+                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                    {gpsState === 'ok' ?
+                    <a href={tankFormData.gps} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Ver en Google Maps</a> :
+                    gpsState === 'error' ?
+                    'No pudimos obtener tu ubicación. Revisa el permiso del navegador o escribe la dirección.' :
+                    'Comparte tu ubicación para que nuestro chofer llegue directo.'}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={useMyLocation}
+                disabled={gpsState === 'loading'}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider border-2 transition-colors hover:border-[#FB900D] disabled:opacity-60 flex-shrink-0"
+                style={{ borderColor: 'var(--border-color-strong)', color: 'var(--text-primary)' }}>
+                
+                <MapPin className="w-4 h-4" style={{ color: '#EA580C' }} />
+                {gpsState === 'loading' ? 'Buscando…' : gpsState === 'ok' ? 'Actualizar' : 'Usar mi ubicación'}
+              </button>
+            </div>
           </div>
         </div>
       </FormBlock>
@@ -1695,7 +1759,11 @@ export function OrderSection() {
           provincia: '',
           municipio: '',
           direccion: '',
-          email: ''
+          email: '',
+          sector: '',
+          calle: '',
+          referencia: '',
+          gps: ''
         });
         setSelectedSize('');
         setCreditFormData(initialCreditData);
