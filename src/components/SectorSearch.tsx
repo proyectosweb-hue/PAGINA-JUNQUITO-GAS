@@ -5,7 +5,9 @@ type Suggestion = { name: string; detail: string };
 
 // Límites aproximados de República Dominicana (oeste, sur, este, norte)
 const DR_BBOX = '-72.1,17.4,-68.2,20.1';
-const PLACE_TYPES = new Set(['district', 'locality', 'city', 'suburb', 'neighbourhood', 'quarter', 'village', 'hamlet']);
+const PLACE_VALUES = new Set(['suburb', 'neighbourhood', 'quarter', 'village', 'hamlet', 'locality', 'isolated_dwelling', 'town', 'city_block', 'residential', 'allotments']);
+const PLACE_KEYS = new Set(['place', 'landuse', 'boundary']);
+const norm = (t: string) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /**
  * Campo de sector/barrio con sugerencias de OpenStreetMap (servicio Photon).
@@ -42,24 +44,30 @@ export function SectorSearch({
     const t = window.setTimeout(async () => {
       setLoading(true);
       try {
-        const query = [q, municipio, provincia].filter(Boolean).join(', ');
-        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=12&bbox=${DR_BBOX}`;
+        const url = `https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=25&bbox=${DR_BBOX}`;
         const res = await fetch(url, { signal: ctrl.signal });
         const data = await res.json();
         const seen = new Set<string>();
-        const list: Suggestion[] = [];
+        const list: (Suggestion & { score: number })[] = [];
+        const m = norm(municipio);
+        const pr = norm(provincia);
         for (const f of data.features || []) {
           const p = f.properties || {};
           if (p.countrycode && p.countrycode !== 'DO') continue;
-          const kind = p.osm_key === 'place' ? p.osm_value : p.type;
-          if (!PLACE_TYPES.has(kind) && !PLACE_TYPES.has(p.type)) continue;
           if (!p.name) continue;
-          const detail = [p.city || p.district, p.county || p.state].filter((x: string) => x && x !== p.name).join(', ');
-          const key = `${p.name}|${detail}`.toLowerCase();
+          if (['highway', 'amenity', 'shop', 'building', 'office', 'tourism'].includes(p.osm_key)) continue;
+          const okPlace = PLACE_KEYS.has(p.osm_key) && (p.osm_key !== 'landuse' || p.osm_value === 'residential');
+          const okType = ['district', 'locality'].includes(p.type) && p.osm_key !== 'highway' && p.osm_key !== 'amenity' && p.osm_key !== 'shop';
+          if (!okPlace && !okType && !PLACE_VALUES.has(p.osm_value)) continue;
+          const detail = [p.city || p.district || p.locality, p.county || p.state].filter((x: string) => x && x !== p.name).join(', ');
+          const key = `${norm(p.name)}|${norm(detail)}`;
           if (seen.has(key)) continue;
           seen.add(key);
-          list.push({ name: p.name, detail });
+          const where = norm([p.city, p.district, p.county, p.state].join(' '));
+          const score = (m && where.includes(m) ? 2 : 0) + (pr && where.includes(pr) ? 1 : 0);
+          list.push({ name: p.name, detail, score });
         }
+        list.sort((x, y) => y.score - x.score);
         setItems(list.slice(0, 6));
         setOpen(true);
         setActive(-1);
