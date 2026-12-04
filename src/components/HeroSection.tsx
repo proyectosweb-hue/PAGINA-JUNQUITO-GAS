@@ -149,14 +149,10 @@ export function HeroSection() {
           <img
             src="/hero-estacion.webp"
             alt=""
-            className="absolute inset-y-0 right-0 w-[62%] h-full object-cover object-[8%_50%]"
+            className="absolute inset-y-0 right-0 w-[90%] xl:w-[86%] h-full object-cover object-[0%_50%]"
           />
           <div
-            className="absolute inset-0 [clip-path:polygon(44%_100%,55.5%_86%,54.5%_100%)] xl:[clip-path:polygon(36%_100%,48%_86%,46.5%_100%)]"
-            style={{ backgroundColor: ORANGE }}
-          />
-          <div
-            className="absolute inset-0 [clip-path:polygon(0_0,67%_0,53.2%_100%,0_100%)] xl:[clip-path:polygon(0_0,60%_0,45.2%_100%,0_100%)]"
+            className="absolute inset-0 [clip-path:polygon(0_0,65.2%_0,52.6%_100%,0_100%)] xl:[clip-path:polygon(0_0,58.2%_0,44.6%_100%,0_100%)]"
             style={{ backgroundColor: YELLOW }}
           />
           <div
@@ -237,7 +233,7 @@ export function HeroSection() {
                   <f.icon className="w-7 h-7" style={{ color: f.fg }} strokeWidth={2} />
                 </span>
                 <div>
-                  <h3 className="text-xl sm:text-2xl font-black mb-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <h3 className="text-lg sm:text-xl font-black mb-1.5 lg:whitespace-nowrap" style={{ color: 'var(--text-primary)' }}>
                     {f.title}
                   </h3>
                   <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
