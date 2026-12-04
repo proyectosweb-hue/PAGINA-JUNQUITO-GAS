@@ -106,12 +106,13 @@ export function PrivacidadPage() {
               {ul([
                 <>{b('Solicitud de tanque:')} nombre, apellido, teléfono, correo, provincia, municipio, sector, calle, punto de referencia y, si pulsas “Usar mi ubicación”, las coordenadas de ese lugar.</>,
                 <>{b('Solicitud de crédito comercial:')} datos de la empresa (nombre, RNC, dirección, teléfono, correo, actividad), datos del propietario (nombre, cédula, teléfono, dirección), condiciones de pago, consumo estimado y referencias bancarias y comerciales.</>,
-                <>{b('Trabaja con nosotros:')} nombre, correo, teléfono, puesto deseado, mensaje y el CV que adjuntes. Este formulario abre tu programa de correo y el mensaje lo envías tú.</>,
+                <>{b('Trabaja con nosotros:')} nombre, correo, teléfono, puesto deseado, mensaje y el CV que adjuntes.</>,
                 <>{b('WhatsApp, teléfono o correo:')} lo que nos escribas cuando nos contactas por esos medios.</>
               ])}
               <p>
-                No usamos cookies de publicidad ni herramientas de rastreo. El sitio solo guarda en tu navegador si prefieres el
-                modo claro u oscuro.
+                No usamos cookies de publicidad. Para saber cuántas personas visitan el sitio usamos Vercel Web Analytics, que
+                cuenta las visitas de forma anónima y sin cookies. El sitio también guarda en tu navegador si prefieres el modo
+                claro u oscuro.
               </p>
             </>
           )
@@ -142,7 +143,8 @@ export function PrivacidadPage() {
               <p>Solo con quienes nos ayudan a darte el servicio:</p>
               {ul([
                 <>{b('EmailJS:')} servicio que lleva el contenido de los formularios de solicitud a nuestro correo.</>,
-                <>{b('Vercel:')} empresa que aloja este sitio web.</>,
+                <>{b('FormSubmit:')} servicio que lleva a nuestro equipo de Recursos Humanos el formulario de empleo y el CV que adjuntes.</>,
+                <>{b('Vercel:')} empresa que aloja este sitio web y cuenta las visitas de forma anónima.</>,
                 <>{b('Buscador de sectores (Photon / OpenStreetMap):')} recibe solo el texto que escribes en “Sector o barrio” para sugerirte nombres; no recibe tus otros datos.</>,
                 <>{b('WhatsApp y Google Maps:')} cuando tú decides abrir un enlace hacia ellos.</>,
                 'Autoridades, cuando la ley lo exija.'

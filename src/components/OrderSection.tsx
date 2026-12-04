@@ -350,10 +350,45 @@ function Chevron() {
     </svg>);
 
 }
+// --- Protección básica contra spam ---
+// 1) campo trampa invisible (los bots lo llenan), 2) tiempo mínimo en la página, 3) máximo de envíos por equipo.
+const HONEYPOT = 'sitio_web';
+const MIN_MS = 4000;
+const MAX_SENDS = 3;
+const WINDOW_MS = 30 * 60 * 1000;
+type SpamResult = 'ok' | 'bot' | 'limit';
+function spamCheck(form: HTMLFormElement, startedAt: number): SpamResult {
+  const trap = form.elements.namedItem(HONEYPOT) as HTMLInputElement | null;
+  if (trap && trap.value.trim() !== '') return 'bot';
+  if (Date.now() - startedAt < MIN_MS) return 'bot';
+  try {
+    const now = Date.now();
+    const sends: number[] = JSON.parse(localStorage.getItem('jg-envios') || '[]').filter((t: number) => now - t < WINDOW_MS);
+    if (sends.length >= MAX_SENDS) return 'limit';
+  } catch {}
+  return 'ok';
+}
+function recordSend() {
+  try {
+    const now = Date.now();
+    const sends: number[] = JSON.parse(localStorage.getItem('jg-envios') || '[]').filter((t: number) => now - t < WINDOW_MS);
+    localStorage.setItem('jg-envios', JSON.stringify([...sends, now]));
+  } catch {}
+}
+const LIMIT_MSG = 'Ya recibimos varias solicitudes desde este equipo. Si necesitas algo más, escríbenos por WhatsApp al 809-247-2104.';
+function Honeypot() {
+  return (
+    <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+      <label htmlFor={HONEYPOT}>No llenar este campo</label>
+      <input type="text" id={HONEYPOT} name={HONEYPOT} tabIndex={-1} autoComplete="off" defaultValue="" />
+    </div>);
+}
+
 // --- Main Component ---
 export function OrderSection() {
   const navigate = useNavigate();
   const [step, setStep] = useState(1);
+  const startedAt = useRef(Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [selectedSize, setSelectedSize] = useState('');
@@ -940,10 +975,13 @@ export function OrderSection() {
       }));
     }
   };
-  const handleTankSubmit = async (e: React.FormEvent) => {
+  const handleTankSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setSubmitError(null);
+    const check = spamCheck(e.currentTarget, startedAt.current);
+    if (check === 'bot') { setStep(2); return; }
+    if (check === 'limit') { setSubmitError(LIMIT_MSG); return; }
+    setIsSubmitting(true);
     try {
       const fullAddress = [
       tankFormData.direccion,
@@ -970,6 +1008,7 @@ export function OrderSection() {
         templateParams,
         '2Y7qV78KKkpt8cRDy'
       );
+      recordSend();
       setStep(2);
     } catch (error) {
       console.error(error);
@@ -980,10 +1019,13 @@ export function OrderSection() {
       setIsSubmitting(false);
     }
   };
-  const handleCreditSubmit = async (e: React.FormEvent) => {
+  const handleCreditSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
     setSubmitError(null);
+    const check = spamCheck(e.currentTarget, startedAt.current);
+    if (check === 'bot') { setCreditFormSubmitted(true); setStep(3); return; }
+    if (check === 'limit') { setSubmitError(LIMIT_MSG); return; }
+    setIsSubmitting(true);
     try {
       const templateParams = {
         ...creditFormData,
@@ -1002,6 +1044,7 @@ export function OrderSection() {
         templateParams as any,
         '2Y7qV78KKkpt8cRDy'
       );
+      recordSend();
       setCreditFormSubmitted(true);
       setStep(3);
     } catch (error) {
@@ -1144,7 +1187,7 @@ export function OrderSection() {
 
   };
   const renderTankForm = () =>
-  <form onSubmit={handleTankSubmit} className="space-y-7 sm:space-y-10">
+  <form onSubmit={handleTankSubmit} className="relative space-y-7 sm:space-y-10">
       {/* 1. Tanque */}
       <FormBlock n={1} title="Elige el tamaño de tu tanque" hint="60–120 galones para casas · 250–1,000 para negocios y operaciones">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3">
@@ -1326,10 +1369,11 @@ export function OrderSection() {
           </div>
         </div>
     }
+    <Honeypot />
     </form>;
 
   const renderCreditForm = () =>
-  <form onSubmit={handleCreditSubmit} className="space-y-8">
+  <form onSubmit={handleCreditSubmit} className="relative space-y-8">
       <div className="bg-[#FCEE02]/10 p-4 rounded-xl border border-[#FCEE02]">
         <h3
         className="font-bold text-lg flex items-center gap-2"
@@ -1732,6 +1776,7 @@ export function OrderSection() {
       <p className="text-[13px] text-center sm:text-right" style={{ color: 'var(--text-muted)' }}>
         Al enviar aceptas nuestra <a href="/privacidad" target="_blank" className="underline underline-offset-2">Política de privacidad</a>. La solicitud está sujeta a evaluación.
       </p>
+    <Honeypot />
     </form>;
 
   const renderSuccess = () =>
