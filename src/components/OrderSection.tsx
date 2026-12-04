@@ -1,4 +1,4 @@
-import React, { useState, useRef, Fragment, Component } from 'react';
+import React, { useState, useRef, useEffect, Fragment, Component } from 'react';
 import {
   Send,
   CheckCircle,
@@ -13,6 +13,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
 import { SectorSearch } from './SectorSearch';
+import { formatPhone, PHONE_PATTERN, PHONE_TITLE } from '../phone';
 import { Droplets, MapPin, User, Info, Phone } from 'lucide-react';
 import { YELLOW, BlurBg } from './brand';
 import { waLink, WhatsAppIcon } from './WhatsAppButton';
@@ -384,6 +385,17 @@ function Honeypot() {
     </div>);
 }
 
+// --- Borrador: lo que el cliente escribe se guarda en su navegador hasta que envía ---
+const DRAFT_KEY = 'jg-solicitud-borrador';
+const DRAFT_DAYS = 7;
+const EMPTY_TANK = {
+  tankSize: '', nombre: '', apellido: '', telefono: '', provincia: '', municipio: '',
+  direccion: '', email: '', sector: '', calle: '', referencia: '', gps: ''
+};
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch {}
+}
+
 // --- Main Component ---
 export function OrderSection() {
   const navigate = useNavigate();
@@ -409,6 +421,43 @@ export function OrderSection() {
   const [creditFormData, setCreditFormData] =
   useState<CreditFormData>(initialCreditData);
   const [creditFormSubmitted, setCreditFormSubmitted] = useState(false);
+  const [draftReady, setDraftReady] = useState(false);
+  const [draftRestored, setDraftRestored] = useState(false);
+
+  // Al abrir: si hay un borrador reciente, lo devolvemos al formulario
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const d = JSON.parse(raw);
+        if (d && Date.now() - d.savedAt < DRAFT_DAYS * 864e5 && d.tank) {
+          setTankFormData({ ...EMPTY_TANK, ...d.tank });
+          if (d.size) setSelectedSize(d.size);
+          setDraftRestored(true);
+        } else {
+          clearDraft();
+        }
+      }
+    } catch {}
+    setDraftReady(true);
+  }, []);
+
+  // Mientras escribe (paso 1), guardamos el borrador
+  useEffect(() => {
+    if (!draftReady || step !== 1) return;
+    const hasData = selectedSize || Object.entries(tankFormData).some(([k, v]) => k !== 'direccion' && v);
+    try {
+      if (hasData) localStorage.setItem(DRAFT_KEY, JSON.stringify({ savedAt: Date.now(), size: selectedSize, tank: tankFormData }));
+      else clearDraft();
+    } catch {}
+  }, [draftReady, step, selectedSize, tankFormData]);
+
+  const resetDraft = () => {
+    clearDraft();
+    setTankFormData({ ...EMPTY_TANK });
+    setSelectedSize('');
+    setDraftRestored(false);
+  };
   const hiddenFormRef = useRef<HTMLFormElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   // Available municipios based on selected provincia
@@ -910,7 +959,7 @@ export function OrderSection() {
     } else {
       setTankFormData((prev) => withDir({
         ...prev,
-        [id]: value
+        [id]: id === 'telefono' ? formatPhone(value) : value
       }));
     }
   };
@@ -936,7 +985,8 @@ export function OrderSection() {
     HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
 
   {
-    const { id, value, type } = e.target;
+    const { id, type } = e.target;
+    const value = id === 'telefonoEmpresa' || id === 'telefonoPropietario' ? formatPhone(e.target.value) : e.target.value;
     if (type === 'checkbox') {
       const checked = (e.target as HTMLInputElement).checked;
       if (id.startsWith('sector_')) {
@@ -1009,6 +1059,8 @@ export function OrderSection() {
         '2Y7qV78KKkpt8cRDy'
       );
       recordSend();
+      clearDraft();
+      setDraftRestored(false);
       setStep(2);
     } catch (error) {
       console.error(error);
@@ -1188,6 +1240,17 @@ export function OrderSection() {
   };
   const renderTankForm = () =>
   <form onSubmit={handleTankSubmit} className="relative space-y-7 sm:space-y-10">
+      {draftRestored &&
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-xl border px-4 py-3 text-sm" style={{ backgroundColor: 'rgba(252,238,2,0.12)', borderColor: 'rgba(251,144,13,0.45)', color: 'var(--text-primary)' }}>
+          <span className="flex items-start gap-2 flex-1">
+            <Info className="w-5 h-5 flex-shrink-0 text-[#EA580C]" />
+            Recuperamos los datos que habías escrito. Revisa y continúa.
+          </span>
+          <button type="button" onClick={resetDraft} className="self-start sm:self-auto font-bold underline underline-offset-2 text-[#EC2424]">
+            Empezar de nuevo
+          </button>
+        </div>
+    }
       {/* 1. Tanque */}
       <FormBlock n={1} title="Elige el tamaño de tu tanque" hint="60–120 galones para casas · 250–1,000 para negocios y operaciones">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 sm:gap-3">
@@ -1242,7 +1305,7 @@ export function OrderSection() {
           </div>
           <div className="col-span-2 md:col-span-1">
             <label htmlFor="telefono" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Teléfono / WhatsApp *</label>
-            <input type="tel" id="telefono" autoComplete="tel" inputMode="tel" value={tankFormData.telefono} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="(809) 000-0000" />
+            <input type="tel" id="telefono" autoComplete="tel" inputMode="tel" pattern={PHONE_PATTERN} title={PHONE_TITLE} value={tankFormData.telefono} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="(809) 000-0000" />
           </div>
           <div className="col-span-2 md:col-span-1">
             <label htmlFor="email" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Correo electrónico *</label>
@@ -1450,7 +1513,10 @@ export function OrderSection() {
           <input
           type="tel"
           id="telefonoEmpresa"
-          placeholder="Teléfono *"
+          inputMode="tel"
+          pattern={PHONE_PATTERN}
+          title={PHONE_TITLE}
+          placeholder="Teléfono * (809) 000-0000"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.telefonoEmpresa}
@@ -1489,6 +1555,9 @@ export function OrderSection() {
           <input
           type="tel"
           id="telefonoPropietario"
+          inputMode="tel"
+          pattern={PHONE_PATTERN}
+          title={PHONE_TITLE}
           placeholder="Teléfono del Propietario"
           className={inputClass}
           style={inputStyle}

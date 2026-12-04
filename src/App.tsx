@@ -12,7 +12,7 @@ import { PricesSection } from './components/PricesSection';
 import { StationsSection } from './components/StationsSection';
 import { CareersSection } from './components/CareersSection';
 import { Footer } from './components/Footer';
-import { WhatsAppButton } from './components/WhatsAppButton';
+import { WhatsAppButton, MobileActionBar } from './components/WhatsAppButton';
 import { PAGES } from './seo';
 import { scrollToId } from './scroll';
 import { DeliveryBar, DeliverySection } from './components/DeliverySection';
@@ -45,20 +45,28 @@ const routeNavItems = [
 function useTheme() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') as 'light' | 'dark' | null;
-    const initialTheme = savedTheme || 'light';
-    setTheme(initialTheme);
-    document.documentElement.setAttribute('data-theme', initialTheme);
-    if (initialTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    const apply = (t: 'light' | 'dark') => {
+      setTheme(t);
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.toggle('dark', t === 'dark');
+    };
+    let saved: string | null = null;
+    try { saved = localStorage.getItem('theme'); } catch {}
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    apply(saved === 'light' || saved === 'dark' ? saved : mq.matches ? 'dark' : 'light');
+    // Si el visitante no ha elegido, seguimos al sistema cuando cambie
+    const onChange = (e: MediaQueryListEvent) => {
+      let s: string | null = null;
+      try { s = localStorage.getItem('theme'); } catch {}
+      if (s !== 'light' && s !== 'dark') apply(e.matches ? 'dark' : 'light');
+    };
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
   }, []);
   const toggleTheme = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
-    localStorage.setItem('theme', newTheme);
+    try { localStorage.setItem('theme', newTheme); } catch {}
     document.documentElement.setAttribute('data-theme', newTheme);
     if (newTheme === 'dark') {
       document.documentElement.classList.add('dark');
@@ -371,6 +379,8 @@ export function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <WhatsAppButton />
+        <MobileActionBar />
+        <div className="h-[76px] lg:hidden" style={{ backgroundColor: '#251F1F' }} aria-hidden="true" />
       </div>
     </>);
 

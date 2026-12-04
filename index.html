@@ -9,6 +9,17 @@
       content="Junquito Gas: GLP y gasoil a domicilio en todo el país para hogares, negocios y operaciones. Instalación de tanques, flota propia, 10 estaciones y precios oficiales del MICM cada semana."
     />
     <meta name="theme-color" content="#251F1F" />
+    <script>
+      // Tema antes de pintar: el que eligió el visitante o, si no eligió, el de su teléfono/computadora
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          document.documentElement.setAttribute('data-theme', t);
+          if (t === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
+      })();
+    </script>
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />

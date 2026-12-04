@@ -12,6 +12,7 @@ import {
   AlertCircle } from
 'lucide-react';
 import { AnimateOnScroll } from './AnimateOnScroll';
+import { formatPhone, PHONE_PATTERN, PHONE_TITLE } from '../phone';
 import { DARK, RED, YELLOW, SectionHeading, BlurBg, ON_DARK } from './brand';
 // Las solicitudes llegan por FormSubmit (formsubmit.co) a RR. HH., con el CV adjunto.
 // La primera vez, FormSubmit envía un correo de activación a TO_EMAIL: hay que abrirlo y pulsar "Activate Form".
@@ -50,7 +51,7 @@ export function CareersSection() {
     const { id, value } = e.target;
     setFormData((prev) => ({
       ...prev,
-      [id]: value
+      [id]: id === 'telefono' ? formatPhone(value) : value
     }));
   };
   const cvRef = useRef<HTMLInputElement>(null);
@@ -243,6 +244,10 @@ export function CareersSection() {
                     </label>
                     <input
                       type="tel"
+                      inputMode="tel"
+                      autoComplete="tel"
+                      pattern={PHONE_PATTERN}
+                      title={PHONE_TITLE}
                       id="telefono"
                       name="Telefono"
                       required
@@ -250,7 +255,7 @@ export function CareersSection() {
                       onChange={handleChange}
                       className={inputClass}
                       style={inputStyle}
-                      placeholder="(000) 000-0000" />
+                      placeholder="(809) 000-0000" />
                     
                   </div>
                   <div className="space-y-2">
