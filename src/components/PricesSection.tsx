@@ -8,7 +8,7 @@ import {
   Minus } from
 'lucide-react';
 import { AnimateOnScroll } from './AnimateOnScroll';
-import { DARK, ORANGE, RED, YELLOW, SectionHeading } from './brand';
+import { DARK, RED, YELLOW } from './brand';
 
 // ╔══════════════════════════════════════════════════════════╗
 // ║  👇 ÚNICO LUGAR QUE DEBES EDITAR CADA VIERNES  👇          ║
@@ -45,131 +45,90 @@ export const fuels = prices.map((p) => ({ ...p, ...META[p.name] }));
 const MICM_URL =
 'https://micm.gob.do/direcciones/combustibles/avisos-semanales-de-precios/avisos-semanales-de-precios-de-combustibles/';
 
-// Grupo de cada fila (color de la marca en la barra lateral)
-const GROUPS = [
-{ key: 'GLP', color: ORANGE, rows: [0], labels: ['GLP'], subs: ['Gas licuado de petróleo'] },
-{ key: 'Gasolina', color: RED, rows: [1, 2], labels: ['Premium', 'Regular'], subs: ['Gasolina', 'Gasolina'] },
-{ key: 'Gasoil', color: 'var(--text-primary)', rows: [3, 4], labels: ['Óptimo', 'Regular'], subs: ['Gasoil', 'Gasoil'] }];
-
-
-// Cambio vs semana anterior
-function ChangeBadge({ trend, change }: {trend: number;change: string;}) {
-  const up = trend === 1;
-  const down = trend === -1;
-  const Icon = up ? ArrowUpRight : down ? ArrowDownRight : Minus;
-  const label = up ? `Sube RD$ ${change}` : down ? `Baja RD$ ${change}` : 'Sin cambio';
-  const color = up ? '#DC2626' : down ? '#16A34A' : 'var(--text-muted)';
-  const bg = up ? 'rgba(220,38,38,0.08)' : down ? 'rgba(22,163,74,0.08)' : 'var(--bg-secondary)';
+// Símbolo de cambio vs semana anterior, como en los posts de redes: "=" igual, ▲ sube, ▼ baja
+function Trend({ trend, change, big }: {trend: number;change: string;big?: boolean;}) {
+  if (trend === 1)
   return (
-    <span
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap"
-      style={{ color, backgroundColor: bg }}>
-      
-      <Icon className="w-3.5 h-3.5" strokeWidth={2.75} />
-      {label}
+    <span className={`inline-flex items-center gap-1 font-black ${big ? 'text-base' : 'text-sm'}`} style={{ color: '#DC2626' }}>
+        <ArrowUpRight className="w-4 h-4" strokeWidth={3} /> Sube RD$ {change}
+      </span>);
+
+  if (trend === -1)
+  return (
+    <span className={`inline-flex items-center gap-1 font-black ${big ? 'text-base' : 'text-sm'}`} style={{ color: '#16A34A' }}>
+        <ArrowDownRight className="w-4 h-4" strokeWidth={3} /> Baja RD$ {change}
+      </span>);
+
+  return (
+    <span className="inline-flex items-center gap-2" style={{ color: DARK }} title="Sin cambio vs. semana anterior">
+      <span className={`font-black leading-none ${big ? 'text-3xl' : 'text-2xl'}`}>=</span>
+      <span className="text-[11px] font-bold uppercase tracking-wider text-gray-500">Sin cambio</span>
     </span>);
 
 }
 
-export function PricesSection() {
+function PriceTile({ name, price, trend, change, big }: {name: string;price: string;trend: number;change: string;big?: boolean;}) {
   return (
-    <section
-      className="py-20 sm:py-24 transition-colors duration-300"
-      style={{ backgroundColor: 'var(--bg-secondary)' }}>
+    <div
+      className={`rounded-2xl bg-white text-center flex flex-col items-center justify-center gap-1 ${big ? 'px-8 py-6 sm:py-7' : 'px-4 py-5 sm:py-6'}`}
+      style={{ boxShadow: '6px 8px 0 rgba(0,0,0,0.35)' }}>
       
-      <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
-        <AnimateOnScroll>
-          <SectionHeading
-            kicker="Precios oficiales del MICM"
-            title="Precios de"
-            accent="la semana"
-            description="Precios por galón vigentes en nuestras estaciones y cómo cambiaron respecto a la semana anterior." />
-          
-        </AnimateOnScroll>
+      <span className={`font-black leading-tight ${big ? 'text-lg sm:text-2xl' : 'text-base sm:text-xl'}`} style={{ color: '#EA580C' }}>
+        {name}
+      </span>
+      <span className={`font-black tabular-nums whitespace-nowrap ${big ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-3xl'}`} style={{ color: '#111111' }}>
+        RD$ {price}
+      </span>
+      <Trend trend={trend} change={change} big={big} />
+    </div>);
 
-        <div className="grid grid-cols-1 lg:grid-cols-[8fr_4fr] gap-6 items-stretch">
+}
+
+export function PricesSection() {
+  const [glp, premium, regular, optimo, gasoilRegular] = fuels;
+  return (
+    <section className="relative overflow-hidden text-white" style={{ backgroundColor: DARK }}>
+      {/* Título como en los posts */}
+      <div className="relative z-10 px-6 py-6 sm:py-8 text-center" style={{ backgroundColor: RED }}>
+        <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black italic uppercase tracking-tight leading-none" style={{ textShadow: '3px 3px 0 rgba(0,0,0,0.35)' }}>
+          Precios de los combustibles
+        </h2>
+        <p className="mt-3 text-sm sm:text-lg font-black italic uppercase tracking-wide">
+          Semana del {VIGENCIA}
+        </p>
+      </div>
+
+      {/* Fondo: foto desenfocada */}
+      <div className="relative">
+      <div className="absolute inset-0" aria-hidden="true">
+        <img src="/hero-estacion.webp" alt="" className="w-full h-full object-cover scale-110 blur-md" />
+        <div className="absolute inset-0" style={{ backgroundColor: 'rgba(37,31,31,0.55)' }} />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-5 sm:px-6 md:px-12 max-w-4xl py-12 sm:py-16">
         <AnimateOnScroll direction="up">
-          <div
-            className="rounded-2xl overflow-hidden border"
-            style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
-            
-            {/* Encabezado de la tabla */}
-            <div
-              className="hidden sm:grid grid-cols-[1fr_auto_200px] gap-6 px-8 py-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white/70"
-              style={{ backgroundColor: DARK }}>
-              
-              <span>Combustible</span>
-              <span className="text-right">Precio por galón</span>
-              <span className="text-right">Vs. semana anterior</span>
-            </div>
-
-            {GROUPS.map((group) =>
-            group.rows.map((rowIndex, i) => {
-              const fuel = fuels[rowIndex];
-              const isGlp = group.key === 'GLP';
-              return (
-                <div
-                  key={fuel.name}
-                  className="relative grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_auto_200px] items-center gap-x-6 gap-y-2 px-6 sm:px-8 py-5 border-t first:border-t-0"
-                  style={{ borderColor: 'var(--border-color)' }}>
-                  
-                    <span className="absolute left-0 top-0 bottom-0 w-1" style={{ backgroundColor: group.color }} />
-                    <div className="min-w-0">
-                      <span
-                      className="block text-[11px] font-bold uppercase tracking-[0.18em]"
-                      style={{ color: 'var(--text-muted)' }}>
-                      
-                        {group.subs[i]}
-                      </span>
-                      <span
-                      className={`block font-black ${isGlp ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'}`}
-                      style={{ color: 'var(--text-primary)' }}>
-                      
-                        {group.labels[i]}
-                      </span>
-                    </div>
-                    <span className="text-right whitespace-nowrap tabular-nums" style={{ color: 'var(--text-primary)' }}>
-                      <span className="text-xs sm:text-sm font-semibold mr-1.5" style={{ color: 'var(--text-muted)' }}>
-                        RD$
-                      </span>
-                      <span className={`font-black ${isGlp ? 'text-3xl sm:text-4xl' : 'text-2xl sm:text-3xl'}`}>{fuel.price}</span>
-                    </span>
-                    <span className="col-span-2 sm:col-span-1 sm:text-right">
-                      <ChangeBadge trend={fuel.trend} change={fuel.change} />
-                    </span>
-                  </div>);
-
-            })
-            )}
+          <div className="relative grid grid-cols-2 gap-x-5 sm:gap-x-16 gap-y-5 sm:gap-y-7">
+            <span className="absolute left-1/2 top-2 bottom-2 w-0.5 -translate-x-1/2 bg-white/50" aria-hidden="true" />
+            <PriceTile name="Gasolina Premium" price={premium.price} trend={premium.trend} change={premium.change} />
+            <PriceTile name="Gasolina Regular" price={regular.price} trend={regular.trend} change={regular.change} />
+            <PriceTile name="Gasoil Óptimo" price={optimo.price} trend={optimo.trend} change={optimo.change} />
+            <PriceTile name="Gasoil Regular" price={gasoilRegular.price} trend={gasoilRegular.trend} change={gasoilRegular.change} />
+          </div>
+          <div className="mt-5 sm:mt-7 max-w-md mx-auto">
+            <PriceTile name="Gas Licuado de Petróleo (GLP)" price={glp.price} trend={glp.trend} change={glp.change} big />
           </div>
         </AnimateOnScroll>
 
-        <AnimateOnScroll direction="up" delay={0.1} className="h-full">
-          <aside className="relative h-full rounded-2xl p-7 sm:p-8 text-white overflow-hidden flex flex-col" style={{ backgroundColor: DARK }}>
-            <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
-            <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/55">Vigencia</span>
-            <span className="mt-1 text-2xl sm:text-3xl font-black">{VIGENCIA}</span>
-            <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white/85">
-              <span className="w-2 h-2 rounded-full bg-green-400" />
-              Precios vigentes
-            </span>
-            <p className="mt-6 text-sm sm:text-base leading-relaxed text-white/70">
-              El Ministerio de Industria, Comercio y Mipymes (MICM) publica cada semana los precios
-              oficiales de los combustibles. Actualizamos esta tabla con cada aviso semanal.
-            </p>
-            <a
-              href={MICM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-auto pt-8 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-[0.12em] transition-opacity hover:opacity-80"
-              style={{ color: YELLOW }}>
-              
-              Ver aviso oficial del MICM
-              <ArrowUpRight className="w-4 h-4" strokeWidth={2.5} />
+        <div className="mt-10 flex flex-col items-center gap-4 text-center">
+          <img src="/logo-junquito-gas.webp" alt="Junquito Gas" width={600} height={320} className="h-16 sm:h-20 w-auto" />
+          <p className="text-sm text-white/80">
+            Precios oficiales por galón publicados por el MICM ·{' '}
+            <a href={MICM_URL} target="_blank" rel="noopener noreferrer" className="font-bold underline underline-offset-4 hover:text-[#FCEE02]">
+              Ver aviso oficial
             </a>
-          </aside>
-        </AnimateOnScroll>
+          </p>
         </div>
+      </div>
       </div>
     </section>);
 

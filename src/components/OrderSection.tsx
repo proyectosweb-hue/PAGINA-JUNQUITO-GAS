@@ -10,7 +10,10 @@ import {
   FileText,
   AlertCircle } from
 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import emailjs from '@emailjs/browser';
+import { YELLOW } from './brand';
+import { waLink, WhatsAppIcon } from './WhatsAppButton';
 import { jsPDF } from 'jspdf';
 // --- Constants & Types ---
 const tankSizes = [
@@ -301,6 +304,7 @@ const inputClass =
 'w-full px-4 py-3 border focus:outline-none focus:border-[#FCEE02] focus:ring-2 focus:ring-[#FCEE02]/20 transition-all rounded-lg';
 // --- Main Component ---
 export function OrderSection() {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -943,7 +947,7 @@ export function OrderSection() {
   };
   // --- Render ---
   const renderStepIndicator = () =>
-  <div className="flex items-center justify-center mb-12 gap-2 sm:gap-4">
+  <div className="flex items-center justify-center mb-10 gap-2 sm:gap-4">
       {[
     {
       num: 1,
@@ -985,7 +989,7 @@ export function OrderSection() {
               {step > s.num ? '✓' : s.num}
             </div>
             <span
-          className="hidden sm:inline font-bold uppercase text-xs"
+          className="font-bold uppercase text-[11px] sm:text-xs tracking-wider"
           style={{
             color:
             step >= s.num ? 'var(--text-primary)' : 'var(--text-muted)'
@@ -1014,12 +1018,12 @@ export function OrderSection() {
           {tankSizes.map((tank) =>
         <label
           key={tank.size}
-          className={`cursor-pointer relative p-4 border-2 transition-all duration-200 flex flex-col items-center justify-center gap-2 rounded-xl ${selectedSize === tank.size ? 'border-[#FB900D]' : 'hover:border-[#FCEE02]'}`}
+          className="cursor-pointer relative px-4 py-6 border-2 transition-all duration-200 flex flex-col items-center justify-center gap-1 rounded-xl hover:border-[#FB900D]"
           style={{
             backgroundColor:
             selectedSize === tank.size ?
-            'var(--bg-tertiary)' :
-            'var(--bg-primary)',
+            'rgba(251,144,13,0.08)' :
+            'var(--card-bg)',
             borderColor:
             selectedSize === tank.size ?
             '#FB900D' :
@@ -1035,22 +1039,9 @@ export function OrderSection() {
             className="sr-only"
             required />
           
-              <div
-            className={`w-10 h-10 rounded-full flex items-center justify-center font-black text-sm border-2 ${selectedSize === tank.size ? 'bg-[#FB900D] text-white border-[#FB900D]' : 'text-gray-400'}`}
-            style={
-            selectedSize !== tank.size ?
-            {
-              backgroundColor: 'var(--bg-secondary)',
-              borderColor: 'var(--border-color-strong)'
-            } :
-            {}
-            }>
-            
-                {tank.icon}
-              </div>
               <div className="text-center">
                 <span
-              className="block text-lg font-black"
+              className="block text-3xl font-black tabular-nums"
               style={{
                 color: 'var(--text-primary)'
               }}>
@@ -1062,7 +1053,7 @@ export function OrderSection() {
                 </span>
               </div>
               {selectedSize === tank.size &&
-          <CheckCircle className="absolute top-2 right-2 w-4 h-4 text-[#FB900D]" />
+          <CheckCircle className="absolute top-2.5 right-2.5 w-5 h-5 text-[#FB900D]" />
           }
             </label>
         )}
@@ -1339,7 +1330,7 @@ export function OrderSection() {
         <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full md:w-auto md:min-w-[220px] float-right px-8 py-4 bg-[#EC2424] text-white font-black uppercase tracking-wider hover:bg-[#FB900D] transition-colors duration-300 shadow-lg disabled:opacity-70 flex items-center justify-center gap-2 border-2 border-[#EC2424] hover:border-[#FB900D] rounded-xl">
+        className="w-full md:w-auto md:min-w-[220px] float-right px-8 py-4 bg-[#EC2424] text-white font-black uppercase tracking-wider transition-transform duration-200 hover:-translate-y-0.5 shadow-lg disabled:opacity-70 flex items-center justify-center gap-2 rounded-xl">
         
           {isSubmitting ?
         'Procesando...' :
@@ -1742,7 +1733,7 @@ export function OrderSection() {
         <button
         type="submit"
         disabled={isSubmitting}
-        className="px-8 py-4 bg-[#FCEE02] text-black font-black uppercase tracking-wider hover:bg-[#FB900D] hover:text-white transition-colors shadow-lg rounded-xl flex items-center gap-2">
+        className="px-8 py-4 bg-[#EC2424] text-white font-black uppercase tracking-wider transition-transform hover:-translate-y-0.5 shadow-lg rounded-xl flex items-center gap-2">
         
           {isSubmitting ?
         'Enviando...' :
@@ -1836,43 +1827,53 @@ export function OrderSection() {
     </div>;
 
   return (
-    <section
-      className="py-24 relative overflow-hidden border-y-4 border-[#FCEE02] transition-colors duration-300"
-      style={{
-        backgroundColor: 'var(--bg-primary)'
-      }}>
-      
-      <div
-        className="absolute inset-0 opacity-5"
-        style={{
-          backgroundImage: 'radial-gradient(#FB900D 1px, transparent 1px)',
-          backgroundSize: '30px 30px'
-        }} />
-      
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="mb-12 text-center max-w-3xl mx-auto">
-          <h1
-            className="text-5xl md:text-6xl font-black uppercase tracking-tighter mb-6"
-            style={{
-              color: 'var(--text-primary)'
-            }}>
+    <section className="transition-colors duration-300" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+      {/* Encabezado oscuro */}
+      <div className="relative pt-20 sm:pt-28 text-white" style={{ backgroundColor: 'var(--panel-dark)' }}>
+        <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl pt-8 sm:pt-10 pb-28 sm:pb-32">
+          <button
+            onClick={() => {
+              navigate('/');
+              window.scrollTo(0, 0);
+            }}
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white/70 transition-colors hover:text-[#FCEE02]">
             
-            Solicitar{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FB900D] to-[#EC2424]">
-              Servicio
-            </span>
+            <ArrowLeft className="w-4 h-4" />
+            Volver al inicio
+          </button>
+          <span className="mt-8 flex items-center gap-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/80">
+            <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: YELLOW }} />
+            Tanques de GLP y crédito comercial
+          </span>
+          <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
+            Solicitar <span style={{ color: YELLOW }}>servicio</span>
           </h1>
-          {renderStepIndicator()}
+          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-white/75">
+            Elige el tamaño de tu tanque y déjanos tus datos. Si eres empresa, en el siguiente paso puedes
+            solicitar crédito comercial.
+          </p>
+          <a
+            href={waLink('Hola Junquito Gas, quiero pedir GLP o gasoil a domicilio.')}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-white/90 underline underline-offset-4 decoration-[#25D366] decoration-2 transition-opacity hover:opacity-80">
+            
+            <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+            ¿Solo necesitas GLP o gasoil a domicilio? Pídelo por WhatsApp
+          </a>
         </div>
+      </div>
 
+      <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-screen-2xl -mt-20 pb-20 sm:pb-24 relative z-10">
         <div
-          className="max-w-4xl mx-auto p-8 md:p-12 border-2 relative shadow-2xl transition-colors duration-300 rounded-2xl"
+          className="max-w-4xl mx-auto p-6 sm:p-10 md:p-12 border relative shadow-xl transition-colors duration-300 rounded-2xl overflow-hidden"
           style={{
             backgroundColor: 'var(--card-bg)',
             borderColor: 'var(--border-color)'
           }}>
           
-          <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#FCEE02] via-[#FB900D] to-[#EC2424] rounded-t-2xl" />
+          <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
+          {renderStepIndicator()}
           {step === 1 && renderTankForm()}
           {step === 2 && renderCreditForm()}
           {step === 3 && renderSuccess()}
