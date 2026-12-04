@@ -7,16 +7,30 @@ import {
   Droplets,
   ArrowUpRight,
   ArrowDownRight,
-  Minus,
 } from 'lucide-react'
 import { fuels, VIGENCIA } from './PricesSection'
 
-function TrendIcon({ trend }: { trend: number }) {
+function TrendBadge({ trend, change }: { trend: number; change: string }) {
+  const base = 'inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide whitespace-nowrap'
   if (trend === 1)
-    return <ArrowUpRight className="w-4 h-4" style={{ color: '#DC2626' }} strokeWidth={2.75} />
+    return (
+      <span className={base} style={{ color: '#DC2626' }}>
+        <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2.75} />
+        Sube {change}
+      </span>
+    )
   if (trend === -1)
-    return <ArrowDownRight className="w-4 h-4" style={{ color: '#16A34A' }} strokeWidth={2.75} />
-  return <Minus className="w-4 h-4" style={{ color: 'var(--text-muted)' }} strokeWidth={2.75} />
+    return (
+      <span className={base} style={{ color: '#16A34A' }}>
+        <ArrowDownRight className="w-3.5 h-3.5" strokeWidth={2.75} />
+        Baja {change}
+      </span>
+    )
+  return (
+    <span className={base} style={{ color: 'var(--text-muted)' }}>
+      Sin cambio
+    </span>
+  )
 }
 
 export function HeroSection() {
@@ -53,7 +67,7 @@ export function HeroSection() {
 
   return (
     <section
-      className="relative w-full overflow-hidden pt-16 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 transition-colors duration-300"
+      className="relative w-full overflow-hidden pt-12 pb-12 sm:pt-16 sm:pb-14 lg:pt-16 lg:pb-16 transition-colors duration-300"
       style={{ backgroundColor: 'var(--bg-primary)', color: 'var(--text-primary)' }}
     >
       {/* Halos de color suaves de fondo */}
@@ -187,14 +201,14 @@ export function HeroSection() {
           {/* Columna derecha: precios de hoy (solo pantallas grandes) */}
           <div className="hidden lg:block lg:col-span-5" style={rise(0.6)}>
             <div
-              className="rounded-3xl p-6 xl:p-7 relative overflow-hidden"
+              className="rounded-3xl p-7 xl:p-9 relative overflow-hidden"
               style={{
                 backgroundColor: 'var(--card-bg)',
                 border: '1px solid var(--border-color)',
                 boxShadow: '0 30px 60px -30px rgba(234,88,12,0.55)',
               }}
             >
-              <div className="flex items-center justify-between gap-3 mb-5">
+              <div className="flex items-center justify-between gap-3 mb-6">
                 <span
                   className="text-sm font-black uppercase tracking-wider"
                   style={{ color: 'var(--text-primary)' }}
@@ -216,21 +230,21 @@ export function HeroSection() {
 
               {/* GLP destacado */}
               <div
-                className="rounded-2xl p-5 mb-4 flex items-center justify-between relative overflow-hidden"
+                className="rounded-2xl p-6 xl:p-7 mb-5 flex items-center justify-between relative overflow-hidden"
                 style={{ backgroundImage: `linear-gradient(135deg, ${glp.from}, ${glp.to})` }}
               >
                 <div className="absolute -top-10 -right-10 w-32 h-32 rounded-full bg-white/15 blur-2xl pointer-events-none" />
                 <div className="flex items-center gap-3 relative z-10">
                   <div className="p-2 rounded-xl bg-white/20">
-                    <Flame className="w-5 h-5 text-white" strokeWidth={2.25} />
+                    <Flame className="w-6 h-6 text-white" strokeWidth={2.25} />
                   </div>
                   <span className="text-sm font-bold uppercase tracking-wider text-white">
                     {glp.name}
                   </span>
                 </div>
                 <div className="text-right relative z-10">
-                  <span className="text-3xl xl:text-4xl font-black tabular-nums text-white">
-                    <span className="text-base font-bold mr-1">RD$</span>
+                  <span className="text-4xl xl:text-5xl font-black tabular-nums text-white">
+                    <span className="text-lg font-bold mr-1">RD$</span>
                     {glp.price}
                   </span>
                 </div>
@@ -241,7 +255,7 @@ export function HeroSection() {
                 {liquids.map((fuel) => (
                   <li
                     key={fuel.name}
-                    className="flex items-center justify-between py-3 border-b last:border-b-0"
+                    className="flex items-center justify-between gap-4 py-4 border-b last:border-b-0"
                     style={{ borderColor: 'var(--border-color)' }}
                   >
                     <span className="flex items-center gap-3">
@@ -250,15 +264,15 @@ export function HeroSection() {
                         style={{ backgroundColor: fuel.solid }}
                       />
                       <span
-                        className="text-sm font-semibold"
+                        className="text-base font-semibold"
                         style={{ color: 'var(--text-secondary)' }}
                       >
                         {fuel.name}
                       </span>
                     </span>
-                    <span className="flex items-center gap-2">
+                    <span className="flex flex-col items-end">
                       <span
-                        className="text-lg font-black tabular-nums"
+                        className="text-xl xl:text-2xl font-black tabular-nums leading-tight"
                         style={{ color: 'var(--text-primary)' }}
                       >
                         <span className="text-xs font-bold mr-1" style={{ color: fuel.solid }}>
@@ -266,7 +280,7 @@ export function HeroSection() {
                         </span>
                         {fuel.price}
                       </span>
-                      <TrendIcon trend={fuel.trend} />
+                      <TrendBadge trend={fuel.trend} change={fuel.change} />
                     </span>
                   </li>
                 ))}
@@ -274,7 +288,7 @@ export function HeroSection() {
 
               <button
                 onClick={() => scrollToSection('precios')}
-                className="mt-5 w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors duration-200"
+                className="mt-6 w-full flex items-center justify-center gap-2 px-5 py-4 rounded-xl text-sm font-bold uppercase tracking-wider transition-colors duration-200"
                 style={{ color: '#EA580C', backgroundColor: 'rgba(234,88,12,0.10)' }}
               >
                 Ver detalle de precios

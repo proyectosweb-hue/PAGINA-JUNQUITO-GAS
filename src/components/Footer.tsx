@@ -30,9 +30,11 @@ export function Footer() {
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center gap-2 mb-6">
               <img
-                src="/NBA_(1).png"
-                alt="Junquito Gas Logo"
-                className="h-24 object-contain"
+                src="/logo-junquito-gas.webp"
+                alt="Junquito Gas"
+                width={600}
+                height={320}
+                className="h-20 w-auto object-contain"
                 style={{
                   background: 'transparent'
                 }} />

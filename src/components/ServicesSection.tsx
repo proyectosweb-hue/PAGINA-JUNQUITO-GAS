@@ -35,7 +35,7 @@ const services = [
 export function ServicesSection() {
   return (
     <section
-      className="py-20 sm:py-28 transition-colors duration-300"
+      className="pt-10 pb-20 sm:pt-14 sm:pb-28 transition-colors duration-300"
       style={{ backgroundColor: 'var(--bg-primary)' }}>
       
       <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">

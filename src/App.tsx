@@ -32,10 +32,6 @@ const scrollNavItems = [
 
 const routeNavItems = [
 {
-  label: 'Solicitar',
-  route: '/solicitar'
-},
-{
   label: 'Contacto',
   route: '/contacto'
 }];
@@ -138,9 +134,11 @@ function Navbar() {
             }}>
             
             <img
-              src="/NBA_(1).png"
-              alt="Junquito Gas Logo"
-              className="h-20 sm:h-24 md:h-30 object-contain drop-shadow-md pt-[01px] pb-[01px] pl-[01px] pr-[01px] mt-[01px] mb-[01px] ml-[01px] mr-[01px]" />
+              src="/logo-junquito-gas.webp"
+              alt="Junquito Gas"
+              width={600}
+              height={320}
+              className="h-14 sm:h-20 w-auto object-contain drop-shadow-md" />
             
           </div>
 
@@ -187,7 +185,11 @@ function Navbar() {
 
             <button
               onClick={() => goToRoute('/solicitar')}
-              className="hidden md:block px-6 lg:px-8 py-3 bg-[#EC2424] text-white font-bold uppercase text-sm tracking-wider hover:bg-[#FB900D] transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 duration-200 border-2 border-[#EC2424] hover:border-[#FB900D] rounded-lg">
+              className="hidden md:block px-6 lg:px-8 py-3 text-white font-black uppercase text-sm tracking-wider rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
+              style={{
+                backgroundImage: 'linear-gradient(135deg, #F59E0B, #EA580C)',
+                boxShadow: '0 12px 24px -12px rgba(234,88,12,0.7)'
+              }}>
               
               Solicitar
             </button>
@@ -252,8 +254,9 @@ function Navbar() {
 
             <button
               onClick={() => goToRoute('/solicitar')}
-              className="w-full mt-6 px-6 py-4 bg-[#EC2424] text-white font-black uppercase tracking-wider hover:bg-[#FB900D] transition-colors text-center border-2 border-[#EC2424] hover:border-[#FB900D] rounded-xl"
+              className="w-full mt-6 px-6 py-4 text-white font-black uppercase tracking-wider text-center rounded-xl"
               style={{
+                backgroundImage: 'linear-gradient(135deg, #F59E0B, #EA580C)',
                 opacity: mobileMenuOpen ? 1 : 0,
                 transition: 'all 0.3s ease 0.4s'
               }}>

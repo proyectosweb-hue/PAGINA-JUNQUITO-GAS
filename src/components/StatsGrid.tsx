@@ -46,7 +46,7 @@ const stats = [
 export function StatsGrid() {
   return (
     <section
-      className="py-14 sm:py-20 transition-colors duration-300"
+      className="pt-4 pb-8 sm:pt-6 sm:pb-10 transition-colors duration-300"
       style={{
         backgroundColor: 'var(--bg-primary)'
       }}>
