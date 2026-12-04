@@ -71,7 +71,7 @@ ${formData.mensaje}
   'text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2';
   return (
     <section
-      className="relative py-20 sm:py-28 transition-colors duration-300"
+      className="relative py-14 sm:py-28 transition-colors duration-300"
       style={{
         backgroundColor: DARK
       }}>
@@ -307,6 +307,9 @@ ${formData.mensaje}
                       Por favor, no olvide adjuntar su CV/hoja de vida al correo
                       antes de enviarlo.
                     </strong>
+                  </p>
+                  <p className="mt-2 text-xs" style={{ color: 'var(--text-muted)' }}>
+                    Tus datos se usan solo para evaluar tu candidatura. Ver la <a href="/privacidad" target="_blank" className="underline underline-offset-2">Política de privacidad</a>.
                   </p>
                 </div>
               </form>

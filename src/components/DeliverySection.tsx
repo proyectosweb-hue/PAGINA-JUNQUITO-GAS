@@ -56,7 +56,7 @@ export function DeliverySection() {
   };
 
   return (
-    <section className="py-20 sm:py-24 transition-colors duration-300" style={{ backgroundColor: 'var(--bg-primary)' }}>
+    <section className="py-14 sm:py-24 transition-colors duration-300" style={{ backgroundColor: 'var(--bg-primary)' }}>
       <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
         <AnimateOnScroll>
           <SectionHeading
@@ -67,7 +67,7 @@ export function DeliverySection() {
 
         </AnimateOnScroll>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {offers.map((o, index) =>
           <AnimateOnScroll key={o.key} delay={index * 0.1} direction="up" className="h-full">
               <article
@@ -76,7 +76,7 @@ export function DeliverySection() {
 
                 {/* Cabecera: foto (cuando la haya) o bloque de color con el ícono */}
                 <div
-                className="relative h-44 sm:h-52 overflow-hidden"
+                className="relative h-32 sm:h-52 overflow-hidden"
                 style={{ backgroundColor: o.color === DARK ? 'var(--panel-dark)' : o.color }}>
                   {o.image ?
                 <img src={o.image} alt={`${o.title}: camión cisterna de Junquito Gas`} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[60%_55%]" /> :
@@ -86,27 +86,27 @@ export function DeliverySection() {
                     className="absolute -right-6 -bottom-8 w-48 h-48 text-white/10"
                     strokeWidth={1.25} />
 
-                      <span className="absolute left-6 bottom-6 w-16 h-16 rounded-2xl bg-white/15 flex items-center justify-center">
-                        <o.icon className="w-8 h-8 text-white" strokeWidth={2} />
+                      <span className="absolute left-6 bottom-4 sm:bottom-6 w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-white/15 flex items-center justify-center">
+                        <o.icon className="w-6 h-6 sm:w-8 sm:h-8 text-white" strokeWidth={2} />
                       </span>
                     </>
                 }
                   <span
-                  className="absolute left-6 top-6 text-[11px] font-black uppercase tracking-[0.18em] px-3 py-1.5 rounded-full"
+                  className="absolute left-6 top-4 sm:top-6 text-[11px] font-black uppercase tracking-[0.18em] px-3 py-1.5 rounded-full"
                   style={{ backgroundColor: YELLOW, color: DARK }}>
 
                     {o.product}
                   </span>
                 </div>
 
-                <div className="p-6 sm:p-7 flex-1 flex flex-col">
+                <div className="p-5 sm:p-7 flex-1 flex flex-col">
                   <h3 className="text-2xl font-black tracking-tight" style={{ color: 'var(--text-primary)' }}>
                     {o.title}
                   </h3>
                   <p className="mt-2 text-sm sm:text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                     {o.text}
                   </p>
-                  <ul className="mt-5 space-y-2.5">
+                  <ul className="mt-4 sm:mt-5 space-y-2 sm:space-y-2.5">
                     {o.bullets.map((b) =>
                   <li key={b} className="flex items-start gap-2.5 text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
                         <span className="mt-0.5 w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(251,144,13,0.15)' }}>
@@ -117,7 +117,7 @@ export function DeliverySection() {
                   )}
                   </ul>
 
-                  <div className="mt-auto pt-7 flex flex-col gap-3">
+                  <div className="mt-auto pt-5 sm:pt-7 flex flex-col gap-2 sm:gap-3">
                     <a
                     href={waLink(o.message)}
                     target="_blank"

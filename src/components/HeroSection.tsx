@@ -139,40 +139,41 @@ export function HeroSection() {
           />
         </div>
 
-        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl py-14 sm:py-16 lg:py-24 xl:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl py-10 sm:py-16 lg:py-24 xl:py-28">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-10 items-center">
             {/* Texto */}
             <div className="lg:max-w-[440px] xl:max-w-[500px] 2xl:max-w-[600px]">
-              <span className="flex items-center gap-4 mb-6 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/90">
+              <span className="flex items-center gap-4 mb-4 sm:mb-6 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/90">
                 <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: YELLOW }} />
                 Comercialización de combustibles
               </span>
 
-              <h1 className="text-5xl sm:text-6xl 2xl:text-[5.25rem] font-black tracking-tight leading-[1.02] text-white mb-6">
+              <h1 className="text-[2.75rem] sm:text-6xl 2xl:text-[5.25rem] font-black tracking-tight leading-[1.02] text-white mb-4 sm:mb-6">
                 Energía que mueve <span style={{ color: YELLOW }}>tu día.</span>
               </h1>
 
-              <p className="text-lg sm:text-xl leading-relaxed text-white/85 mb-9">
-                Ofrecemos <strong className="text-white">GLP, gasolina y gasoil</strong> de alta
-                calidad para hogares, vehículos y negocios, con suministro confiable, seguridad y un
-                excelente servicio en nuestras estaciones de República Dominicana.
+              <p className="text-base sm:text-xl leading-relaxed text-white/85 mb-7 sm:mb-9">
+                <strong className="text-white">GLP, gasolina y gasoil</strong> para hogares, vehículos y negocios
+                <span className="hidden sm:inline">, con suministro confiable, seguridad y un
+                excelente servicio en nuestras estaciones de República Dominicana</span>
+                <span className="sm:hidden">, con entrega en todo el país</span>.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="grid grid-cols-2 sm:flex sm:flex-row gap-3 sm:gap-4">
                 <button
                   onClick={() => {
                     navigate('/solicitar')
                     window.scrollTo(0, 0)
                   }}
-                  className="group inline-flex items-center justify-center gap-2 px-6 xl:px-7 py-4 rounded-xl text-white text-sm xl:text-base font-black uppercase tracking-wider whitespace-nowrap transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group inline-flex items-center justify-center gap-2 px-3 sm:px-6 xl:px-7 py-4 rounded-xl text-white text-[13px] sm:text-sm xl:text-base font-black uppercase tracking-wider whitespace-nowrap transition-transform duration-200 hover:-translate-y-0.5"
                   style={{ backgroundColor: RED, boxShadow: '0 16px 32px -14px rgba(236,36,36,0.8)' }}
                 >
                   Solicitar servicio
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="hidden sm:block w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
                 <button
                   onClick={() => scrollToSection('estaciones')}
-                  className="inline-flex items-center justify-center px-6 xl:px-7 py-4 rounded-xl text-white text-sm xl:text-base font-black uppercase tracking-wider whitespace-nowrap border-2 border-white/90 transition-colors duration-200 hover:bg-white hover:text-[#251F1F]"
+                  className="inline-flex items-center justify-center px-3 sm:px-6 xl:px-7 py-4 rounded-xl text-white text-[13px] sm:text-sm xl:text-base font-black uppercase tracking-wider whitespace-nowrap border-2 border-white/90 transition-colors duration-200 hover:bg-white hover:text-[#251F1F]"
                 >
                   Ver estaciones
                 </button>
@@ -183,7 +184,7 @@ export function HeroSection() {
             <img
               src="/hero-estacion.webp"
               alt="Estación Herradura Gas"
-              className="lg:hidden w-full h-56 sm:h-72 object-cover object-[40%_55%] rounded-2xl"
+              className="lg:hidden w-full h-44 sm:h-72 object-cover object-[40%_55%] rounded-2xl"
             />
 
             {/* Tarjeta de precios */}

@@ -37,19 +37,21 @@ function Card({
 }: {icon: any;bg: string;fg: string;title: string;children: React.ReactNode;actions: React.ReactNode;}) {
   return (
     <div
-      className="h-full rounded-2xl p-7 sm:p-8 border flex flex-col transition-colors duration-300 hover:border-[#FB900D]"
+      className="h-full rounded-2xl p-5 sm:p-8 border flex flex-col transition-colors duration-300 hover:border-[#FB900D]"
       style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
 
-      <span className="inline-flex w-14 h-14 rounded-2xl items-center justify-center mb-6" style={{ backgroundColor: bg }}>
-        <Icon className="w-7 h-7" style={{ color: fg }} strokeWidth={2} />
-      </span>
-      <h3 className="text-xl sm:text-2xl font-black tracking-tight mb-3" style={{ color: 'var(--text-primary)' }}>
-        {title}
-      </h3>
+      <div className="flex items-center gap-4 sm:block mb-3">
+        <span className="inline-flex w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl items-center justify-center flex-shrink-0 sm:mb-6" style={{ backgroundColor: bg }}>
+          <Icon className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: fg }} strokeWidth={2} />
+        </span>
+        <h3 className="text-xl sm:text-2xl font-black tracking-tight" style={{ color: 'var(--text-primary)' }}>
+          {title}
+        </h3>
+      </div>
       <div className="leading-relaxed text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
         {children}
       </div>
-      <div className="mt-auto pt-6 flex flex-col gap-3">
+      <div className="mt-auto pt-5 sm:pt-6 flex flex-col gap-3">
         <div className="border-t" style={{ borderColor: 'var(--border-color)' }} />
         {actions}
       </div>
@@ -62,7 +64,7 @@ export function ServicesSection() {
 
   return (
     <section
-      className="py-20 sm:py-24 transition-colors duration-300"
+      className="py-14 sm:py-24 transition-colors duration-300"
       style={{ backgroundColor: 'var(--bg-primary)' }}>
 
       <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
@@ -71,11 +73,11 @@ export function ServicesSection() {
             kicker="Lo que ofrecemos"
             title="Nuestros"
             accent="servicios"
-            description="Comprometidos con ofrecer productos de la más alta calidad y un servicio excepcional a nuestros clientes." />
+            description="Combustible de calidad, atención rápida y seguridad en cada entrega." />
 
         </AnimateOnScroll>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           <AnimateOnScroll delay={0} direction="up" className="h-full">
             <Card
               icon={Fuel}
@@ -93,9 +95,8 @@ export function ServicesSection() {
                 </>
               }>
 
-              Además de GLP, ofrecemos gasolina y gasoil de alta calidad en nuestra Estación El Puente.
-              Nuestro compromiso es brindar combustibles confiables, seguridad y un excelente servicio en
-              cada una de nuestras estaciones.
+              GLP en nuestras estaciones, y gasolina y gasoil en la Estación El Puente, con los precios
+              oficiales de cada semana.
             </Card>
           </AnimateOnScroll>
 
@@ -104,7 +105,7 @@ export function ServicesSection() {
               icon={HeadphonesIcon}
               bg={RED}
               fg="#FFFFFF"
-              title="Servicio al cliente superior"
+              title="Atención directa"
               actions={
               <>
                   <a
@@ -123,9 +124,8 @@ export function ServicesSection() {
                 </>
               }>
 
-              Nos enorgullecemos de ofrecer un servicio al cliente excepcional. Nuestro equipo capacitado está
-              comprometido a satisfacer sus necesidades de combustible y responder a sus consultas con
-              prontitud y profesionalismo.
+              Pide, pregunta o coordina una instalación por WhatsApp o por teléfono. Te responde nuestro
+              equipo directamente.
             </Card>
           </AnimateOnScroll>
 
@@ -153,9 +153,8 @@ export function ServicesSection() {
                 </>
               }>
 
-              La seguridad de nuestros clientes es nuestra principal prioridad. Implementamos rigurosos
-              estándares de seguridad y control de calidad para garantizar que cada transacción de
-              combustible sea segura y confiable.
+              Instalamos y despachamos con cuidado. Aquí tienes lo que debes saber para usar el GLP de forma
+              segura en casa o en tu negocio.
             </Card>
           </AnimateOnScroll>
         </div>

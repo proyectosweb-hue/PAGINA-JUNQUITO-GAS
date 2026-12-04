@@ -128,12 +128,12 @@ export function Footer() {
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/50">
           <p>&copy; 2026 Junquito Gas. Todos los derechos reservados.</p>
           <div className="flex gap-8">
-            <a href="#" className={linkHover}>
+            <Link to="/privacidad" onClick={() => window.scrollTo(0, 0)} className={linkHover}>
               Política de Privacidad
-            </a>
-            <a href="#" className={linkHover}>
+            </Link>
+            <Link to="/terminos" onClick={() => window.scrollTo(0, 0)} className={linkHover}>
               Términos de Servicio
-            </a>
+            </Link>
           </div>
         </div>
       </div>

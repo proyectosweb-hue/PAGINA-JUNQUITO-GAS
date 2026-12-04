@@ -20,6 +20,7 @@ import { CreditBanner } from './components/CreditBanner';
 import { SolicitarPage } from './pages/SolicitarPage';
 import { ContactoPage } from './pages/ContactoPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PrivacidadPage, TerminosPage } from './pages/LegalPage';
 import { Sun, Moon, Menu, X, ArrowRight } from 'lucide-react';
 const scrollNavItems = [
 {
@@ -365,6 +366,8 @@ export function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/solicitar" element={<SolicitarPage />} />
           <Route path="/contacto" element={<ContactoPage />} />
+          <Route path="/privacidad" element={<PrivacidadPage />} />
+          <Route path="/terminos" element={<TerminosPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <WhatsAppButton />

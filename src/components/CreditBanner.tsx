@@ -13,11 +13,11 @@ const perks = [
 
 export function CreditBanner() {
   return (
-    <section className="py-16 sm:py-20" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+    <section className="py-12 sm:py-20" style={{ backgroundColor: 'var(--bg-secondary)' }}>
       <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-16 items-center">
           <AnimateOnScroll direction="left">
-            <div className="rounded-3xl overflow-hidden mx-auto max-w-md lg:max-w-none" style={{ backgroundColor: '#EDEDEF' }}>
+            <div className="rounded-3xl overflow-hidden mx-auto max-w-[260px] sm:max-w-md lg:max-w-none" style={{ backgroundColor: '#EDEDEF' }}>
               <img
                 src="/tarjeta-credito-comercial.webp"
                 alt="Tarjeta de crédito comercial de Junquito Gas"

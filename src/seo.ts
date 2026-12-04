@@ -14,6 +14,16 @@ export const PAGES: Record<string, { title: string; description: string }> = {
     title: 'Página no encontrada | Junquito Gas',
     description: 'La página que buscas no existe. Vuelve al inicio de Junquito Gas: GLP y gasoil a domicilio en todo el país.'
   },
+  '/privacidad': {
+    title: 'Política de privacidad | Junquito Gas',
+    description:
+      'Cómo Junquito Gas recoge, usa y protege los datos que envías en sus formularios, y cómo ejercer tus derechos según la Ley 172-13.'
+  },
+  '/terminos': {
+    title: 'Términos de servicio | Junquito Gas',
+    description:
+      'Condiciones de uso de junquitogas.com: precios, solicitudes, crédito comercial, enlaces y responsabilidad.'
+  },
   '/contacto': {
     title: 'Contacto | Junquito Gas',
     description:

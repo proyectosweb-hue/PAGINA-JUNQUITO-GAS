@@ -1305,7 +1305,8 @@ export function OrderSection() {
       {/* Enviar */}
       <div className="pt-5 sm:pt-6 border-t flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4" style={{ borderColor: 'var(--border-color)' }}>
         <p className="text-[13px] sm:text-sm text-center sm:text-left" style={{ color: 'var(--text-muted)' }}>
-          Al continuar recibimos tu solicitud. Si eres empresa, en el siguiente paso puedes pedir crédito.
+          Al continuar recibimos tu solicitud. Si eres empresa, en el siguiente paso puedes pedir crédito.{' '}
+          Al enviar aceptas nuestra <a href="/privacidad" target="_blank" className="underline underline-offset-2">Política de privacidad</a>.
         </p>
         <button
         type="submit"
@@ -1728,6 +1729,9 @@ export function OrderSection() {
         }
         </button>
       </div>
+      <p className="text-[13px] text-center sm:text-right" style={{ color: 'var(--text-muted)' }}>
+        Al enviar aceptas nuestra <a href="/privacidad" target="_blank" className="underline underline-offset-2">Política de privacidad</a>. La solicitud está sujeta a evaluación.
+      </p>
     </form>;
 
   const renderSuccess = () =>

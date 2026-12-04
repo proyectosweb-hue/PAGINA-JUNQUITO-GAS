@@ -68,7 +68,7 @@ const stations = [
 export function StationsSection() {
   return (
     <section
-      className="py-20 sm:py-24 transition-colors duration-300"
+      className="py-14 sm:py-24 transition-colors duration-300"
       style={{ backgroundColor: 'var(--bg-primary)' }}>
       
       <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
@@ -86,7 +86,7 @@ export function StationsSection() {
                 width={635}
                 height={800}
                 loading="lazy"
-                className="w-full aspect-[4/5] object-cover rounded-2xl" />
+                className="w-full aspect-[4/3] sm:aspect-[4/5] object-cover rounded-2xl" />
               
                 <img
                 src="/despacho-glp.webp"
@@ -94,7 +94,7 @@ export function StationsSection() {
                 width={900}
                 height={900}
                 loading="lazy"
-                className="w-full aspect-[4/5] object-cover object-[45%_40%] rounded-2xl" />
+                className="w-full aspect-[4/3] sm:aspect-[4/5] object-cover object-[45%_40%] rounded-2xl" />
               
               </div>
             } />
@@ -113,7 +113,7 @@ export function StationsSection() {
               
                 <div className="p-4 sm:p-6 flex-1">
                   <span
-                  className="inline-flex w-9 h-9 sm:w-10 sm:h-10 rounded-xl items-center justify-center mb-4 sm:mb-5"
+                  className="hidden sm:inline-flex w-10 h-10 rounded-xl items-center justify-center mb-5"
                   style={{ backgroundColor: 'rgba(251,144,13,0.12)' }}>
                   
                     <MapPin className="w-5 h-5" style={{ color: ORANGE }} strokeWidth={2.25} />
@@ -129,7 +129,7 @@ export function StationsSection() {
                   </p>
                 </div>
                 <span
-                className="px-4 sm:px-6 py-3 sm:py-4 border-t flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em]"
+                className="px-4 sm:px-6 py-2.5 sm:py-4 border-t flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em]"
                 style={{ borderColor: 'var(--border-color)', color: RED }}>
                 
                   Ver en el mapa

@@ -21,17 +21,17 @@ export function SectionHeading({
   aside?: React.ReactNode
 }) {
   return (
-    <div className="mb-10 sm:mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+    <div className="mb-8 sm:mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 sm:gap-6">
       <div className="max-w-3xl">
         <span
-          className="flex items-center gap-4 mb-5 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]"
+          className="flex items-center gap-4 mb-4 sm:mb-5 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]"
           style={{ color: 'var(--text-secondary)' }}
         >
           <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: ORANGE }} />
           {kicker}
         </span>
         <h2
-          className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]"
+          className="text-[2.15rem] sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]"
           style={{ color: 'var(--text-primary)' }}
         >
           {title}{' '}
@@ -40,7 +40,7 @@ export function SectionHeading({
           </span>
         </h2>
         {description && (
-          <p className="mt-5 text-lg sm:text-xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+          <p className="mt-3 sm:mt-5 text-base sm:text-xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
             {description}
           </p>
         )}
