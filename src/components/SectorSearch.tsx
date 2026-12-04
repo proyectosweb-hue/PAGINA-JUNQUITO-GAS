@@ -7,6 +7,10 @@ type Suggestion = { name: string; detail: string };
 const DR_BBOX = '-72.1,17.4,-68.2,20.1';
 const PLACE_VALUES = new Set(['suburb', 'neighbourhood', 'quarter', 'village', 'hamlet', 'locality', 'isolated_dwelling', 'town', 'city_block', 'residential', 'allotments']);
 const PLACE_KEYS = new Set(['place', 'landuse', 'boundary']);
+// Nombres mal registrados en OpenStreetMap: [nombre en el mapa, provincia donde aplica, nombre correcto]
+const NAME_FIXES: [string, string, string][] = [
+['Ensanche Simón Bolívar', 'santiago', 'Ensanche Bolívar']];
+
 const norm = (t: string) => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /**
@@ -59,6 +63,9 @@ export function SectorSearch({
           const okPlace = PLACE_KEYS.has(p.osm_key) && (p.osm_key !== 'landuse' || p.osm_value === 'residential');
           const okType = ['district', 'locality'].includes(p.type) && p.osm_key !== 'highway' && p.osm_key !== 'amenity' && p.osm_key !== 'shop';
           if (!okPlace && !okType && !PLACE_VALUES.has(p.osm_value)) continue;
+          for (const [wrong, where, right] of NAME_FIXES) {
+            if (norm(p.name) === norm(wrong) && norm([p.city, p.county, p.state].join(' ')).includes(where)) p.name = right;
+          }
           const detail = [p.city || p.district || p.locality, p.county || p.state].filter((x: string) => x && x !== p.name).join(', ');
           const key = `${norm(p.name)}|${norm(detail)}`;
           if (seen.has(key)) continue;
