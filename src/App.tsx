@@ -14,6 +14,7 @@ import { CareersSection } from './components/CareersSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
 import { PAGES } from './seo';
+import { scrollToId } from './scroll';
 import { DeliveryBar, DeliverySection } from './components/DeliverySection';
 import { CreditBanner } from './components/CreditBanner';
 import { SolicitarPage } from './pages/SolicitarPage';
@@ -87,22 +88,10 @@ function Navbar() {
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
     if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element)
-        element.scrollIntoView({
-          behavior: 'smooth'
-        });
-      }, 300);
+      navigate('/#' + id);
     } else {
-      setTimeout(() => {
-        const element = document.getElementById(id);
-        if (element)
-        element.scrollIntoView({
-          behavior: 'smooth'
-        });
-      }, 100);
+      window.history.replaceState(null, '', '#' + id);
+      setTimeout(() => scrollToId(id), 50);
     }
   };
   const goToRoute = (route: string) => {
@@ -342,9 +331,24 @@ function HomePage() {
 
 }
 
-// Título de la pestaña según la página
+// Título de la pestaña según la página y salto a #sección
 function PageTitle() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return;
+    const id = decodeURIComponent(hash.slice(1));
+    const run = () => scrollToId(id, false);
+    if (document.readyState === 'complete') setTimeout(run, 60);
+    else window.addEventListener('load', run, { once: true });
+  }, [pathname, hash]);
+  useEffect(() => {
+    const onHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      if (id) scrollToId(id);
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
   useEffect(() => {
     document.title = (PAGES[pathname] ?? PAGES['/404']).title;
   }, [pathname]);

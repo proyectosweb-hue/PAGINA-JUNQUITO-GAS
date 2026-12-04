@@ -3,6 +3,7 @@ import { ShieldCheck, HeadphonesIcon, Fuel, ArrowRight, Phone, ChevronDown, Aler
 import { AnimateOnScroll } from './AnimateOnScroll';
 import { DARK, ORANGE, RED, YELLOW, SectionHeading } from './brand';
 import { waLink, WhatsAppIcon } from './WhatsAppButton';
+import { scrollToId } from '../scroll';
 
 const PHONE = '+18092472104';
 
@@ -16,7 +17,7 @@ const safetyTips = [
 
 
 function scrollTo(id: string) {
-  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  scrollToId(id);
 }
 
 const linkBtn =

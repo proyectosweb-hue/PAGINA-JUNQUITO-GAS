@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { fuels, VIGENCIA } from './PricesSection'
+import { scrollToId } from '../scroll'
 
 // Colores de la marca (los mismos de --color-* en index.css)
 const DARK = '#251F1F'
@@ -115,7 +116,7 @@ export function HeroSection() {
   const navigate = useNavigate()
 
   const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    scrollToId(id)
   }
 
   return (
