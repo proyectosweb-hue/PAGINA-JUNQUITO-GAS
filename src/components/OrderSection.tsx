@@ -297,11 +297,46 @@ const initialCreditData: CreditFormData = {
 // Shared input style
 const inputStyle = {
   backgroundColor: 'var(--input-bg)',
-  borderColor: 'var(--border-color)',
+  borderColor: 'var(--border-color-strong)',
   color: 'var(--text-primary)'
 };
 const inputClass =
-'w-full px-4 py-3 border focus:outline-none focus:border-[#FCEE02] focus:ring-2 focus:ring-[#FCEE02]/20 transition-all rounded-lg';
+'w-full px-4 py-3.5 border focus:outline-none focus:!border-[#FB900D] focus:ring-4 focus:ring-[#FB900D]/15 transition-all rounded-xl text-base';
+const labelCls = 'block text-xs font-bold uppercase tracking-wider mb-2';
+const tankHints: Record<string, string> = {
+  '60': 'Casa pequeña',
+  '120': 'Hogar',
+  '250': 'Negocio pequeño',
+  '500': 'Negocio',
+  '1000': 'Industria y operación'
+};
+
+function FormBlock({ n, title, hint, children }: {n: number;title: string;hint?: string;children: React.ReactNode;}) {
+  return (
+    <fieldset className="space-y-5">
+      <legend className="flex items-center gap-3 mb-5">
+        <span
+          className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black flex-shrink-0"
+          style={{ backgroundColor: '#FCEE02', color: '#251F1F' }}>
+          {n}
+        </span>
+        <span>
+          <span className="block text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{title}</span>
+          {hint && <span className="block text-sm" style={{ color: 'var(--text-muted)' }}>{hint}</span>}
+        </span>
+      </legend>
+      {children}
+    </fieldset>);
+
+}
+
+function Chevron() {
+  return (
+    <svg className="w-4 h-4 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" style={{ color: 'var(--text-muted)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+    </svg>);
+
+}
 // --- Main Component ---
 export function OrderSection() {
   const navigate = useNavigate();
@@ -1003,241 +1038,89 @@ export function OrderSection() {
     </div>;
 
   const renderTankForm = () =>
-  <form onSubmit={handleTankSubmit} className="space-y-8">
-      {/* Tank Size */}
-      <div>
-        <label
-        className="block font-bold uppercase tracking-wider mb-4"
-        style={{
-          color: 'var(--text-primary)'
-        }}>
-        
-          Seleccione el tamaño del tanque *
-        </label>
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-          {tankSizes.map((tank) =>
-        <label
-          key={tank.size}
-          className="cursor-pointer relative px-4 py-6 border-2 transition-all duration-200 flex flex-col items-center justify-center gap-1 rounded-xl hover:border-[#FB900D]"
-          style={{
-            backgroundColor:
-            selectedSize === tank.size ?
-            'rgba(251,144,13,0.08)' :
-            'var(--card-bg)',
-            borderColor:
-            selectedSize === tank.size ?
-            '#FB900D' :
-            'var(--border-color)'
-          }}>
-          
-              <input
-            type="radio"
-            name="tankSize"
-            value={tank.size}
-            checked={selectedSize === tank.size}
-            onChange={(e) => setSelectedSize(e.target.value)}
-            className="sr-only"
-            required />
-          
-              <div className="text-center">
-                <span
-              className="block text-3xl font-black tabular-nums"
+  <form onSubmit={handleTankSubmit} className="space-y-10">
+      {/* 1. Tanque */}
+      <FormBlock n={1} title="Elige el tamaño de tu tanque" hint="60–120 galones para casas · 250–1,000 para negocios y operaciones">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+          {tankSizes.map((tank, i) => {
+          const active = selectedSize === tank.size;
+          return (
+            <label
+              key={tank.size}
+              className={`cursor-pointer relative px-3 py-5 border-2 transition-all duration-200 flex flex-col items-center justify-center gap-0.5 rounded-xl hover:border-[#FB900D] text-center ${i === tankSizes.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
               style={{
-                color: 'var(--text-primary)'
+                backgroundColor: active ? 'rgba(251,144,13,0.10)' : 'var(--card-bg)',
+                borderColor: active ? '#FB900D' : 'var(--border-color-strong)'
               }}>
               
-                  {tank.size}
-                </span>
-                <span className="text-xs text-gray-500 uppercase">
-                  {tank.unit}
-                </span>
-              </div>
-              {selectedSize === tank.size &&
-          <CheckCircle className="absolute top-2.5 right-2.5 w-5 h-5 text-[#FB900D]" />
-          }
-            </label>
-        )}
-        </div>
-      </div>
-
-      {/* Personal Info */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <label
-          htmlFor="nombre"
-          className="block text-sm font-bold uppercase mb-2"
-          style={{
-            color: 'var(--text-secondary)'
-          }}>
-          
-            Nombre *
-          </label>
-          <input
-          type="text"
-          id="nombre"
-          value={tankFormData.nombre}
-          onChange={handleTankChange}
-          required
-          className={inputClass}
-          style={inputStyle}
-          placeholder="Su nombre" />
-        
-        </div>
-        <div>
-          <label
-          htmlFor="apellido"
-          className="block text-sm font-bold uppercase mb-2"
-          style={{
-            color: 'var(--text-secondary)'
-          }}>
-          
-            Apellido *
-          </label>
-          <input
-          type="text"
-          id="apellido"
-          value={tankFormData.apellido}
-          onChange={handleTankChange}
-          required
-          className={inputClass}
-          style={inputStyle}
-          placeholder="Su apellido" />
-        
-        </div>
-        <div>
-          <label
-          htmlFor="telefono"
-          className="block text-sm font-bold uppercase mb-2"
-          style={{
-            color: 'var(--text-secondary)'
-          }}>
-          
-            Teléfono *
-          </label>
-          <input
-          type="tel"
-          id="telefono"
-          value={tankFormData.telefono}
-          onChange={handleTankChange}
-          required
-          className={inputClass}
-          style={inputStyle}
-          placeholder="(809) 000-0000" />
-        
-        </div>
-        <div>
-          <label
-          htmlFor="email"
-          className="block text-sm font-bold uppercase mb-2"
-          style={{
-            color: 'var(--text-secondary)'
-          }}>
-          
-            Correo Electrónico *
-          </label>
-          <input
-          type="email"
-          id="email"
-          value={tankFormData.email}
-          onChange={handleTankChange}
-          required
-          className={inputClass}
-          style={inputStyle}
-          placeholder="correo@ejemplo.com" />
-        
-        </div>
-      </div>
-
-      {/* Location — Cascading Dropdowns */}
-      <div className="space-y-4">
-        <h4
-        className="font-bold uppercase tracking-wider text-sm"
-        style={{
-          color: 'var(--text-primary)'
-        }}>
-        
-          Ubicación de Entrega *
-        </h4>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* País */}
-          <div>
-            <label
-            className="block text-sm font-bold uppercase mb-2"
-            style={{
-              color: 'var(--text-secondary)'
-            }}>
-            
-              País
-            </label>
-            <input
-            type="text"
-            value="República Dominicana"
-            disabled
-            className={inputClass + ' opacity-70 cursor-not-allowed'}
-            style={inputStyle} />
-          
-          </div>
-
-          {/* Provincia */}
-          <div>
-            <label
-            htmlFor="provincia"
-            className="block text-sm font-bold uppercase mb-2"
-            style={{
-              color: 'var(--text-secondary)'
-            }}>
-            
-              Provincia *
-            </label>
-            <div className="relative">
-              <select
-              id="provincia"
-              value={tankFormData.provincia}
-              onChange={handleTankChange}
-              required
-              className={inputClass + ' appearance-none'}
-              style={inputStyle}>
+                <input
+                type="radio"
+                name="tankSize"
+                value={tank.size}
+                checked={active}
+                onChange={(e) => setSelectedSize(e.target.value)}
+                className="sr-only"
+                required />
               
+                <span className="text-3xl font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>
+                  {Number(tank.size).toLocaleString('en-US')}
+                </span>
+                <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+                  Galones
+                </span>
+                <span className="mt-1 text-xs font-semibold" style={{ color: active ? '#EA580C' : 'var(--text-secondary)' }}>
+                  {tankHints[tank.size]}
+                </span>
+                {active && <CheckCircle className="absolute top-2 right-2 w-5 h-5 text-[#FB900D]" />}
+              </label>);
+
+        })}
+        </div>
+      </FormBlock>
+
+      <div className="border-t" style={{ borderColor: 'var(--border-color)' }} />
+
+      {/* 2. Datos */}
+      <FormBlock n={2} title="Tus datos" hint="Para confirmar tu solicitud y coordinar la instalación.">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label htmlFor="nombre" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Nombre *</label>
+            <input type="text" id="nombre" autoComplete="given-name" value={tankFormData.nombre} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="Su nombre" />
+          </div>
+          <div>
+            <label htmlFor="apellido" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Apellido *</label>
+            <input type="text" id="apellido" autoComplete="family-name" value={tankFormData.apellido} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="Su apellido" />
+          </div>
+          <div>
+            <label htmlFor="telefono" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Teléfono / WhatsApp *</label>
+            <input type="tel" id="telefono" autoComplete="tel" inputMode="tel" value={tankFormData.telefono} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="(809) 000-0000" />
+          </div>
+          <div>
+            <label htmlFor="email" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Correo electrónico *</label>
+            <input type="email" id="email" autoComplete="email" value={tankFormData.email} onChange={handleTankChange} required className={inputClass} style={inputStyle} placeholder="correo@ejemplo.com" />
+          </div>
+        </div>
+      </FormBlock>
+
+      <div className="border-t" style={{ borderColor: 'var(--border-color)' }} />
+
+      {/* 3. Ubicación */}
+      <FormBlock n={3} title="¿Dónde lo instalamos?" hint="Entregamos en toda la República Dominicana.">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label htmlFor="provincia" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Provincia *</label>
+            <div className="relative">
+              <select id="provincia" value={tankFormData.provincia} onChange={handleTankChange} required className={inputClass + ' appearance-none pr-10'} style={inputStyle}>
                 <option value="">Seleccione provincia</option>
                 {provinces.map((p) =>
-              <option key={p} value={p}>
-                    {p}
-                  </option>
+              <option key={p} value={p}>{p}</option>
               )}
               </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                <svg
-                className="w-4 h-4"
-                style={{
-                  color: 'var(--text-muted)'
-                }}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24">
-                
-                  <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 9l-7 7-7-7" />
-                
-                </svg>
-              </div>
+              <Chevron />
             </div>
           </div>
-
-          {/* Municipio */}
           <div>
-            <label
-            htmlFor="municipio"
-            className="block text-sm font-bold uppercase mb-2"
-            style={{
-              color: 'var(--text-secondary)'
-            }}>
-            
-              Municipio *
-            </label>
+            <label htmlFor="municipio" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Municipio *</label>
             <div className="relative">
               <select
               id="municipio"
@@ -1245,102 +1128,57 @@ export function OrderSection() {
               onChange={handleTankChange}
               required
               disabled={!tankFormData.provincia}
-              className={
-              inputClass +
-              ' appearance-none' + (
-              !tankFormData.provincia ?
-              ' opacity-50 cursor-not-allowed' :
-              '')
-              }
+              className={inputClass + ' appearance-none pr-10' + (!tankFormData.provincia ? ' opacity-50 cursor-not-allowed' : '')}
               style={inputStyle}>
               
-                <option value="">
-                  {tankFormData.provincia ?
-                'Seleccione municipio' :
-                'Primero seleccione provincia'}
-                </option>
+                <option value="">{tankFormData.provincia ? 'Seleccione municipio' : 'Primero elija la provincia'}</option>
                 {availableMunicipios.map((m) =>
-              <option key={m} value={m}>
-                    {m}
-                  </option>
+              <option key={m} value={m}>{m}</option>
               )}
               </select>
-              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                <svg
-                className="w-4 h-4"
-                style={{
-                  color: 'var(--text-muted)'
-                }}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24">
-                
-                  <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M19 9l-7 7-7-7" />
-                
-                </svg>
-              </div>
+              <Chevron />
             </div>
           </div>
-
-          {/* Dirección */}
-          <div>
-            <label
-            htmlFor="direccion"
-            className="block text-sm font-bold uppercase mb-2"
-            style={{
-              color: 'var(--text-secondary)'
-            }}>
-            
-              Dirección (Calle, Sector, #) *
-            </label>
+          <div className="md:col-span-2">
+            <label htmlFor="direccion" className={labelCls} style={{ color: 'var(--text-secondary)' }}>Dirección (calle, sector, número) *</label>
             <textarea
             id="direccion"
             value={tankFormData.direccion}
             onChange={handleTankChange}
             required
             rows={2}
+            autoComplete="street-address"
             className={inputClass + ' resize-none'}
             style={inputStyle}
-            placeholder="Ej: Calle Principal #5, Sector Los Jardines, cerca del parque central" />
+            placeholder="Ej.: Calle Principal #5, Sector Los Jardines, cerca del parque central" />
           
           </div>
         </div>
-      </div>
+      </FormBlock>
 
-      {/* Submit */}
-      <div
-      className="pt-4 border-t"
-      style={{
-        borderColor: 'var(--border-color)'
-      }}>
-      
-        {submitError &&
-      <div className="mb-4 p-4 bg-[#EC2424]/10 border border-[#EC2424]/30 rounded-xl text-[#EC2424] text-sm flex items-start gap-2">
-            <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
-            <div>
-              <p className="font-bold mb-1">Error al enviar</p>
-              <p>{submitError}</p>
-            </div>
-          </div>
-      }
+      {/* Enviar */}
+      <div className="pt-6 border-t flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-4" style={{ borderColor: 'var(--border-color)' }}>
+        <p className="text-sm" style={{ color: 'var(--text-muted)' }}>
+          Al continuar recibimos tu solicitud. Si eres empresa, en el siguiente paso puedes pedir crédito.
+        </p>
         <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full md:w-auto md:min-w-[220px] float-right px-8 py-4 bg-[#EC2424] text-white font-black uppercase tracking-wider transition-transform duration-200 hover:-translate-y-0.5 shadow-lg disabled:opacity-70 flex items-center justify-center gap-2 rounded-xl">
+        className="w-full sm:w-auto sm:min-w-[220px] px-8 py-4 bg-[#EC2424] text-white font-black uppercase tracking-wider transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-70 flex items-center justify-center gap-2 rounded-xl flex-shrink-0"
+        style={{ boxShadow: '0 16px 32px -14px rgba(236,36,36,0.8)' }}>
         
-          {isSubmitting ?
-        'Procesando...' :
-
-        <>
-              <span>Siguiente Paso</span> <ArrowRight className="w-5 h-5" />
-            </>
-        }
+          {isSubmitting ? 'Enviando...' : <><span>Siguiente paso</span> <ArrowRight className="w-5 h-5" /></>}
         </button>
       </div>
+      {submitError &&
+    <div className="p-4 bg-[#EC2424]/10 border border-[#EC2424]/30 rounded-xl text-[#EC2424] text-sm flex items-start gap-2">
+          <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+          <div>
+            <p className="font-bold mb-1">Error al enviar</p>
+            <p>{submitError}</p>
+          </div>
+        </div>
+    }
     </form>;
 
   const renderCreditForm = () =>
