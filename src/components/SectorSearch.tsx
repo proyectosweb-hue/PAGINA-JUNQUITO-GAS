@@ -75,6 +75,8 @@ export function SectorSearch({
           list.push({ name: p.name, detail, score });
         }
         list.sort((x, y) => y.score - x.score);
+        // con provincia elegida, solo lugares de esa provincia (si hay alguno)
+        if (pr && list.some((x) => x.score > 0)) list.splice(0, list.length, ...list.filter((x) => x.score > 0));
         setItems(list.slice(0, 6));
         setOpen(true);
         setActive(-1);
