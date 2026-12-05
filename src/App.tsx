@@ -18,6 +18,7 @@ import { PAGES } from './seo';
 import { scrollToId } from './scroll';
 import { DeliverySection } from './components/DeliverySection';
 import { CreditBanner } from './components/CreditBanner';
+import { ReviewsSection } from './components/ReviewsSection';
 import { SolicitarPage } from './pages/SolicitarPage';
 import { ContactoPage } from './pages/ContactoPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -191,6 +192,10 @@ function HomePage() {
       </section>
 
       <StatsGrid />
+
+      <section id="opiniones">
+        <ReviewsSection />
+      </section>
 
       <section id="credito">
         <CreditBanner />
