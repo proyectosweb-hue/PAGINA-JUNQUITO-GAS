@@ -9,6 +9,7 @@ import { waLink, WhatsAppIcon } from './WhatsAppButton';
 const offers = [
 {
   key: 'hogar',
+  caption: 'Llenado de GLP por nuestro personal',
   alt: 'Técnico de Junquito Gas con la pistola de llenado de GLP',
   pos: '50% 72%',
   icon: Home,
@@ -22,11 +23,12 @@ const offers = [
 },
 {
   key: 'negocio',
-  alt: 'Despachador de Junquito Gas atendiendo en el dispensador de GLP',
-  pos: '50% 40%',
+  caption: 'Camión cisterna de 2,500 galones para entregas',
+  alt: 'Camión cisterna de GLP de Junquito Gas con capacidad de 2,500 galones',
+  pos: '50% 55%',
   icon: Store,
   color: RED,
-  image: '/despacho-negocio.webp',
+  image: '/camion-glp.webp',
   product: 'GLP',
   title: 'Para tu negocio',
   text: 'Restaurantes, panaderías, lavanderías, hoteles y comercios: mantén tu negocio funcionando sin interrupciones.',
@@ -35,6 +37,7 @@ const offers = [
 },
 {
   key: 'operacion',
+  caption: 'Nuestro equipo y flota propia',
   alt: 'Equipo de Junquito Gas frente a un camión cisterna de 2,500 galones',
   pos: '50% 50%',
   icon: Truck,
@@ -66,7 +69,7 @@ export function DeliverySection() {
   <div>
       <div className="relative aspect-[4/3] lg:aspect-[16/11] overflow-hidden rounded-md bg-[#251F1F]">
         <img src={o.image} alt={o.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: o.pos }} />
-        <span className="absolute left-0 bottom-0 bg-[#251F1F] text-white text-[13px] font-semibold px-3 py-2">{o.product}</span>
+        <span className="absolute left-0 bottom-0 bg-[#251F1F] text-white text-[13px] font-semibold px-3 py-2">{o.caption}</span>
       </div>
       <ul className="mt-6 grid sm:grid-cols-3 gap-x-6 gap-y-3">
         {o.bullets.map((b) =>
