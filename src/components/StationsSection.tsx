@@ -89,13 +89,13 @@ export function StationsSection() {
           <p className="t-lead mt-4">Encuentra la estación más cercana y ábrela en el mapa para llegar.</p>
           <figure className="mt-8 hidden sm:block">
             <img
-              src="/estacion-burende.webp"
-              alt="Estación Burende Gas de Junquito Gas en La Vega"
-              width={635}
-              height={800}
+              src="/estacion-herradura.webp"
+              alt="Estación Herradura Gas de Junquito Gas en Santiago"
+              width={1600}
+              height={1067}
               loading="lazy"
               className="w-full aspect-[16/10] object-cover rounded-md" />
-            <figcaption className="t-small mt-2">Burende Gas, La Vega</figcaption>
+            <figcaption className="t-small mt-2">Herradura Gas, Santiago</figcaption>
           </figure>
         </div>
 

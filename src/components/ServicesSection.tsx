@@ -78,7 +78,7 @@ export function ServicesSection() {
         {/* Seguridad con el GLP */}
         <div id="consejos-seguridad" className="lg:mt-2 rounded-md overflow-hidden border rule" style={{ backgroundColor: 'var(--bg-secondary)' }}>
           <div className="relative aspect-[16/7] bg-[#251F1F]">
-            <img src="/despacho-glp.webp" alt="Despachador de Junquito Gas llenando GLP con equipo de seguridad" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[50%_40%]" />
+            <img src="/bomba-glp.webp" alt="Despachador de Junquito Gas operando un dispensador de GLP en Herradura Gas" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[50%_78%]" />
           </div>
           <div className="p-6 sm:p-8 lg:p-10">
             <h3 className="t-h3 flex items-center gap-3" style={{ color: 'var(--text-primary)' }}>

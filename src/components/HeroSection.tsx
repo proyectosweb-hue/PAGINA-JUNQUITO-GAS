@@ -70,7 +70,7 @@ export function HeroSection() {
           height={1080}
           alt="Estación Herradura Gas de Junquito Gas"
           {...{ fetchpriority: "high" }}
-          className="absolute inset-0 w-full h-full object-cover object-[62%_45%] lg:object-[60%_50%]"
+          className="absolute inset-0 w-full h-full object-cover object-[30%_85%] lg:object-[60%_50%]"
         />
         {/* Oscurecido para que el texto se lea sobre la foto */}
         <div
