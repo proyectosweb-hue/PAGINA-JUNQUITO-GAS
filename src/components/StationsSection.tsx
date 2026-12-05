@@ -34,12 +34,14 @@ export const stations: Station[] = [
 {
   name: 'La Herradura Gas',
   location: 'Santiago-Sajoma',
+  hours: [{ days: 'Todos los días', open: '05:00', close: '23:00' }],
   mapsUrl:
   'https://www.google.com/maps/search/?api=1&query=La+Herradura+Gas+Santiago+RD'
 },
 {
   name: 'Verdun Gas',
   location: 'San José De Las Matas',
+  hours: [{ days: 'Lun a sáb', open: '06:30', close: '20:00' }, { days: 'Dom', open: '', close: '' }],
   mapsUrl:
   'https://www.google.com/maps/search/?api=1&query=Verdun+Gas+SAJOMA+RD'
 },
@@ -72,6 +74,8 @@ export const stations: Station[] = [
 {
   name: 'Monumental Gas',
   location: 'Santo Domingo',
+  address: 'Palma Real 2, Santo Domingo',
+  hours: [{ days: 'Lun a sáb', open: '05:00', close: '23:00' }, { days: 'Dom', open: '05:00', close: '22:00' }],
   mapsUrl:
   'https://www.google.com/maps/search/?api=1&query=Monumental+Gas+Santo+Domingo+Distrito+Nacional+RD'
 },
@@ -168,7 +172,7 @@ export function StationsSection() {
                         <span className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
                             {st.hours.map((h) =>
                           <span key={h.days}>
-                                <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>{h.days}</span> {fmt(h.open)} – {fmt(h.close)}
+                                <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>{h.days}</span> {h.open ? `${fmt(h.open)} – ${fmt(h.close)}` : 'Cerrado'}
                               </span>
                           )}
                           </span>

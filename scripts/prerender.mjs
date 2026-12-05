@@ -25,7 +25,7 @@ const stationsLd = {
     const [locality, region] = PLACES[s.location] || ['Santiago de los Caballeros', 'Santiago'];
     const street = s.address ? s.address.split(',').slice(0, s.address.startsWith('Plaza') ? 2 : 1).join(',') : s.location.includes('Plaza') ? s.location.split('-').slice(1).join('-').trim() : undefined;
     const DAYS = { 'Lun a sáb': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], 'Dom': ['Sunday'], 'Todos los días': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] };
-    const hours = s.hours ? s.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[h.days] || h.days, opens: h.open, closes: h.close })) : undefined;
+    const hours = s.hours ? s.hours.filter((h) => h.open).map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[h.days] || h.days, opens: h.open, closes: h.close })) : undefined;
     return {
       '@type': 'GasStation',
       name: s.name,
