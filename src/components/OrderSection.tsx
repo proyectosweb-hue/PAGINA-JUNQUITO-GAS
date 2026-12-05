@@ -395,6 +395,7 @@ export function OrderSection() {
   const startedAt = useRef(Date.now());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [waFallback, setWaFallback] = useState<string | null>(null);
   const [selectedSize, setSelectedSize] = useState('');
   const [tankFormData, setTankFormData] = useState<TankFormData>({
     tankSize: '',
@@ -1022,6 +1023,7 @@ export function OrderSection() {
   const handleTankSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setSubmitError(null);
+    setWaFallback(null);
     const check = spamCheck(e.currentTarget, startedAt.current);
     if (check === 'bot') { setStep(2); return; }
     if (check === 'limit') { setSubmitError(LIMIT_MSG); return; }
@@ -1056,10 +1058,24 @@ export function OrderSection() {
       clearDraft();
       setDraftRestored(false);
       setStep(2);
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
+      const code = error?.status ? ` (código ${error.status})` : '';
       setSubmitError(
-        'Error al enviar. Verifique su conexión e intente nuevamente, o contáctenos al +1-809-247-2104.'
+        `No pudimos enviar la solicitud${code}. Envíenos el pedido por WhatsApp con el botón de abajo o llámenos al 809-247-2104.`
+      );
+      setWaFallback(
+        waLink(
+          [
+            'Hola Junquito Gas, quiero solicitar un tanque de GLP.',
+            `Nombre: ${tankFormData.nombre} ${tankFormData.apellido}`.trim(),
+            `Teléfono: ${tankFormData.telefono}`,
+            tankFormData.email && `Correo: ${tankFormData.email}`,
+            selectedSize && `Tanque: ${selectedSize}`,
+            `Dirección: ${[tankFormData.direccion, tankFormData.municipio, tankFormData.provincia].filter(Boolean).join(', ')}`,
+            tankFormData.gps && `Ubicación: ${tankFormData.gps}`
+          ].filter(Boolean).join('\n')
+        )
       );
     } finally {
       setIsSubmitting(false);
@@ -1093,9 +1109,9 @@ export function OrderSection() {
       recordSend();
       setCreditFormSubmitted(true);
       setStep(3);
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      setSubmitError('Error al enviar solicitud de crédito.');
+      setSubmitError(`Error al enviar la solicitud de crédito${(error as any)?.status ? ` (código ${(error as any).status})` : ''}. Llámenos al 809-247-2104.`);
     } finally {
       setIsSubmitting(false);
     }
@@ -1386,6 +1402,11 @@ export function OrderSection() {
           <div>
             <p className="font-bold mb-1">Error al enviar</p>
             <p>{submitError}</p>
+            {waFallback &&
+        <a href={waFallback} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-wa mt-3 inline-flex">
+                <WhatsAppIcon className="w-4 h-4" /> Enviar pedido por WhatsApp
+              </a>
+        }
           </div>
         </div>
     }
