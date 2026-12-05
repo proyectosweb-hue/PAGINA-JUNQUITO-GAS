@@ -22,8 +22,8 @@ const offers = [
 },
 {
   key: 'negocio',
-  alt: 'Despachador de Junquito Gas conectando la manguera de GLP',
-  pos: '50% 50%',
+  alt: 'Despachador de Junquito Gas atendiendo en el dispensador de GLP',
+  pos: '50% 40%',
   icon: Store,
   color: RED,
   image: '/despacho-negocio.webp',
