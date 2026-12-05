@@ -1,7 +1,7 @@
 // Título y descripción de cada página (pestaña del navegador y Google)
 export const PAGES: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Junquito Gas | GLP y gasoil a domicilio en República Dominicana',
+    title: 'Junquito Gas | GLP y gasoil a domicilio en Rep. Dominicana',
     description:
       'GLP y gasoil a domicilio en todo el país. Tanques, flota propia y 10 estaciones en República Dominicana. Pídelo por WhatsApp.'
   },
@@ -25,8 +25,8 @@ export const PAGES: Record<string, { title: string; description: string }> = {
       'Condiciones de uso de junquitogas.com: precios, solicitudes, crédito comercial, enlaces y responsabilidad.'
   },
   '/contacto': {
-    title: 'Contacto | Junquito Gas',
+    title: 'Contacto y pedidos de GLP | Junquito Gas Santiago',
     description:
-      'Contacta a Junquito Gas por teléfono, WhatsApp o correo. GLP y gasoil a domicilio en todo el país.'
+      'Llama o escribe por WhatsApp al 809-247-2104, o visítanos en Santiago. Pide GLP y gasoil a domicilio en todo el país.'
   }
 };

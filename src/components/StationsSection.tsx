@@ -3,7 +3,7 @@ import { MapPin, ArrowUpRight } from 'lucide-react';
 import { AnimateOnScroll } from './AnimateOnScroll';
 import { ORANGE, RED, SectionHeading } from './brand';
 
-const stations = [
+export const stations = [
 {
   name: 'Ciruelo Gas',
   location: 'Santiago',

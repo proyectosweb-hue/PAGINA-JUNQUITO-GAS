@@ -101,7 +101,7 @@ export function PricesSection() {
       {/* Fondo: foto desenfocada */}
       <div className="relative">
       <div className="absolute inset-0" aria-hidden="true">
-        <img src="/hero-estacion.webp" alt="" className="w-full h-full object-cover scale-110 blur-md" />
+        <img src="/hero-estacion-800.webp" alt="" loading="lazy" className="w-full h-full object-cover scale-110 blur-md" />
         <div className="absolute inset-0" style={{ backgroundColor: 'rgba(37,31,31,0.55)' }} />
       </div>
 

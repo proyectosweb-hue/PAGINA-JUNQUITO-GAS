@@ -17,7 +17,8 @@ import { formatPhone, PHONE_PATTERN, PHONE_TITLE } from '../phone';
 import { Droplets, MapPin, User, Info, Phone } from 'lucide-react';
 import { YELLOW, BlurBg } from './brand';
 import { waLink, WhatsAppIcon } from './WhatsAppButton';
-import { jsPDF } from 'jspdf';
+// jsPDF se carga solo cuando el cliente descarga su PDF (la página carga más rápido)
+const loadJsPDF = () => import('jspdf').then((m) => m.jsPDF);
 // --- Constants & Types ---
 const tankSizes = [
 {
@@ -470,6 +471,7 @@ export function OrderSection() {
   const generateTankPDF = async (
   mode: 'download' | 'blob' = 'download')
   : Promise<Blob | void> => {
+    const jsPDF = await loadJsPDF();
     const doc = new jsPDF();
     const pageWidth = 210;
     const marginLeft = 20;
@@ -701,6 +703,7 @@ export function OrderSection() {
   // CREDIT PDF
   // =============================================
   const generateCreditPDF = async () => {
+    const jsPDF = await loadJsPDF();
     const doc = new jsPDF();
     const pageWidth = 210;
     const margin = 15;

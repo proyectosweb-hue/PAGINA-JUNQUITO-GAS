@@ -126,7 +126,10 @@ export function HeroSection() {
         <div className="hidden lg:block absolute inset-0" aria-hidden="true">
           <img
             src="/hero-estacion.webp"
+            srcSet="/hero-estacion-1200.webp 1200w, /hero-estacion.webp 1920w"
+            sizes="90vw"
             alt=""
+            fetchPriority="high"
             className="absolute inset-y-0 right-0 w-[90%] xl:w-[86%] h-full object-cover object-[0%_50%]"
           />
           <div
@@ -187,7 +190,11 @@ export function HeroSection() {
 
             {/* Foto en celular */}
             <img
-              src="/hero-estacion.webp"
+              src="/hero-estacion-1200.webp"
+              srcSet="/hero-estacion-800.webp 800w, /hero-estacion-1200.webp 1200w"
+              sizes="(min-width: 640px) 90vw, 100vw"
+              width={1200}
+              height={675}
               alt="Estación Herradura Gas"
               className="lg:hidden w-full h-44 sm:h-72 object-cover object-[40%_55%] rounded-2xl"
             />

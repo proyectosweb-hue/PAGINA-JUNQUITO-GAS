@@ -5,10 +5,34 @@ import { pathToFileURL } from 'node:url';
 
 const dist = path.resolve('dist');
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
-const { render, PAGES } = await import(pathToFileURL(path.resolve('dist-server/entry-server.js')).href);
+const { render, PAGES, stations } = await import(pathToFileURL(path.resolve('dist-server/entry-server.js')).href);
 
 const SITE = 'https://junquitogas.com';
 const today = new Date().toISOString().slice(0, 10);
+// Ficha de cada estación para Google (negocio local) — solo en la portada
+const PLACES = {
+  'Santiago': ['Santiago de los Caballeros', 'Santiago'],
+  'Santiago-Sajoma': ['Santiago de los Caballeros', 'Santiago'],
+  'San José De Las Matas': ['San José de las Matas', 'Santiago'],
+  'Valverde Mao': ['Mao', 'Valverde'],
+  'La Vega': ['La Vega', 'La Vega'],
+  'Santo Domingo': ['Santo Domingo', 'Distrito Nacional'],
+};
+const stationsLd = {
+  '@context': 'https://schema.org',
+  '@graph': stations.map((s) => {
+    const [locality, region] = PLACES[s.location] || ['Santiago de los Caballeros', 'Santiago'];
+    const street = s.location.includes('Plaza') ? s.location.split('-').slice(1).join('-').trim() : undefined;
+    return {
+      '@type': 'GasStation',
+      name: s.name,
+      telephone: '+1-809-247-2104',
+      address: { '@type': 'PostalAddress', ...(street ? { streetAddress: street } : {}), addressLocality: locality, addressRegion: region, addressCountry: 'DO' },
+      hasMap: s.mapsUrl,
+      parentOrganization: { '@type': 'Organization', name: 'Junquito Gas, S.R.L.', url: 'https://junquitogas.com/' },
+    };
+  }),
+};
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 for (const [url, meta] of Object.entries(PAGES)) {
@@ -18,6 +42,7 @@ for (const [url, meta] of Object.entries(PAGES)) {
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
     .replace(/<title>[^<]*<\/title>/, `<title>${esc(meta.title)}</title>`)
     .replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(meta.description)}$2`)
+    .replace('</head>', url === '/' ? `    <script type="application/ld+json">${JSON.stringify(stationsLd)}</script>\n  </head>` : '</head>')
     .replace('</head>', url === '/404'
       ? '    <meta name="robots" content="noindex" />\n  </head>'
       : `    <link rel="canonical" href="${SITE}${url === '/' ? '/' : url}" />\n  </head>`);
