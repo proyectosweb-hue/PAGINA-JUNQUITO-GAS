@@ -193,10 +193,6 @@ function HomePage() {
 
       <StatsGrid />
 
-      <section id="opiniones">
-        <ReviewsSection />
-      </section>
-
       <section id="credito">
         <CreditBanner />
       </section>
@@ -215,6 +211,10 @@ function HomePage() {
 
       <section id="carreras">
         <CareersSection />
+      </section>
+
+      <section id="opiniones">
+        <ReviewsSection />
       </section>
 
       <Footer />
