@@ -12,6 +12,7 @@ const today = new Date().toISOString().slice(0, 10);
 // Ficha de cada estación para Google (negocio local) — solo en la portada
 const PLACES = {
   'Santiago': ['Santiago de los Caballeros', 'Santiago'],
+  'Santiago - Los Ciruelos': ['Santiago de los Caballeros', 'Santiago'],
   'Santiago-Sajoma': ['Santiago de los Caballeros', 'Santiago'],
   'San José De Las Matas': ['San José de las Matas', 'Santiago'],
   'Valverde Mao': ['Mao', 'Valverde'],
@@ -22,13 +23,16 @@ const stationsLd = {
   '@context': 'https://schema.org',
   '@graph': stations.map((s) => {
     const [locality, region] = PLACES[s.location] || ['Santiago de los Caballeros', 'Santiago'];
-    const street = s.location.includes('Plaza') ? s.location.split('-').slice(1).join('-').trim() : undefined;
+    const street = s.address ? s.address.split(',')[0] : s.location.includes('Plaza') ? s.location.split('-').slice(1).join('-').trim() : undefined;
+    const DAYS = { 'Lun a sáb': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], 'Dom': ['Sunday'] };
+    const hours = s.hours ? s.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: DAYS[h.days] || h.days, opens: h.open, closes: h.close })) : undefined;
     return {
       '@type': 'GasStation',
       name: s.name,
       telephone: '+1-809-247-2104',
       address: { '@type': 'PostalAddress', ...(street ? { streetAddress: street } : {}), addressLocality: locality, addressRegion: region, addressCountry: 'DO' },
       hasMap: s.mapsUrl,
+      ...(hours ? { openingHoursSpecification: hours } : {}),
       parentOrganization: { '@type': 'Organization', name: 'Junquito Gas, S.R.L.', url: 'https://junquitogas.com/' },
     };
   }),

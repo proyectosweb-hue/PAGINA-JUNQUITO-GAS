@@ -3,12 +3,25 @@ import { MapPin, ArrowUpRight } from 'lucide-react';
 import { AnimateOnScroll } from './AnimateOnScroll';
 import { ORANGE, RED, SectionHeading } from './brand';
 
-export const stations = [
+// Horario y dirección: copiar de Google Maps de cada estación. Si no se tiene, dejar sin poner.
+type Station = {
+  name: string;
+  location: string;
+  mapsUrl: string;
+  address?: string;
+  hours?: { days: string; open: string; close: string }[];
+};
+
+export const stations: Station[] = [
 {
   name: 'Ciruelo Gas',
-  location: 'Santiago',
+  location: 'Santiago - Los Ciruelos',
+  address: 'Calle M km 12, Santiago de los Caballeros',
+  hours: [
+  { days: 'Lun a sáb', open: '06:00', close: '21:00' },
+  { days: 'Dom', open: '07:00', close: '18:30' }],
   mapsUrl:
-  'https://www.google.com/maps/search/?api=1&query=Ciruelo+Gas+Santiago+RD'
+  'https://www.google.com/maps/search/?api=1&query=Junquito+Gas+Los+Ciruelos+Santiago'
 },
 {
   name: 'Baitoa Gas',
@@ -65,7 +78,15 @@ export const stations = [
 }];
 
 
+const fmt = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  const ap = h < 12 ? 'a.m.' : 'p.m.';
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  return `${h12}:${String(m).padStart(2, '0')} ${ap}`;
+};
+
 const REGION: Record<string, string> = {
+  'Santiago - Los Ciruelos': 'Santiago',
   'Santiago': 'Santiago',
   'Santiago-Sajoma': 'Santiago',
   'San José De Las Matas': 'Santiago',
@@ -136,7 +157,16 @@ export function StationsSection() {
                           <span className="text-[17px] font-bold tracking-[-0.01em]" style={{ color: 'var(--text-primary)' }}>{st.name}</span>
                           {featured && <span className="text-[12px] font-semibold px-2 py-0.5 bg-[#FCEE02] text-[#251F1F]">Gasolina y gasoil</span>}
                         </span>
-                        <span className="block t-small mt-0.5">{st.location}</span>
+                        <span className="block t-small mt-0.5">{st.address || st.location}</span>
+                        {st.hours &&
+                        <span className="mt-1.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                            {st.hours.map((h) =>
+                          <span key={h.days}>
+                                <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>{h.days}</span> {fmt(h.open)} – {fmt(h.close)}
+                              </span>
+                          )}
+                          </span>
+                        }
                       </span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors group-hover:text-[#EC2424]" style={{ color: 'var(--text-secondary)' }}>
