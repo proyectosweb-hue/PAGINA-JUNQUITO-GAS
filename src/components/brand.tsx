@@ -5,7 +5,7 @@ export const DARK = '#251F1F'
 export const RED = '#EC2424'
 export const YELLOW = '#FCEE02'
 export const ORANGE = '#FB900D'
-export const ACCENT_GRADIENT = 'linear-gradient(90deg, #F59E0B, #EA580C)'
+export const ACCENT_GRADIENT = '#EC2424'
 
 export function SectionHeading({
   kicker,
@@ -13,37 +13,24 @@ export function SectionHeading({
   accent,
   description,
   aside,
+  className = '',
 }: {
   kicker: string
   title: string
-  accent: string
+  accent?: string
   description?: string
   aside?: React.ReactNode
+  className?: string
 }) {
   return (
-    <div className="mb-8 sm:mb-12 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 sm:gap-6">
-      <div className="max-w-3xl">
-        <span
-          className="flex items-center gap-4 mb-4 sm:mb-5 text-xs sm:text-sm font-bold uppercase tracking-[0.2em]"
-          style={{ color: 'var(--text-secondary)' }}
-        >
-          <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: ORANGE }} />
-          {kicker}
-        </span>
-        <h2
-          className="text-[2.15rem] sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]"
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {title}{' '}
-          <span className="text-transparent bg-clip-text sm:whitespace-nowrap" style={{ backgroundImage: ACCENT_GRADIENT }}>
-            {accent}
-          </span>
+    <div className={`mb-10 lg:mb-14 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 ${className}`}>
+      <div className="max-w-[720px]">
+        <p className="eyebrow">{kicker}</p>
+        <h2 className="t-h2 mt-4" style={{ color: 'var(--text-primary)' }}>
+          {title}
+          {accent ? ` ${accent}` : ''}
         </h2>
-        {description && (
-          <p className="mt-3 sm:mt-5 text-base sm:text-xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            {description}
-          </p>
-        )}
+        {description && <p className="t-lead mt-4 max-w-text">{description}</p>}
       </div>
       {aside}
     </div>

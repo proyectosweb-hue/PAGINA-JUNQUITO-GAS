@@ -151,7 +151,7 @@ export function SectorSearch({
       {showList &&
       <ul
         role="listbox"
-        className="absolute z-30 left-0 right-0 mt-2 rounded-xl border shadow-xl overflow-hidden"
+        className="absolute z-30 left-0 right-0 mt-1 rounded-sm border shadow-lift overflow-hidden"
         style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color-strong)' }}>
 
           {items.length ?

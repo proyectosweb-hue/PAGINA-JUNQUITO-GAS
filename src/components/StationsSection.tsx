@@ -65,82 +65,88 @@ export const stations = [
 }];
 
 
-export function StationsSection() {
-  return (
-    <section
-      className="py-14 sm:py-24 transition-colors duration-300"
-      style={{ backgroundColor: 'var(--bg-primary)' }}>
-      
-      <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
-        <AnimateOnScroll>
-          <SectionHeading
-            kicker={`${stations.length} ubicaciones`}
-            title="Nuestras"
-            accent="estaciones"
-            description="Encuentra la estación más cercana a ti. Estamos estratégicamente ubicados para brindarte el mejor servicio."
-            aside={
-            <div className="grid grid-cols-2 gap-3 w-full max-w-md lg:w-[440px]">
-                <img
-                src="/estacion-burende.webp"
-                alt="Estación Burende Gas de Junquito Gas"
-                width={635}
-                height={800}
-                loading="lazy"
-                className="w-full aspect-[4/3] sm:aspect-[4/5] object-cover rounded-2xl" />
-              
-                <img
-                src="/despacho-glp.webp"
-                alt="Despachador de Junquito Gas llenando GLP a un vehículo"
-                width={900}
-                height={900}
-                loading="lazy"
-                className="w-full aspect-[4/3] sm:aspect-[4/5] object-cover object-[45%_40%] rounded-2xl" />
-              
-              </div>
-            } />
-          
-        </AnimateOnScroll>
+const REGION: Record<string, string> = {
+  'Santiago': 'Santiago',
+  'Santiago-Sajoma': 'Santiago',
+  'San José De Las Matas': 'Santiago',
+  'Santiago - Plaza Jardines Bella Vista': 'Santiago',
+  'Valverde Mao': 'Valverde',
+  'La Vega': 'La Vega',
+  'Santo Domingo': 'Santo Domingo'
+};
+const FILTERS = ['Todas', 'Santiago', 'Valverde', 'La Vega', 'Santo Domingo'];
 
-        <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3 sm:gap-4">
-          {stations.map((station, index) =>
-          <AnimateOnScroll key={station.name} delay={index % 5 * 0.06} direction="up">
-              <a
-              href={station.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group h-full rounded-2xl border flex flex-col transition-colors duration-300 hover:border-[#FB900D]"
-              style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
-              
-                <div className="p-4 sm:p-6 flex-1">
-                  <span
-                  className="hidden sm:inline-flex w-10 h-10 rounded-xl items-center justify-center mb-5"
-                  style={{ backgroundColor: 'rgba(251,144,13,0.12)' }}>
-                  
-                    <MapPin className="w-5 h-5" style={{ color: ORANGE }} strokeWidth={2.25} />
-                  </span>
-                  <h3
-                  className="text-base sm:text-xl font-black tracking-tight leading-snug"
-                  style={{ color: 'var(--text-primary)' }}>
-                  
-                    {station.name}
-                  </h3>
-                  <p className="mt-1 text-xs sm:text-sm leading-snug" style={{ color: 'var(--text-secondary)' }}>
-                    {station.location}
-                  </p>
-                </div>
-                <span
-                className="px-4 sm:px-6 py-2.5 sm:py-4 border-t flex items-center justify-between text-[10px] sm:text-xs font-bold uppercase tracking-[0.12em] sm:tracking-[0.15em]"
-                style={{ borderColor: 'var(--border-color)', color: RED }}>
-                
-                  Ver en el mapa
-                  <ArrowUpRight
-                  className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  strokeWidth={2.5} />
-                
-                </span>
-              </a>
-            </AnimateOnScroll>
-          )}
+export function StationsSection() {
+  const [filter, setFilter] = React.useState('Todas');
+  const list = stations.filter((st) => filter === 'Todas' || REGION[st.location] === filter);
+  return (
+    <section className="section" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      <div className="wrap grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16">
+        {/* Foto y texto */}
+        <div className="lg:sticky lg:top-36 self-start min-w-0">
+          <p className="eyebrow">Estaciones</p>
+          <h2 className="t-h2 mt-4" style={{ color: 'var(--text-primary)' }}>{stations.length} estaciones en el Cibao y Santo Domingo</h2>
+          <p className="t-lead mt-4">Encuentra la estación más cercana y ábrela en el mapa para llegar.</p>
+          <figure className="mt-8 hidden sm:block">
+            <img
+              src="/estacion-burende.webp"
+              alt="Estación Burende Gas de Junquito Gas en La Vega"
+              width={635}
+              height={800}
+              loading="lazy"
+              className="w-full aspect-[16/10] object-cover rounded-md" />
+            <figcaption className="t-small mt-2">Burende Gas, La Vega</figcaption>
+          </figure>
+        </div>
+
+        {/* Localizador */}
+        <div className="min-w-0">
+          <div role="group" aria-label="Filtrar por provincia" className="flex gap-2 overflow-x-auto pb-1 -mx-5 px-5 sm:mx-0 sm:px-0">
+            {FILTERS.map((f) => {
+              const n = f === 'Todas' ? stations.length : stations.filter((st) => REGION[st.location] === f).length;
+              const on = f === filter;
+              return (
+                <button
+                  key={f}
+                  onClick={() => setFilter(f)}
+                  aria-pressed={on}
+                  className="h-10 px-4 rounded-sm border text-sm font-semibold whitespace-nowrap transition-colors duration-150"
+                  style={on ?
+                  { backgroundColor: 'var(--text-primary)', borderColor: 'var(--text-primary)', color: 'var(--bg-primary)' } :
+                  { borderColor: 'var(--border-color-strong)', color: 'var(--text-primary)' }}>
+                  {f} <span className="ml-1 tabular-nums opacity-60">{n}</span>
+                </button>);
+            })}
+          </div>
+
+          <ul className="mt-6 border-t rule">
+            {list.map((st) => {
+              const featured = st.name === 'Estación El Puente';
+              return (
+                <li key={st.name} className="border-b rule">
+                  <a
+                    href={st.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group grid grid-cols-[1fr_auto] items-center gap-4 py-5 px-1 transition-colors duration-150 hover:bg-[var(--bg-secondary)]">
+                    <span className="flex items-start gap-4 min-w-0">
+                      <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0 text-[#EC2424]" strokeWidth={2} />
+                      <span className="min-w-0">
+                        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                          <span className="text-[17px] font-bold tracking-[-0.01em]" style={{ color: 'var(--text-primary)' }}>{st.name}</span>
+                          {featured && <span className="text-[12px] font-semibold px-2 py-0.5 bg-[#FCEE02] text-[#251F1F]">Gasolina y gasoil</span>}
+                        </span>
+                        <span className="block t-small mt-0.5">{st.location}</span>
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-semibold transition-colors group-hover:text-[#EC2424]" style={{ color: 'var(--text-secondary)' }}>
+                      <span className="hidden sm:inline">Cómo llegar</span>
+                      <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </span>
+                  </a>
+                </li>);
+            })}
+          </ul>
         </div>
       </div>
     </section>);

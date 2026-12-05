@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, HeadphonesIcon, Fuel, ArrowRight, Phone, ChevronDown, AlertTriangle } from 'lucide-react';
-import { AnimateOnScroll } from './AnimateOnScroll';
-import { DARK, ORANGE, RED, YELLOW, SectionHeading } from './brand';
+import { ArrowRight, Phone, AlertTriangle } from 'lucide-react';
 import { waLink, WhatsAppIcon } from './WhatsAppButton';
 import { scrollToId } from '../scroll';
 
@@ -16,183 +14,91 @@ const safetyTips = [
 'Mantén el tanque en un lugar ventilado y lejos de fuentes de calor.'];
 
 
-function scrollTo(id: string) {
-  scrollToId(id);
-}
+const services = [
+{
+  title: 'Combustibles en estación',
+  text: 'GLP en nuestras estaciones, y gasolina y gasoil en la Estación El Puente, con los precios oficiales de cada semana.',
+  links: [
+  { label: 'Ver precios de la semana', id: 'precios' },
+  { label: 'Ver estaciones', id: 'estaciones' }]
 
-const linkBtn =
-'inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] transition-opacity hover:opacity-70';
+},
+{
+  title: 'Atención directa',
+  text: 'Pide, pregunta o coordina una instalación por WhatsApp o por teléfono. Te responde nuestro equipo directamente.',
+  contact: true
+},
+{
+  title: 'Instalación de tanques',
+  text: 'Tanques de 60 a 1,000 galones para casas, negocios e industria, instalados por nuestro personal.',
+  route: '/solicitar'
+}];
 
-function Card({
-  icon: Icon,
-  bg,
-  fg,
-  title,
-  children,
-  actions
-
-
-
-
-}: {icon: any;bg: string;fg: string;title: string;children: React.ReactNode;actions: React.ReactNode;}) {
-  return (
-    <div
-      className="h-full rounded-2xl p-5 sm:p-8 border flex flex-col transition-colors duration-300 hover:border-[#FB900D]"
-      style={{ backgroundColor: 'var(--card-bg)', borderColor: 'var(--border-color)' }}>
-
-      <div className="flex items-center gap-4 sm:block mb-3">
-        <span className="inline-flex w-11 h-11 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl items-center justify-center flex-shrink-0 sm:mb-6" style={{ backgroundColor: bg }}>
-          <Icon className="w-6 h-6 sm:w-7 sm:h-7" style={{ color: fg }} strokeWidth={2} />
-        </span>
-        <h3 className="text-xl sm:text-2xl font-black tracking-tight" style={{ color: 'var(--text-primary)' }}>
-          {title}
-        </h3>
-      </div>
-      <div className="leading-relaxed text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-        {children}
-      </div>
-      <div className="mt-auto pt-5 sm:pt-6 flex flex-col gap-3">
-        <div className="border-t" style={{ borderColor: 'var(--border-color)' }} />
-        {actions}
-      </div>
-    </div>);
-
-}
 
 export function ServicesSection() {
-  const [showTips, setShowTips] = useState(false);
-
   return (
-    <section
-      className="py-14 sm:py-24 transition-colors duration-300"
-      style={{ backgroundColor: 'var(--bg-primary)' }}>
-
-      <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl">
-        <AnimateOnScroll>
-          <SectionHeading
-            kicker="Lo que ofrecemos"
-            title="Nuestros"
-            accent="servicios"
-            description="Combustible de calidad, atención rápida y seguridad en cada entrega." />
-
-        </AnimateOnScroll>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-          <AnimateOnScroll delay={0} direction="up" className="h-full">
-            <Card
-              icon={Fuel}
-              bg={ORANGE}
-              fg="#FFFFFF"
-              title="Combustibles de calidad"
-              actions={
-              <>
-                  <button onClick={() => scrollTo('precios')} className={linkBtn} style={{ color: RED }}>
-                    Ver precios de la semana <ArrowRight className="w-4 h-4" />
-                  </button>
-                  <button onClick={() => scrollTo('estaciones')} className={linkBtn} style={{ color: 'var(--text-secondary)' }}>
-                    Ver nuestras estaciones <ArrowRight className="w-4 h-4" />
-                  </button>
-                </>
-              }>
-
-              GLP en nuestras estaciones, y gasolina y gasoil en la Estación El Puente, con los precios
-              oficiales de cada semana.
-            </Card>
-          </AnimateOnScroll>
-
-          <AnimateOnScroll delay={0.1} direction="up" className="h-full">
-            <Card
-              icon={HeadphonesIcon}
-              bg={RED}
-              fg="#FFFFFF"
-              title="Atención directa"
-              actions={
-              <>
-                  <a
-                  href={waLink('Hola Junquito Gas, tengo una consulta.')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={linkBtn}
-                  style={{ color: '#16A34A' }}>
-
-                    <WhatsAppIcon className="w-4 h-4" />
-                    Escríbenos por WhatsApp
-                  </a>
-                  <a href={`tel:${PHONE}`} className={linkBtn} style={{ color: 'var(--text-secondary)' }}>
-                    <Phone className="w-4 h-4" /> Llamar al 809-247-2104
-                  </a>
-                </>
-              }>
-
-              Pide, pregunta o coordina una instalación por WhatsApp o por teléfono. Te responde nuestro
-              equipo directamente.
-            </Card>
-          </AnimateOnScroll>
-
-          <AnimateOnScroll delay={0.2} direction="up" className="h-full">
-            <Card
-              icon={ShieldCheck}
-              bg={YELLOW}
-              fg={DARK}
-              title="Seguridad y confianza"
-              actions={
-              <>
-                  <button
-                  onClick={() => {
-                    setShowTips((v) => !v);
-                    if (!showTips) setTimeout(() => scrollTo('consejos-seguridad'), 50);
-                  }}
-                  aria-expanded={showTips}
-                  aria-controls="consejos-seguridad"
-                  className={`${linkBtn} justify-between w-full`}
-                  style={{ color: RED }}>
-
-                    {showTips ? 'Ocultar consejos' : 'Consejos de seguridad con el GLP'}
-                    <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${showTips ? 'rotate-180' : ''}`} />
-                  </button>
-                </>
-              }>
-
-              Instalamos y despachamos con cuidado. Aquí tienes lo que debes saber para usar el GLP de forma
-              segura en casa o en tu negocio.
-            </Card>
-          </AnimateOnScroll>
+    <section className="section" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      <div className="wrap grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-20">
+        {/* Servicios */}
+        <div>
+          <p className="eyebrow">Servicio</p>
+          <h2 className="t-h2 mt-4" style={{ color: 'var(--text-primary)' }}>Atención directa y seguridad en cada entrega</h2>
+          <ul className="mt-10 border-t rule">
+            {services.map((sv) =>
+            <li key={sv.title} className="py-7 border-b rule">
+                <h3 className="t-h3" style={{ color: 'var(--text-primary)' }}>{sv.title}</h3>
+                <p className="t-body mt-2">{sv.text}</p>
+                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+                  {sv.links?.map((l) =>
+                <button key={l.id} onClick={() => scrollToId(l.id)} className="link-arrow text-sm">
+                      {l.label} <ArrowRight className="w-4 h-4" />
+                    </button>
+                )}
+                  {sv.contact &&
+                <>
+                      <a href={waLink('Hola Junquito Gas, tengo una consulta.')} target="_blank" rel="noopener noreferrer" className="link-arrow text-sm">
+                        <WhatsAppIcon className="w-4 h-4 text-[#1FAF54]" /> Escribir por WhatsApp
+                      </a>
+                      <a href={`tel:${PHONE}`} className="link-arrow text-sm">
+                        <Phone className="w-4 h-4" /> 809-247-2104
+                      </a>
+                    </>
+                }
+                  {sv.route &&
+                <a href={sv.route} className="link-arrow text-sm">
+                      Solicitar instalación <ArrowRight className="w-4 h-4" />
+                    </a>
+                }
+                </div>
+              </li>
+            )}
+          </ul>
         </div>
 
-        {showTips &&
-        <div
-          id="consejos-seguridad"
-          className="mt-5 rounded-2xl border p-6 sm:p-8"
-          style={{ backgroundColor: 'var(--card-bg)', borderColor: ORANGE }}>
-          
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-              <p className="flex items-center gap-3 text-lg sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>
-                <AlertTriangle className="w-6 h-6" style={{ color: ORANGE }} />
-                Si sospechas una fuga de gas
-              </p>
-              <a
-              href={`tel:${PHONE}`}
-              className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider"
-              style={{ color: RED }}>
-              
-                <Phone className="w-4 h-4" /> Llámanos: 809-247-2104
-              </a>
-            </div>
-            <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {/* Seguridad con el GLP */}
+        <div id="consejos-seguridad" className="lg:mt-2 rounded-md overflow-hidden border rule" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+          <div className="relative aspect-[16/7] bg-[#251F1F]">
+            <img src="/despacho-glp.webp" alt="Despachador de Junquito Gas llenando GLP con equipo de seguridad" loading="lazy" className="absolute inset-0 w-full h-full object-cover object-[50%_40%]" />
+          </div>
+          <div className="p-6 sm:p-8 lg:p-10">
+            <h3 className="t-h3 flex items-center gap-3" style={{ color: 'var(--text-primary)' }}>
+              <AlertTriangle className="w-5 h-5 text-[#EC2424]" /> Seguridad con el GLP
+            </h3>
+            <p className="t-body mt-2">Lo que debes hacer si sospechas una fuga en tu casa o negocio.</p>
+            <ol className="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-4">
               {safetyTips.map((t, i) =>
-            <li key={t} className="flex items-start gap-3 text-sm sm:text-base" style={{ color: 'var(--text-secondary)' }}>
-                  <span
-                className="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-black"
-                style={{ backgroundColor: YELLOW, color: DARK }}>
-                
-                    {i + 1}
-                  </span>
+              <li key={t} className="flex gap-3 text-[15px] leading-snug" style={{ color: 'var(--text-primary)' }}>
+                  <span className="text-sm font-bold tabular-nums w-6 flex-shrink-0" style={{ color: 'var(--text-muted)' }}>{String(i + 1).padStart(2, '0')}</span>
                   {t}
                 </li>
-            )}
+              )}
             </ol>
+            <a href={`tel:${PHONE}`} className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4 border-l-[3px] border-[#FCEE02] bg-[#251F1F] text-white px-5 py-4 rounded-sm hover:bg-black transition-colors">
+              <span className="text-[15px]">¿Fuga o emergencia? Llámanos</span>
+              <span className="font-bold text-lg tabular-nums flex items-center gap-2 whitespace-nowrap"><Phone className="w-4 h-4" /> 809-247-2104</span>
+            </a>
           </div>
-        }
+        </div>
       </div>
     </section>);
 

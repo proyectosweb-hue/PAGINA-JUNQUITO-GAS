@@ -310,14 +310,9 @@ const initialCreditData: CreditFormData = {
   nombreRepresentante: ''
 };
 // Shared input style
-const inputStyle = {
-  backgroundColor: 'var(--input-bg)',
-  borderColor: 'var(--border-color-strong)',
-  color: 'var(--text-primary)'
-};
-const inputClass =
-'w-full px-4 py-3.5 border focus:outline-none focus:!border-[#FB900D] focus:shadow-[inset_0_0_0_1px_#FB900D] transition-colors rounded-xl text-base';
-const labelCls = 'block text-xs font-bold uppercase tracking-wider mb-2';
+const inputStyle = {};
+const inputClass = 'field';
+const labelCls = 'field-label';
 const tankHints: Record<string, string> = {
   '60': 'Casa pequeña',
   '120': 'Hogar',
@@ -329,15 +324,11 @@ const tankHints: Record<string, string> = {
 function FormBlock({ n, title, hint, children }: {n: number;title: string;hint?: string;children: React.ReactNode;}) {
   return (
     <fieldset className="space-y-4 sm:space-y-5">
-      <legend className="flex items-start sm:items-center gap-3 mb-4 sm:mb-5">
-        <span
-          className="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black flex-shrink-0"
-          style={{ backgroundColor: '#FCEE02', color: '#251F1F' }}>
-          {n}
-        </span>
+      <legend className="flex items-baseline gap-3 mb-5">
+        <span className="text-sm font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>0{n}</span>
         <span>
-          <span className="block text-[17px] leading-snug sm:text-xl font-black" style={{ color: 'var(--text-primary)' }}>{title}</span>
-          {hint && <span className="block text-[13px] sm:text-sm mt-0.5" style={{ color: 'var(--text-muted)' }}>{hint}</span>}
+          <span className="block t-h3" style={{ color: 'var(--text-primary)' }}>{title}</span>
+          {hint && <span className="block t-small mt-1">{hint}</span>}
         </span>
       </legend>
       {children}
@@ -1114,60 +1105,24 @@ export function OrderSection() {
   };
   // --- Render ---
   const renderStepIndicator = () =>
-  <div className="flex items-center justify-center mb-7 sm:mb-10 gap-2 sm:gap-4">
+  <ol className="grid grid-cols-3 gap-2 mb-8 sm:mb-10" aria-label="Progreso de la solicitud">
       {[
-    {
-      num: 1,
-      label: 'Tanque'
-    },
-    {
-      num: 2,
-      label: 'Crédito'
-    },
-    {
-      num: 3,
-      label: 'Listo'
-    }].
-    map((s, i) =>
-    <Fragment key={s.num}>
-          {i > 0 &&
-      <div
-        className="w-6 sm:w-10 h-0.5"
-        style={{
-          backgroundColor:
-          step >= s.num ? '#FCEE02' : 'var(--border-color)'
-        }} />
-
-      }
-          <div
-        className={`flex items-center gap-2 ${step >= s.num ? '' : 'opacity-40'}`}>
-        
-            <div
-          className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm ${step >= s.num ? 'bg-[#FCEE02] text-black' : ''}`}
-          style={
-          step < s.num ?
-          {
-            backgroundColor: 'var(--bg-tertiary)',
-            color: 'var(--text-muted)'
-          } :
-          {}
-          }>
-          
-              {step > s.num ? '✓' : s.num}
-            </div>
-            <span
-          className="font-bold uppercase text-[11px] sm:text-xs tracking-wider"
-          style={{
-            color:
-            step >= s.num ? 'var(--text-primary)' : 'var(--text-muted)'
-          }}>
-          
-              {s.label}
+    { num: 1, label: 'Tanque y datos', short: 'Datos' },
+    { num: 2, label: 'Crédito (opcional)', short: 'Crédito' },
+    { num: 3, label: 'Confirmación', short: 'Listo' }].
+    map((st) => {
+      const done = step > st.num;
+      const current = step === st.num;
+      return (
+        <li key={st.num} aria-current={current ? 'step' : undefined}>
+            <span className="block h-1 rounded-full transition-colors duration-200" style={{ backgroundColor: done || current ? '#251F1F' : 'var(--border-color)' }} />
+            <span className="mt-2.5 flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold" style={{ color: current ? 'var(--text-primary)' : 'var(--text-muted)' }}>
+              <span className="tabular-nums">{done ? '✓' : `0${st.num}`}</span>
+              <span className="truncate"><span className="sm:hidden">{st.short}</span><span className="hidden sm:inline">{st.label}</span></span>
             </span>
-          </div>
-        </Fragment>
-    )}
-    </div>;
+          </li>);
+    })}
+    </ol>;
 
   const renderMobileSummary = () => {
     const loc = [tankFormData.sector, tankFormData.municipio].filter(Boolean).join(', ');
@@ -1178,18 +1133,18 @@ export function OrderSection() {
     null;
     const item = (label: string, value: string) =>
     <div className="min-w-0">
-        <p className="text-[11px] font-bold uppercase tracking-wider" style={{ color: '#6B5E57' }}>{label}</p>
-        <p className="text-sm font-black truncate" style={{ color: value ? '#251F1F' : '#9A8F88' }}>{value || 'Pendiente'}</p>
+        <p className="t-small">{label}</p>
+        <p className="text-[15px] font-bold truncate" style={{ color: value ? 'var(--text-primary)' : 'var(--text-muted)' }}>{value || 'Pendiente'}</p>
       </div>;
     return (
-      <div className="lg:hidden rounded-2xl border p-4 flex gap-4 items-center" style={{ backgroundColor: '#FFF7DF', borderColor: '#F3E2B3' }}>
-        <img src="/dispensador-glp.webp" alt="" width={300} height={450} loading="lazy" className="h-28 w-auto flex-shrink-0" aria-hidden="true" />
+      <div className="lg:hidden border-l-[3px] border-[#FCEE02] p-4 flex gap-4 items-center" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+        <img src="/dispensador-glp.webp" alt="" width={300} height={450} loading="lazy" className="h-24 w-auto flex-shrink-0" aria-hidden="true" />
         <div className="min-w-0 flex-1 space-y-2">
-          <p className="text-lg font-black leading-none" style={{ color: '#251F1F' }}>Tu solicitud</p>
+          <p className="text-[15px] font-bold" style={{ color: 'var(--text-primary)' }}>Tu solicitud</p>
           {item('Tanque', selectedSize ? `${Number(selectedSize).toLocaleString('en-US')} galones` : '')}
           {item('A nombre de', name)}
           {item('Entrega en', loc)}
-          <p className={`text-xs ${missing ? 'italic' : 'font-semibold'}`} style={{ color: missing ? '#4A403B' : '#166534' }}>
+          <p className={`text-[13px] ${missing ? '' : 'font-semibold'}`} style={{ color: missing ? 'var(--text-secondary)' : '#15803D' }}>
             {missing || 'Todo listo. Pulsa “Siguiente paso”.'}
           </p>
         </div>
@@ -1204,38 +1159,37 @@ export function OrderSection() {
     !tankFormData.provincia || !tankFormData.municipio || !tankFormData.sector || !tankFormData.calle ? 'Indica dónde lo instalamos.' :
     null;
     const Row = ({ icon: Icon, label, value }: {icon: any;label: string;value: string;}) =>
-    <div className="flex items-start gap-3 py-4 border-t" style={{ borderColor: 'rgba(37,31,31,0.12)' }}>
-        <Icon className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#EA580C' }} />
+    <div className="flex items-start gap-3 py-4 border-t rule">
+        <Icon className="w-4 h-4 mt-1 flex-shrink-0" style={{ color: 'var(--text-muted)' }} />
         <div className="min-w-0">
-          <p className="text-xs" style={{ color: '#6B5E57' }}>{label}</p>
-          <p className="font-black break-words" style={{ color: value ? '#251F1F' : '#9A8F88' }}>{value || 'Pendiente'}</p>
+          <p className="t-small">{label}</p>
+          <p className="text-[15px] font-bold break-words" style={{ color: value ? 'var(--text-primary)' : 'var(--text-muted)' }}>{value || 'Pendiente'}</p>
         </div>
       </div>;
 
     return (
-      <aside className="hidden lg:block lg:sticky lg:top-32 rounded-2xl border p-6 sm:p-7" style={{ backgroundColor: '#FFF7DF', borderColor: '#F3E2B3' }}>
-        <div className="relative flex justify-center mb-4">
-          <span className="absolute bottom-0 w-40 h-5 rounded-full blur-md" style={{ backgroundColor: 'rgba(251,144,13,0.35)' }} aria-hidden="true" />
-          <img src="/dispensador-glp.webp" alt="Dispensador de GLP de Junquito Gas" width={300} height={450} loading="lazy" className="relative h-44 w-auto" />
+      <aside className="hidden lg:block lg:sticky lg:top-36 surface p-6">
+        <div className="flex justify-center py-4 mb-4 rounded-sm" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+          <img src="/dispensador-glp.webp" alt="Dispensador de GLP de Junquito Gas" width={300} height={450} loading="lazy" className="h-36 w-auto" />
         </div>
-        <h3 className="text-2xl font-black mb-1" style={{ color: '#251F1F' }}>Tu solicitud</h3>
+        <h3 className="text-[17px] font-bold mb-1" style={{ color: 'var(--text-primary)' }}>Tu solicitud</h3>
         <Row icon={Droplets} label="Tanque" value={selectedSize ? `${Number(selectedSize).toLocaleString('en-US')} galones` : ''} />
         <Row icon={User} label="A nombre de" value={name} />
         <Row icon={MapPin} label="Ubicación de entrega" value={loc} />
-        <div className="flex items-start gap-3 pt-4 border-t" style={{ borderColor: 'rgba(37,31,31,0.12)' }}>
+        <div className="flex items-start gap-3 pt-4 border-t rule">
           {missing ?
           <>
-              <Info className="w-5 h-5 mt-0.5 flex-shrink-0" style={{ color: '#6B5E57' }} />
-              <p className="text-sm italic" style={{ color: '#4A403B' }}>{step === 1 ? missing : 'Solicitud de tanque recibida.'}</p>
+              <Info className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: 'var(--text-muted)' }} />
+              <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{step === 1 ? missing : 'Solicitud de tanque recibida.'}</p>
             </> :
 
           <>
-              <CheckCircle className="w-5 h-5 mt-0.5 flex-shrink-0 text-[#16A34A]" />
-              <p className="text-sm font-semibold" style={{ color: '#166534' }}>{step === 1 ? 'Todo listo. Pulsa “Siguiente paso”.' : 'Solicitud de tanque recibida.'}</p>
+              <CheckCircle className="w-4 h-4 mt-0.5 flex-shrink-0 text-[#15803D]" />
+              <p className="text-sm font-semibold text-[#15803D]">{step === 1 ? 'Todo listo. Pulsa “Siguiente paso”.' : 'Solicitud de tanque recibida.'}</p>
             </>
           }
         </div>
-        <a href="tel:+18092472104" className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider" style={{ color: '#EC2424' }}>
+        <a href="tel:+18092472104" className="mt-5 link-arrow text-sm">
           <Phone className="w-4 h-4" /> ¿Dudas? 809-247-2104
         </a>
       </aside>);
@@ -1244,9 +1198,9 @@ export function OrderSection() {
   const renderTankForm = () =>
   <form onSubmit={handleTankSubmit} className="relative space-y-7 sm:space-y-10">
       {draftRestored &&
-    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 rounded-xl border px-4 py-3 text-sm" style={{ backgroundColor: 'rgba(252,238,2,0.12)', borderColor: 'rgba(251,144,13,0.45)', color: 'var(--text-primary)' }}>
+    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 border-l-[3px] border-[#FCEE02] px-4 py-3 text-sm" style={{ backgroundColor: 'var(--bg-secondary)', color: 'var(--text-primary)' }}>
           <span className="flex items-start gap-2 flex-1">
-            <Info className="w-5 h-5 flex-shrink-0 text-[#EA580C]" />
+            <Info className="w-5 h-5 flex-shrink-0" style={{ color: 'var(--text-muted)' }} />
             Recuperamos los datos que habías escrito. Revisa y continúa.
           </span>
           <button type="button" onClick={resetDraft} className="self-start sm:self-auto font-bold underline underline-offset-2 text-[#EC2424]">
@@ -1262,10 +1216,11 @@ export function OrderSection() {
           return (
             <label
               key={tank.size}
-              className={`cursor-pointer relative px-2 py-3.5 sm:px-3 sm:py-5 border-2 transition-all duration-200 flex flex-col items-center justify-center gap-0.5 rounded-xl hover:border-[#FB900D] text-center ${i === tankSizes.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
+              className={`cursor-pointer relative px-3 py-4 sm:py-5 border transition-[border-color,background-color,box-shadow] duration-150 flex flex-col items-start justify-center gap-0.5 rounded-sm hover:border-[var(--text-primary)] has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#FB900D] ${i === tankSizes.length - 1 ? 'col-span-2 sm:col-span-1' : ''}`}
               style={{
-                backgroundColor: active ? 'rgba(251,144,13,0.10)' : 'var(--card-bg)',
-                borderColor: active ? '#FB900D' : 'var(--border-color-strong)'
+                backgroundColor: active ? 'var(--bg-secondary)' : 'var(--card-bg)',
+                borderColor: active ? 'var(--text-primary)' : 'var(--border-color-strong)',
+                boxShadow: active ? 'inset 0 0 0 1px var(--text-primary)' : 'none'
               }}>
               
                 <input
@@ -1277,16 +1232,16 @@ export function OrderSection() {
                 className="sr-only"
                 required />
               
-                <span className="text-[26px] leading-none sm:text-3xl font-black tabular-nums" style={{ color: 'var(--text-primary)' }}>
+                <span className="text-[26px] leading-none sm:text-[28px] font-extrabold tracking-[-0.03em] tabular-nums" style={{ color: 'var(--text-primary)' }}>
                   {Number(tank.size).toLocaleString('en-US')}
                 </span>
-                <span className="text-[11px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-                  Galones
+                <span className="text-[12px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                  galones
                 </span>
-                <span className="mt-1 text-xs font-semibold" style={{ color: active ? '#EA580C' : 'var(--text-secondary)' }}>
+                <span className="mt-2 text-[13px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
                   {tankHints[tank.size]}
                 </span>
-                {active && <CheckCircle className="absolute top-1.5 right-1.5 sm:top-2 sm:right-2 w-4 h-4 sm:w-5 sm:h-5 text-[#FB900D]" />}
+                {active && <CheckCircle className="absolute top-3 right-3 w-4 h-4" style={{ color: 'var(--text-primary)' }} />}
               </label>);
 
         })}
@@ -1376,7 +1331,7 @@ export function OrderSection() {
           </div>
           <div className="md:col-span-2">
             <div
-              className="rounded-xl border-2 border-dashed p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between"
+              className="rounded-sm border border-dashed p-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:justify-between"
               style={{ borderColor: gpsState === 'ok' ? '#16A34A' : 'var(--border-color-strong)', backgroundColor: gpsState === 'ok' ? 'rgba(22,163,74,0.06)' : 'transparent' }}>
               
               <div className="flex items-start gap-3">
@@ -1398,7 +1353,7 @@ export function OrderSection() {
                 type="button"
                 onClick={useMyLocation}
                 disabled={gpsState === 'loading'}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-xs font-black uppercase tracking-wider border-2 transition-colors hover:border-[#FB900D] disabled:opacity-60 flex-shrink-0"
+                className="btn-secondary btn-sm flex-shrink-0"
                 style={{ borderColor: 'var(--border-color-strong)', color: 'var(--text-primary)' }}>
                 
                 <MapPin className="w-4 h-4" style={{ color: '#EA580C' }} />
@@ -1420,14 +1375,13 @@ export function OrderSection() {
         <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full sm:w-auto sm:min-w-[220px] px-8 py-4 bg-[#EC2424] text-white font-black uppercase tracking-wider transition-transform duration-200 hover:-translate-y-0.5 disabled:opacity-70 flex items-center justify-center gap-2 rounded-xl flex-shrink-0"
-        style={{ boxShadow: '0 16px 32px -14px rgba(236,36,36,0.8)' }}>
+        className="btn-primary w-full sm:w-auto sm:min-w-[200px] flex-shrink-0">
         
-          {isSubmitting ? 'Enviando...' : <><span>Siguiente paso</span> <ArrowRight className="w-5 h-5" /></>}
+          {isSubmitting ? 'Enviando...' : <><span>Siguiente paso</span> <ArrowRight className="w-4 h-4" /></>}
         </button>
       </div>
       {submitError &&
-    <div className="p-4 bg-[#EC2424]/10 border border-[#EC2424]/30 rounded-xl text-[#EC2424] text-sm flex items-start gap-2">
+    <div className="p-4 bg-[#EC2424]/10 border border-[#EC2424]/30 rounded-sm text-[#C81E1E] text-sm flex items-start gap-2">
           <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
           <div>
             <p className="font-bold mb-1">Error al enviar</p>
@@ -1440,14 +1394,14 @@ export function OrderSection() {
 
   const renderCreditForm = () =>
   <form onSubmit={handleCreditSubmit} className="relative space-y-8">
-      <div className="bg-[#FCEE02]/10 p-4 rounded-xl border border-[#FCEE02]">
+      <div className="border-l-[3px] border-[#FCEE02] p-4" style={{ backgroundColor: 'var(--bg-secondary)' }}>
         <h3
         className="font-bold text-lg flex items-center gap-2"
         style={{
           color: 'var(--text-primary)'
         }}>
         
-          <CreditCard className="w-5 h-5 text-[#FB900D]" /> Solicitud de Crédito
+          <CreditCard className="w-5 h-5 text-[var(--text-primary)]" /> Solicitud de Crédito
           (Opcional)
         </h3>
         <p
@@ -1464,13 +1418,13 @@ export function OrderSection() {
       {/* Section 1 */}
       <div className="space-y-4">
         <h4
-        className="font-bold uppercase border-b pb-2"
+        className="text-[17px] font-bold tracking-[-0.01em] border-b pb-3"
         style={{
           borderColor: 'var(--border-color)',
           color: 'var(--text-primary)'
         }}>
         
-          1. Detalles de la Empresa
+          1. Detalles de la empresa
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input
@@ -1506,7 +1460,7 @@ export function OrderSection() {
           <input
           type="email"
           id="correoEmpresa"
-          placeholder="Correo Electrónico *"
+          placeholder="Correo electrónico *"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.correoEmpresa}
@@ -1529,7 +1483,7 @@ export function OrderSection() {
           <input
           type="text"
           id="nombrePropietario"
-          placeholder="Nombre del Propietario *"
+          placeholder="Nombre del propietario *"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.nombrePropietario}
@@ -1539,7 +1493,7 @@ export function OrderSection() {
           <input
           type="text"
           id="cedulaPropietario"
-          placeholder="Cédula del Propietario *"
+          placeholder="Cédula del propietario *"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.cedulaPropietario}
@@ -1561,7 +1515,7 @@ export function OrderSection() {
           inputMode="tel"
           pattern={PHONE_PATTERN}
           title={PHONE_TITLE}
-          placeholder="Teléfono del Propietario"
+          placeholder="Teléfono del propietario"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.telefonoPropietario}
@@ -1576,7 +1530,7 @@ export function OrderSection() {
             color: 'var(--text-secondary)'
           }}>
           
-            Condiciones de Pago
+            Condiciones de pago
           </label>
           <div className="flex flex-wrap gap-4">
             {['contado', 'transferencia', 'credito'].map((opt) =>
@@ -1594,7 +1548,7 @@ export function OrderSection() {
               value={opt}
               checked={creditFormData.condicionesPago === opt}
               onChange={handleCreditChange}
-              className="accent-[#FCEE02]" />
+              className="accent-[#251F1F]" />
             
                 <span className="capitalize text-sm">{opt}</span>
               </label>
@@ -1620,13 +1574,13 @@ export function OrderSection() {
       {/* Section 2 */}
       <div className="space-y-4">
         <h4
-        className="font-bold uppercase border-b pb-2"
+        className="text-[17px] font-bold tracking-[-0.01em] border-b pb-3"
         style={{
           borderColor: 'var(--border-color)',
           color: 'var(--text-primary)'
         }}>
         
-          2. Sector de la Empresa
+          2. Sector de la empresa
         </h4>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {Object.keys(creditFormData.sectorEmpresa).map((key) =>
@@ -1642,7 +1596,7 @@ export function OrderSection() {
             id={`sector_${key}`}
             checked={creditFormData.sectorEmpresa[key]}
             onChange={handleCreditChange}
-            className="accent-[#FCEE02] w-4 h-4" />
+            className="accent-[#251F1F] w-4 h-4" />
           
               <span className="capitalize">
                 {key === 'distribucion' ?
@@ -1663,19 +1617,19 @@ export function OrderSection() {
       {/* Section 3 */}
       <div className="space-y-4">
         <h4
-        className="font-bold uppercase border-b pb-2"
+        className="text-[17px] font-bold tracking-[-0.01em] border-b pb-3"
         style={{
           borderColor: 'var(--border-color)',
           color: 'var(--text-primary)'
         }}>
         
-          3. Referencias Bancarias
+          3. Referencias bancarias
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input
           type="text"
           id="refBancaria1"
-          placeholder="Referencia Bancaria 1"
+          placeholder="Referencia bancaria 1"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.refBancaria1}
@@ -1684,7 +1638,7 @@ export function OrderSection() {
           <input
           type="text"
           id="numCuenta1"
-          placeholder="Número de Cuenta 1"
+          placeholder="Número de cuenta 1"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.numCuenta1}
@@ -1693,7 +1647,7 @@ export function OrderSection() {
           <input
           type="text"
           id="refBancaria2"
-          placeholder="Referencia Bancaria 2"
+          placeholder="Referencia bancaria 2"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.refBancaria2}
@@ -1702,7 +1656,7 @@ export function OrderSection() {
           <input
           type="text"
           id="numCuenta2"
-          placeholder="Número de Cuenta 2"
+          placeholder="Número de cuenta 2"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.numCuenta2}
@@ -1714,19 +1668,19 @@ export function OrderSection() {
       {/* Section 4 */}
       <div className="space-y-4">
         <h4
-        className="font-bold uppercase border-b pb-2"
+        className="text-[17px] font-bold tracking-[-0.01em] border-b pb-3"
         style={{
           borderColor: 'var(--border-color)',
           color: 'var(--text-primary)'
         }}>
         
-          4. Referencias Comerciales
+          4. Referencias comerciales
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <input
           type="text"
           id="refComercial1"
-          placeholder="Referencia Comercial 1"
+          placeholder="Referencia comercial 1"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.refComercial1}
@@ -1744,7 +1698,7 @@ export function OrderSection() {
           <input
           type="text"
           id="refComercial2"
-          placeholder="Referencia Comercial 2"
+          placeholder="Referencia comercial 2"
           className={inputClass}
           style={inputStyle}
           value={creditFormData.refComercial2}
@@ -1764,7 +1718,7 @@ export function OrderSection() {
 
       {/* Auth */}
       <div
-      className="p-5 rounded-xl border"
+      className="p-5 rounded-sm border"
       style={{
         backgroundColor: 'var(--bg-tertiary)',
         borderColor: 'var(--border-color)'
@@ -1800,7 +1754,7 @@ export function OrderSection() {
         <input
         type="text"
         id="nombreRepresentante"
-        placeholder="Nombre y Apellido del Representante (Firma) *"
+        placeholder="Nombre y apellido del representante (firma) *"
         className={inputClass + ' mt-4'}
         style={inputStyle}
         value={creditFormData.nombreRepresentante}
@@ -1817,7 +1771,7 @@ export function OrderSection() {
       }}>
       
         {submitError &&
-      <div className="w-full mb-2 p-3 bg-[#EC2424]/10 border border-[#EC2424]/30 rounded-xl text-[#EC2424] text-sm flex items-center gap-2">
+      <div className="w-full mb-2 p-3 bg-[#EC2424]/10 border border-[#EC2424]/30 rounded-sm text-[#C81E1E] text-sm flex items-center gap-2">
             <AlertCircle className="w-4 h-4" /> {submitError}
           </div>
       }
@@ -1829,18 +1783,18 @@ export function OrderSection() {
           color: 'var(--text-muted)'
         }}>
         
-          Omitir Solicitud de Crédito
+          Omitir crédito por ahora
         </button>
         <button
         type="submit"
         disabled={isSubmitting}
-        className="px-8 py-4 bg-[#EC2424] text-white font-black uppercase tracking-wider transition-transform hover:-translate-y-0.5 shadow-lg rounded-xl flex items-center gap-2">
+        className="btn-primary">
         
           {isSubmitting ?
         'Enviando...' :
 
         <>
-              <span>Enviar Solicitud</span> <Send className="w-5 h-5" />
+              <span>Enviar solicitud</span> <Send className="w-4 h-4" />
             </>
         }
         </button>
@@ -1853,16 +1807,16 @@ export function OrderSection() {
 
   const renderSuccess = () =>
   <div className="text-center py-8">
-      <div className="w-24 h-24 bg-[#FCEE02] rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl">
-        <CheckCircle className="w-12 h-12 text-[#251F1F]" />
+      <div className="w-14 h-14 bg-[#FCEE02] flex items-center justify-center mx-auto mb-6">
+        <CheckCircle className="w-7 h-7 text-[#251F1F]" />
       </div>
       <h2
-      className="text-3xl sm:text-4xl font-black uppercase mb-4"
+      className="t-h2 mb-4"
       style={{
         color: 'var(--text-primary)'
       }}>
       
-        ¡Solicitud Completada!
+        Solicitud recibida
       </h2>
       <p
       className="mb-2 text-lg"
@@ -1879,27 +1833,23 @@ export function OrderSection() {
       }}>
       
         Se han enviado los detalles a{' '}
-        <strong className="text-[#FB900D]">{tankFormData.email}</strong>.
+        <strong style={{ color: 'var(--text-primary)' }}>{tankFormData.email}</strong>.
         Nuestro equipo le contactará pronto.
       </p>
 
       <div className="flex flex-col sm:flex-row gap-4 justify-center max-w-2xl mx-auto">
         <button
         onClick={() => generateTankPDF('download')}
-        className="flex-1 px-6 py-4 border-2 border-[#FCEE02] hover:bg-[#FCEE02] hover:text-black transition-colors rounded-xl font-bold uppercase flex items-center justify-center gap-2"
-        style={{
-          backgroundColor: 'var(--bg-primary)',
-          color: 'var(--text-primary)'
-        }}>
+        className="btn-secondary flex-1">
         
-          <Download className="w-5 h-5" /> Descargar Orden de Tanque
+          <Download className="w-4 h-4" /> Descargar orden de tanque
         </button>
         {creditFormSubmitted &&
       <button
         onClick={() => generateCreditPDF()}
-        className="flex-1 px-6 py-4 bg-[#251F1F] text-white hover:bg-[#333] transition-colors rounded-xl font-bold uppercase flex items-center justify-center gap-2">
+        className="btn-dark flex-1">
         
-            <FileText className="w-5 h-5" /> Descargar Solicitud Crédito
+            <FileText className="w-4 h-4" /> Descargar solicitud de crédito
           </button>
       }
       </div>
@@ -1936,55 +1886,38 @@ export function OrderSection() {
     </div>;
 
   return (
-    <section className="transition-colors duration-300" style={{ backgroundColor: 'var(--bg-secondary)' }}>
-      {/* Encabezado oscuro */}
-      <div className="relative pt-20 sm:pt-28 text-white overflow-hidden" style={{ backgroundColor: 'var(--panel-dark)' }}>
-        <BlurBg src="/despacho-glp.webp" position="50% 40%" />
-        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl pt-5 sm:pt-10 pb-24 sm:pb-32">
-          <button
-            onClick={() => {
-              navigate('/');
-              window.scrollTo(0, 0);
-            }}
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white/70 transition-colors hover:text-[#FCEE02]">
-            
-            <ArrowLeft className="w-4 h-4" />
-            Volver al inicio
-          </button>
-          <span className="mt-6 sm:mt-8 hidden sm:flex items-center gap-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/80">
-            <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: YELLOW }} />
-            Tanques de GLP y crédito comercial
-          </span>
-          <h1 className="mt-4 sm:mt-5 text-[2.1rem] sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
-            Solicitar <span style={{ color: YELLOW }}>servicio</span>
-          </h1>
-          <p className="mt-3 sm:mt-5 max-w-2xl text-[15px] sm:text-lg leading-relaxed text-white/75">
-            <span className="sm:hidden">Elige tu tanque y déjanos tus datos. Te contactamos para la instalación.</span>
-            <span className="hidden sm:inline">Elige el tamaño de tu tanque y déjanos tus datos. Si eres empresa, en el siguiente paso puedes
-            solicitar crédito comercial.</span>
-          </p>
-          <a
-            href={waLink('Hola Junquito Gas, quiero pedir GLP o gasoil a domicilio.')}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 sm:mt-6 inline-flex items-start sm:items-center gap-2 text-[13px] sm:text-sm font-bold text-white/90 underline underline-offset-4 decoration-[#25D366] decoration-2 transition-opacity hover:opacity-80">
-            
-            <WhatsAppIcon className="w-4 h-4 mt-0.5 sm:mt-0 flex-shrink-0 text-[#25D366]" />
-            <span><span className="hidden sm:inline">¿Solo necesitas GLP o gasoil a domicilio? </span><span className="sm:hidden">¿Solo GLP o gasoil? </span>Pídelo por WhatsApp</span>
-          </a>
+    <section style={{ backgroundColor: 'var(--bg-secondary)' }}>
+      {/* Encabezado */}
+      <div className="pt-16 md:pt-[100px] lg:pt-[116px] border-b rule" style={{ backgroundColor: 'var(--bg-primary)' }}>
+        <div className="wrap pt-8 pb-10 lg:pt-12 lg:pb-14">
+          <nav aria-label="Ruta" className="t-small flex items-center gap-2">
+            <a href="/" onClick={(e) => {e.preventDefault();navigate('/');window.scrollTo(0, 0);}} className="hover:underline underline-offset-4">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <span style={{ color: 'var(--text-primary)' }}>Solicitar servicio</span>
+          </nav>
+          <div className="mt-6 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+            <div className="max-w-[680px]">
+              <h1 className="t-h1" style={{ color: 'var(--text-primary)' }}>Solicitar servicio</h1>
+              <p className="t-lead mt-3">
+                <span className="sm:hidden">Elige tu tanque y déjanos tus datos. Te contactamos para la instalación.</span>
+                <span className="hidden sm:inline">Elige el tamaño de tu tanque y déjanos tus datos. Si eres empresa, en el siguiente paso puedes solicitar crédito comercial.</span>
+              </p>
+            </div>
+            <a
+              href={waLink('Hola Junquito Gas, quiero pedir GLP o gasoil a domicilio.')}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="link-arrow text-sm">
+              <WhatsAppIcon className="w-4 h-4 text-[#1FAF54]" />
+              ¿Solo GLP o gasoil a domicilio? Pídelo por WhatsApp
+            </a>
+          </div>
         </div>
       </div>
 
-      <div className="container mx-auto px-3 sm:px-6 md:px-12 max-w-screen-2xl -mt-16 sm:-mt-20 pb-16 sm:pb-24 relative z-10">
-        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-6 items-start">
-        <div
-          className="px-4 pt-6 pb-6 sm:p-10 md:p-12 border relative shadow-xl transition-colors duration-300 rounded-2xl overflow-hidden"
-          style={{
-            backgroundColor: 'var(--card-bg)',
-            borderColor: 'var(--border-color)'
-          }}>
-          
-          <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
+      <div className="wrap py-8 lg:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] gap-8 items-start">
+        <div className="surface px-5 py-6 sm:p-10 min-w-0">
           {renderStepIndicator()}
           {step === 1 && renderTankForm()}
           {step === 2 && renderCreditForm()}

@@ -4,7 +4,7 @@ export function scrollToId(id: string, smooth = true) {
   const go = (behavior: ScrollBehavior) => {
     const el = document.getElementById(id);
     if (!el) return;
-    const nav = document.querySelector('nav');
+    const nav = document.getElementById('site-header') || document.querySelector('nav');
     const navH = nav ? nav.getBoundingClientRect().height : 0;
     const top = el.getBoundingClientRect().top + window.scrollY - navH;
     window.scrollTo({ top: Math.max(0, top), behavior });

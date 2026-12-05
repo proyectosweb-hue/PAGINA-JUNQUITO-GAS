@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Phone, Mail, MapPin } from 'lucide-react';
-import { DARK, YELLOW } from './brand';
+import { ArrowRight } from 'lucide-react';
+import { waLink } from './WhatsAppButton';
 
 const socials = [
 { label: 'Facebook', href: 'https://www.facebook.com/junquitogas/?locale=es_LA' },
@@ -9,131 +9,104 @@ const socials = [
 { label: 'WhatsApp', href: 'https://wa.me/18092472104' }];
 
 
-const services = [
-'GLP para hogares, negocios y vehículos',
-'Instalación de tanques de GLP',
-'Entrega a domicilio en todo el país',
-'Gasolina y gasoil en Estación El Puente'];
+const columns = [
+{
+  title: 'Servicios',
+  links: [
+  { label: 'GLP y gasoil a domicilio', href: '/#domicilio' },
+  { label: 'Instalación de tanques', href: '/solicitar' },
+  { label: 'Crédito comercial', href: '/#credito' },
+  { label: 'Precios de la semana', href: '/#precios' }]
 
+},
+{
+  title: 'Empresa',
+  links: [
+  { label: 'Nuestras estaciones', href: '/#estaciones' },
+  { label: 'Seguridad con el GLP', href: '/#consejos-seguridad' },
+  { label: 'Trabaja con nosotros', href: '/#carreras' },
+  { label: 'Contacto', href: '/contacto' }]
 
-const navLinks = [
-{ label: 'Entrega a domicilio', href: '/#domicilio' },
-{ label: 'Precios de la semana', href: '/#precios' },
-{ label: 'Nuestras estaciones', href: '/#estaciones' },
-{ label: 'Trabaja con nosotros', href: '/#carreras' }];
+}];
 
-
-const headingClass = 'text-xs font-bold uppercase tracking-[0.2em] mb-6 text-white/50';
-const linkHover = 'transition-colors hover:text-[#FCEE02]';
 
 export function Footer() {
   return (
-    <footer className="relative text-white" style={{ backgroundColor: DARK }}>
-      <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
-      <div className="container mx-auto px-6 md:px-12 max-w-screen-2xl pt-16 sm:pt-20 pb-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-14">
-          <div className="sm:col-span-2">
-            <div className="flex items-center mb-6">
-              <img
-                src="/logo-junquito-gas.webp"
-                alt="Junquito Gas"
-                width={600}
-                height={320}
-                className="h-16 w-auto object-contain" />
-
-              <span className="w-px h-10 mx-4 bg-white/20" />
-              <span className="text-2xl font-black tracking-tight">
-                Junquito{' '}
-                <span className="text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(90deg, #F59E0B, #EA580C)' }}>
-                  Gas
-                </span>
-              </span>
-            </div>
-            <p className="max-w-md mb-8 leading-relaxed text-white/70">
-              Comercialización de combustibles. Llevamos GLP y gasoil a hogares, negocios y operaciones
-              en todo el país con nuestra propia flota, y ofrecemos gasolina y gasoil en nuestra Estación
-              El Puente.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              {socials.map((s) =>
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-full border border-white/20 text-white/85 transition-colors hover:border-[#FCEE02] hover:text-[#FCEE02]">
-
-                  {s.label}
-                </a>
-              )}
-            </div>
-          </div>
-
-          <nav aria-label="Navegación del sitio">
-            <h4 className={headingClass}>Navegación</h4>
-            <ul className="space-y-3.5 text-white/80">
-              {navLinks.map((l) =>
-              <li key={l.href}>
-                  <a href={l.href} className={linkHover}>{l.label}</a>
-                </li>
-              )}
-              <li>
-                <Link to="/solicitar" className={linkHover}>Solicitar servicio</Link>
-              </li>
-              <li>
-                <Link to="/contacto" className={linkHover}>Contacto</Link>
-              </li>
-            </ul>
-          </nav>
-
+    <footer className="bg-[#1C1717] text-white">
+      {/* Llamado final */}
+      <div className="border-b border-white/10">
+        <div className="wrap py-12 lg:py-14 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
           <div>
-            <h4 className={headingClass}>Servicios</h4>
-            <ul className="space-y-3.5 text-white/80">
-              {services.map((item) =>
-              <li key={item} className="flex items-center gap-2.5">
-                  <span className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: YELLOW }} />
-                  {item}
-                </li>
-              )}
-            </ul>
+            <p className="text-[24px] sm:text-[28px] font-extrabold tracking-[-0.025em] leading-tight">¿Necesitas GLP o gasoil?</p>
+            <p className="mt-2 text-white/65">Escríbenos o llámanos y coordinamos tu entrega.</p>
           </div>
-
-          <div>
-            <h4 className={headingClass}>Contacto</h4>
-            <ul className="space-y-3.5 text-white/80">
-              <li>
-                <a href="tel:+18092472104" className={`flex items-center gap-2.5 ${linkHover}`}>
-                  <Phone className="w-4 h-4 flex-shrink-0" style={{ color: YELLOW }} />
-                  +1-809-247-2104
-                </a>
-              </li>
-              <li>
-                <a href="mailto:info@junquitogas.com" className={`flex items-center gap-2.5 ${linkHover}`}>
-                  <Mail className="w-4 h-4 flex-shrink-0" style={{ color: YELLOW }} />
-                  info@junquitogas.com
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 mt-1 flex-shrink-0" style={{ color: YELLOW }} />
-                <span>
-                  Av. Presidente Antonio Guzmán Fernández
-                  <br />
-                  Santiago De Los Caballeros, RD
-                </span>
-              </li>
-            </ul>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <a href={waLink('Hola Junquito Gas, quiero hacer un pedido.')} target="_blank" rel="noopener noreferrer" className="btn-wa">
+              Pedir por WhatsApp
+            </a>
+            <a href="tel:+18092472104" className="btn border border-white/30 text-white hover:border-white hover:bg-white/5">
+              809-247-2104
+            </a>
           </div>
         </div>
+      </div>
 
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-white/50">
+      <div className="wrap py-12 lg:py-16 grid grid-cols-2 lg:grid-cols-[4fr_2fr_2fr_3fr] gap-x-8 gap-y-10">
+        <div className="col-span-2 lg:col-span-1">
+          <img src="/logo-junquito-gas.webp" alt="Junquito Gas" width={600} height={320} loading="lazy" className="h-14 w-auto" />
+          <p className="mt-5 max-w-[340px] text-[15px] leading-[1.6] text-white/60">
+            Comercialización de GLP, gasolina y gasoil en República Dominicana desde hace más de 30 años.
+          </p>
+          <ul className="mt-6 flex gap-5 text-sm font-semibold">
+            {socials.map((s) =>
+            <li key={s.label}>
+                <a href={s.href} target="_blank" rel="noopener noreferrer" className="text-white/75 hover:text-white underline-offset-4 hover:underline">
+                  {s.label}
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
+
+        {columns.map((c) =>
+        <nav key={c.title} aria-label={c.title}>
+            <p className="text-[13px] font-semibold text-white/45">{c.title}</p>
+            <ul className="mt-4 space-y-3 text-[15px]">
+              {c.links.map((l) =>
+            <li key={l.label}>
+                  {l.href.startsWith('/#') ?
+              <a href={l.href} className="text-white/80 hover:text-white transition-colors">{l.label}</a> :
+              <Link to={l.href} onClick={() => window.scrollTo(0, 0)} className="text-white/80 hover:text-white transition-colors">{l.label}</Link>
+              }
+                </li>
+            )}
+            </ul>
+          </nav>
+        )}
+
+        <div className="col-span-2 lg:col-span-1">
+          <p className="text-[13px] font-semibold text-white/45">Oficina principal</p>
+          <address className="mt-4 not-italic text-[15px] leading-[1.7] text-white/80">
+            Av. Presidente Antonio Guzmán Fernández
+            <br />
+            Santiago de los Caballeros, República Dominicana
+          </address>
+          <p className="mt-4 text-[15px] leading-[1.8]">
+            <a href="tel:+18092472104" className="block text-white hover:text-[#FCEE02] transition-colors">+1 809-247-2104</a>
+            <a href="mailto:info@junquitogas.com" className="block text-white/80 hover:text-white transition-colors">info@junquitogas.com</a>
+          </p>
+          <Link to="/contacto" onClick={() => window.scrollTo(0, 0)} className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-white">
+            Todas las formas de contacto <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="wrap py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-[13px] text-white/45">
           <p>&copy; 2026 Junquito Gas, S.R.L. · RNC 1-30-16152-6 · Todos los derechos reservados.</p>
-          <div className="flex gap-8">
-            <Link to="/privacidad" onClick={() => window.scrollTo(0, 0)} className={linkHover}>
-              Política de Privacidad
-            </Link>
-            <Link to="/terminos" onClick={() => window.scrollTo(0, 0)} className={linkHover}>
-              Términos de Servicio
-            </Link>
+          <div className="flex gap-6">
+            <Link to="/privacidad" onClick={() => window.scrollTo(0, 0)} className="hover:text-white transition-colors">Política de Privacidad</Link>
+            <Link to="/terminos" onClick={() => window.scrollTo(0, 0)} className="hover:text-white transition-colors">Términos de Servicio</Link>
           </div>
         </div>
       </div>

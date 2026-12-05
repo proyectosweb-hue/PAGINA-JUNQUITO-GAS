@@ -7,7 +7,7 @@ const WA_PATH =
 export const waLink = (text: string) =>
   'https://wa.me/18092472104?text=' + encodeURIComponent(text)
 
-const WA_URL = waLink('Hola Junquito Gas, quisiera información.')
+export const WA_URL = waLink('Hola Junquito Gas, quisiera información.')
 
 export function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) {
   return (
@@ -25,15 +25,12 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
       title="Escríbenos por WhatsApp"
-      className={`group fixed z-40 bottom-5 right-5 sm:bottom-6 sm:right-6 hidden lg:flex items-center gap-3 rounded-full text-white shadow-xl transition-transform duration-200 hover:-translate-y-0.5`}
-      style={{ backgroundColor: '#25D366', boxShadow: '0 14px 30px -10px rgba(37,211,102,0.7)' }}
+      className="fixed z-40 bottom-6 right-6 hidden lg:flex items-center justify-center w-14 h-14 rounded-full text-white bg-[#1FAF54] hover:bg-[#188F44] transition-colors duration-200"
+      style={{ boxShadow: '0 8px 20px -8px rgba(0,0,0,0.35)' }}
     >
-      <span className="w-14 h-14 flex items-center justify-center">
-        <svg viewBox="0 0 32 32" className="w-7 h-7" fill="currentColor" aria-hidden="true">
-          <path d={WA_PATH} />
-        </svg>
-      </span>
-      <span className="hidden lg:block pr-6 -ml-2 text-sm font-bold whitespace-nowrap">Escríbenos</span>
+      <svg viewBox="0 0 32 32" className="w-7 h-7" fill="currentColor" aria-hidden="true">
+        <path d={WA_PATH} />
+      </svg>
     </a>
   )
 }
@@ -42,7 +39,7 @@ export function WhatsAppButton() {
 export function MobileActionBar() {
   const { pathname } = useLocation()
   const onSolicitar = pathname === '/solicitar'
-  const btn = 'flex-1 flex flex-col items-center justify-center gap-0.5 rounded-xl py-2 text-[11px] font-black uppercase tracking-wider'
+  const btn = 'flex-1 flex flex-col items-center justify-center gap-1 rounded-sm h-14 text-[12px] font-bold'
   return (
     <nav
       aria-label="Acciones rápidas"
@@ -50,15 +47,15 @@ export function MobileActionBar() {
       style={{
         backgroundColor: 'var(--card-bg)',
         borderColor: 'var(--border-color)',
-        boxShadow: '0 -10px 30px -12px rgba(0,0,0,0.25)',
+        
         paddingBottom: 'calc(0.5rem + env(safe-area-inset-bottom))',
       }}
     >
-      <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={btn} style={{ backgroundColor: '#25D366', color: '#fff' }}>
+      <a href={WA_URL} target="_blank" rel="noopener noreferrer" className={btn} style={{ backgroundColor: '#1FAF54', color: '#fff' }}>
         <svg viewBox="0 0 32 32" className="w-5 h-5" fill="currentColor" aria-hidden="true"><path d={WA_PATH} /></svg>
         WhatsApp
       </a>
-      <a href="tel:+18092472104" className={btn} style={{ backgroundColor: 'var(--panel-dark)', color: '#fff' }}>
+      <a href="tel:+18092472104" className={btn} style={{ backgroundColor: '#251F1F', color: '#fff', boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.14)' }}>
         <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
         </svg>

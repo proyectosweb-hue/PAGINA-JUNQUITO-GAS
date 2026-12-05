@@ -3,110 +3,55 @@ import { ArrowRight } from 'lucide-react'
 import { fuels, VIGENCIA } from './PricesSection'
 import { scrollToId } from '../scroll'
 
-// Colores de la marca (los mismos de --color-* en index.css)
-const DARK = '#251F1F'
-const RED = '#EC2424'
-const YELLOW = '#FCEE02'
-const ORANGE = '#FB900D'
-
-
-function PriceRow({ label, sub, price, big }: { label: string; sub?: string; price: string; big?: boolean }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4">
-      <div className="min-w-0">
-        <span
-          className={big ? 'block text-xl xl:text-2xl font-black' : 'block text-base xl:text-lg font-semibold'}
-          style={{ color: 'var(--text-primary)' }}
-        >
-          {label}
-        </span>
-        {sub && (
-          <span className="hidden sm:block text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>
-            {sub}
-          </span>
-        )}
-      </div>
-      <span className="whitespace-nowrap tabular-nums" style={{ color: 'var(--text-primary)' }}>
-        <span className="text-xs font-semibold mr-1.5" style={{ color: 'var(--text-muted)' }}>
-          RD$
-        </span>
-        <span className={big ? 'text-3xl xl:text-4xl font-black' : 'text-xl xl:text-2xl font-bold'}>{price}</span>
-      </span>
-    </div>
-  )
+const SHORT: Record<string, string> = {
+  'Gas Licuado (GLP)': 'GLP',
+  'Gasolina Premium': 'Gasolina Premium',
+  'Gasolina Regular': 'Gasolina Regular',
+  'Gasoil Óptimo': 'Gasoil Óptimo',
+  'Gasoil Regular': 'Gasoil Regular',
 }
 
-function GroupLabel({ color, children }: { color: string; children: string }) {
+// Franja de precios oficiales pegada al borde inferior de la portada
+function PriceStrip() {
+  const [glp, ...rest] = fuels
   return (
-    <div className="flex items-center gap-3 mb-3">
-      <span className="w-1 h-4 rounded-full" style={{ backgroundColor: color }} />
-      <span
-        className="text-[11px] font-bold uppercase tracking-[0.18em]"
-        style={{ color: 'var(--text-muted)' }}
-      >
-        {children}
-      </span>
-      <span className="flex-1 h-px" style={{ backgroundColor: 'var(--border-color)' }} />
-    </div>
-  )
-}
-
-function PriceCard() {
-  const [glp, premium, regular, optimo, gasoilRegular] = fuels
-  return (
-    <div
-      className="w-full rounded-3xl overflow-hidden shadow-2xl"
-      style={{ backgroundColor: 'var(--card-bg)', border: '1px solid var(--border-color)' }}
-    >
-      {/* Encabezado */}
-      <div className="relative px-6 xl:px-7 py-5" style={{ backgroundColor: DARK }}>
-        <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
-        <div className="flex items-center justify-between gap-4">
-          <span className="text-base sm:text-lg xl:text-xl font-black uppercase tracking-wide text-white whitespace-nowrap">
-            Precios de hoy
-          </span>
-          <span className="text-right text-xs leading-snug text-white/70">
-            Semana
-            <span className="block text-sm font-semibold text-white whitespace-nowrap">{VIGENCIA}</span>
-          </span>
-        </div>
-      </div>
-
-      <div className="px-6 xl:px-7 pt-5 pb-6 space-y-5">
-        {/* GLP destacado */}
-        <div
-          className="rounded-2xl px-5 py-4 border-l-4"
-          style={{ backgroundColor: 'rgba(251,144,13,0.08)', borderColor: ORANGE }}
-        >
-          <PriceRow label="GLP" sub="Gas licuado de petróleo" price={glp.price} big />
+    <div className="surface shadow-lift overflow-hidden">
+      <div className="grid grid-cols-2 lg:grid-cols-[1.25fr_1.1fr_repeat(4,1fr)]">
+        {/* Encabezado */}
+        <div className="col-span-2 lg:col-span-1 px-5 py-4 lg:py-6 lg:px-6 flex lg:flex-col items-center lg:items-start justify-between gap-2 border-b lg:border-b-0 lg:border-r rule">
+          <div>
+            <p className="text-[15px] font-bold" style={{ color: 'var(--text-primary)' }}>Precios oficiales</p>
+            <p className="t-small">Semana {VIGENCIA}</p>
+          </div>
+          <button onClick={() => scrollToId('precios')} className="link-arrow text-sm lg:mt-auto">
+            Ver detalle <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
 
-        <div>
-          <GroupLabel color={RED}>Gasolina</GroupLabel>
-          <div className="space-y-3 pl-4 pr-5">
-            <PriceRow label="Premium" price={premium.price} />
-            <PriceRow label="Regular" price={regular.price} />
+        {/* GLP: producto principal */}
+        <div className="col-span-2 lg:col-span-1 relative px-5 py-4 lg:py-6 lg:px-6 border-b lg:border-b-0 lg:border-r rule" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+          <span className="absolute left-0 top-0 bottom-0 w-[3px] lg:w-auto lg:h-[3px] lg:right-0 bg-[#FCEE02]" aria-hidden="true" />
+          <div className="flex lg:block items-baseline justify-between">
+            <p className="text-[13px] font-semibold" style={{ color: 'var(--text-secondary)' }}>GLP · por galón</p>
+            <p className="lg:mt-2 tabular-nums" style={{ color: 'var(--text-primary)' }}>
+              <span className="text-sm font-semibold mr-1" style={{ color: 'var(--text-muted)' }}>RD$</span>
+              <span className="text-[30px] lg:text-[34px] font-extrabold tracking-[-0.03em]">{glp.price}</span>
+            </p>
           </div>
         </div>
 
-        <div>
-          <GroupLabel color="var(--text-primary)">Gasoil</GroupLabel>
-          <div className="space-y-3 pl-4 pr-5">
-            <PriceRow label="Óptimo" price={optimo.price} />
-            <PriceRow label="Regular" price={gasoilRegular.price} />
+        {rest.map((f, i) => (
+          <div
+            key={f.name}
+            className={`px-5 py-4 lg:py-6 lg:px-5 rule ${i % 2 === 0 ? 'border-r' : 'lg:border-r'} ${i < 2 ? 'border-b lg:border-b-0' : ''} ${i === 3 ? 'lg:border-r-0' : ''}`}
+          >
+            <p className="text-[13px] font-semibold" style={{ color: 'var(--text-secondary)' }}>{SHORT[f.name]}</p>
+            <p className="mt-1 lg:mt-2 tabular-nums" style={{ color: 'var(--text-primary)' }}>
+              <span className="text-xs font-semibold mr-1" style={{ color: 'var(--text-muted)' }}>RD$</span>
+              <span className="text-[21px] lg:text-[24px] font-bold tracking-[-0.02em]">{f.price}</span>
+            </p>
           </div>
-        </div>
-      </div>
-
-      <div
-        className="px-6 xl:px-7 py-3 text-xs flex items-center justify-between gap-3 border-t"
-        style={{ color: 'var(--text-muted)', borderColor: 'var(--border-color)', backgroundColor: 'var(--bg-secondary)' }}
-      >
-        <span>Fuente: MICM · Precio por galón</span>
-        <span className="inline-flex items-center gap-1.5 font-semibold" style={{ color: 'var(--text-secondary)' }}>
-          <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-          Vigente
-        </span>
+        ))}
       </div>
     </div>
   )
@@ -114,99 +59,64 @@ function PriceCard() {
 
 export function HeroSection() {
   const navigate = useNavigate()
-
-  const scrollToSection = (id: string) => {
-    scrollToId(id)
-  }
-
   return (
-    <>
-      <section className="relative w-full overflow-hidden" style={{ backgroundColor: DARK }}>
-        {/* Fondo en pantallas grandes: foto + franjas diagonales */}
-        <div className="hidden lg:block absolute inset-0" aria-hidden="true">
-          <img
-            src="/hero-estacion.webp"
-            srcSet="/hero-estacion-1200.webp 1200w, /hero-estacion.webp 1920w"
-            sizes="90vw"
-            alt=""
-            fetchPriority="high"
-            className="absolute inset-y-0 right-0 w-[90%] xl:w-[86%] h-full object-cover object-[0%_50%]"
-          />
-          <div
-            className="absolute inset-0 [clip-path:polygon(0_0,65.2%_0,52.6%_100%,0_100%)] xl:[clip-path:polygon(0_0,58.2%_0,44.6%_100%,0_100%)]"
-            style={{ backgroundColor: YELLOW }}
-          />
-          <div
-            className="absolute inset-0 [clip-path:polygon(0_0,64%_0,52%_100%,0_100%)] xl:[clip-path:polygon(0_0,57%_0,44%_100%,0_100%)]"
-            style={{ backgroundColor: DARK }}
-          />
-        </div>
+    <section className="relative" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      <div className="relative bg-[#251F1F] on-dark overflow-hidden">
+        <img
+          src="/hero-estacion.webp"
+          srcSet="/hero-estacion-800.webp 800w, /hero-estacion-1200.webp 1200w, /hero-estacion.webp 1920w"
+          sizes="100vw"
+          width={1920}
+          height={1080}
+          alt="Estación Herradura Gas de Junquito Gas"
+          {...{ fetchpriority: "high" }}
+          className="absolute inset-0 w-full h-full object-cover object-[62%_45%] lg:object-[60%_50%]"
+        />
+        {/* Oscurecido para que el texto se lea sobre la foto */}
+        <div
+          className="absolute inset-0 lg:hidden"
+          style={{ background: 'linear-gradient(180deg, rgba(37,31,31,0.25) 0%, rgba(37,31,31,0.55) 38%, rgba(37,31,31,0.94) 72%)' }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 hidden lg:block"
+          style={{ background: 'linear-gradient(90deg, rgba(37,31,31,0.94) 0%, rgba(37,31,31,0.82) 34%, rgba(37,31,31,0.2) 64%, rgba(37,31,31,0) 100%)' }}
+          aria-hidden="true"
+        />
 
-        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl py-10 sm:py-16 lg:py-24 xl:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-10 items-center">
-            {/* Texto */}
-            <div className="lg:max-w-[440px] xl:max-w-[500px] 2xl:max-w-[600px]">
-              <span className="flex items-center gap-4 mb-4 sm:mb-6 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/90">
-                <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: YELLOW }} />
-                Comercialización de combustibles
+        <div className="wrap relative pt-48 pb-28 sm:pt-56 lg:pt-28 lg:pb-40 xl:pb-44 lg:min-h-[640px] flex items-end lg:items-center">
+          <div className="max-w-[600px]">
+            <p className="eyebrow">Comercialización de combustibles</p>
+            <h1 className="t-display text-white mt-5">Energía que mueve tu día.</h1>
+            <p className="mt-5 text-[17px] sm:text-[19px] leading-[1.6] text-white/80 max-w-[540px]">
+              <span className="hidden sm:inline">
+                Ofrecemos GLP, gasolina y gasoil de alta calidad para hogares, vehículos y negocios, con suministro
+                confiable, seguridad y un excelente servicio en nuestras estaciones de República Dominicana.
               </span>
-
-              <h1 className="text-[2.75rem] sm:text-6xl 2xl:text-[5.25rem] font-black tracking-tight leading-[1.02] text-white mb-4 sm:mb-6">
-                Energía que mueve <span style={{ color: YELLOW }}>tu día.</span>
-              </h1>
-
-              <p className="text-base sm:text-xl leading-relaxed text-white/85 mb-7 sm:mb-9">
-                <span className="hidden sm:inline">
-                  Ofrecemos <strong className="text-white">GLP, gasolina y gasoil</strong> de alta calidad para hogares,
-                  vehículos y negocios, con suministro confiable, seguridad y un excelente servicio en nuestras estaciones
-                  de República Dominicana.
-                </span>
-                <span className="sm:hidden">
-                  <strong className="text-white">GLP, gasolina y gasoil</strong> para hogares, vehículos y negocios, con
-                  entrega en todo el país.
-                </span>
-              </p>
-
-              <div className="grid grid-cols-2 sm:flex sm:flex-row gap-3 sm:gap-4">
-                <button
-                  onClick={() => {
-                    navigate('/solicitar')
-                    window.scrollTo(0, 0)
-                  }}
-                  className="group inline-flex items-center justify-center gap-2 px-3 sm:px-6 xl:px-7 py-4 rounded-xl text-white text-[13px] sm:text-sm xl:text-base font-black uppercase tracking-wider whitespace-nowrap transition-transform duration-200 hover:-translate-y-0.5"
-                  style={{ backgroundColor: RED, boxShadow: '0 16px 32px -14px rgba(236,36,36,0.8)' }}
-                >
-                  Solicitar servicio
-                  <ArrowRight className="hidden sm:block w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
-                <button
-                  onClick={() => scrollToSection('estaciones')}
-                  className="inline-flex items-center justify-center px-3 sm:px-6 xl:px-7 py-4 rounded-xl text-white text-[13px] sm:text-sm xl:text-base font-black uppercase tracking-wider whitespace-nowrap border-2 border-white/90 transition-colors duration-200 hover:bg-white hover:text-[#251F1F]"
-                >
-                  Ver estaciones
-                </button>
-              </div>
-            </div>
-
-            {/* Foto en celular */}
-            <img
-              src="/hero-estacion-1200.webp"
-              srcSet="/hero-estacion-800.webp 800w, /hero-estacion-1200.webp 1200w"
-              sizes="(min-width: 640px) 90vw, 100vw"
-              width={1200}
-              height={675}
-              alt="Estación Herradura Gas"
-              className="lg:hidden w-full h-44 sm:h-72 object-cover object-[40%_55%] rounded-2xl"
-            />
-
-            {/* Tarjeta de precios */}
-            <div className="lg:justify-self-end w-full lg:max-w-[420px] xl:max-w-[460px]">
-              <PriceCard />
+              <span className="sm:hidden">GLP, gasolina y gasoil para hogares, vehículos y negocios, con entrega en todo el país.</span>
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-3">
+              <button
+                onClick={() => {
+                  navigate('/solicitar')
+                  window.scrollTo(0, 0)
+                }}
+                className="btn-primary"
+              >
+                Solicitar servicio
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <button onClick={() => scrollToId('estaciones')} className="btn-secondary">
+                Ver estaciones
+              </button>
             </div>
           </div>
         </div>
-      </section>
+      </div>
 
-    </>
+      <div className="wrap relative z-10 -mt-16 lg:-mt-20">
+        <PriceStrip />
+      </div>
+    </section>
   )
 }

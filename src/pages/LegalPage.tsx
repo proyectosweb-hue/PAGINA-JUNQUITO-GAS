@@ -13,55 +13,55 @@ type Section = { title: string; body: React.ReactNode };
 
 function LegalLayout({ kicker, title, intro, sections }: { kicker: string; title: string; intro: React.ReactNode; sections: Section[] }) {
   return (
-    <div className="min-h-screen transition-colors duration-300" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <div className="relative pt-20 sm:pt-28 text-white overflow-hidden" style={{ backgroundColor: 'var(--panel-dark)' }}>
-        <BlurBg src="/estacion-burende.webp" position="50% 50%" />
-        <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-4xl pt-5 sm:pt-10 pb-12 sm:pb-16">
-          <Link to="/" className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white/70 transition-colors hover:text-[#FCEE02]">
-            <ArrowLeft className="w-4 h-4" /> Volver al inicio
-          </Link>
-          <span className="mt-6 sm:mt-8 flex items-center gap-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-white/80">
-            <span className="w-10 sm:w-14 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: YELLOW }} />
-            {kicker}
-          </span>
-          <h1 className="mt-4 sm:mt-5 text-[2.1rem] sm:text-5xl font-black tracking-tight leading-[1.05]">{title}</h1>
-          <p className="mt-3 text-sm text-white/60">Última actualización: {UPDATED}</p>
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg-primary)' }}>
+      <div className="pt-16 md:pt-[100px] lg:pt-[116px] border-b rule">
+        <div className="wrap pt-8 pb-10 lg:pt-12 lg:pb-14">
+          <nav aria-label="Ruta" className="t-small flex items-center gap-2">
+            <Link to="/" className="hover:underline underline-offset-4">Inicio</Link>
+            <span aria-hidden="true">/</span>
+            <span style={{ color: 'var(--text-primary)' }}>{title}</span>
+          </nav>
+          <p className="eyebrow mt-8">{kicker}</p>
+          <h1 className="t-h1 mt-4" style={{ color: 'var(--text-primary)' }}>{title}</h1>
+          <p className="t-small mt-3">Última actualización: {UPDATED}</p>
         </div>
       </div>
 
-      <div className="container mx-auto px-6 md:px-12 max-w-4xl py-10 sm:py-16">
-        <div className="text-base sm:text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{intro}</div>
-
-        <nav className="mt-8 rounded-2xl border p-5 sm:p-6" style={{ backgroundColor: 'var(--bg-secondary)', borderColor: 'var(--border-color)' }} aria-label="Contenido">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] mb-3" style={{ color: 'var(--text-muted)' }}>Contenido</p>
-          <ol className="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm font-semibold">
+      <div className="wrap py-12 lg:py-16 grid lg:grid-cols-[3fr_9fr] gap-10 lg:gap-16">
+        <nav aria-label="Contenido" className="lg:sticky lg:top-36 self-start">
+          <p className="text-[13px] font-semibold mb-3" style={{ color: 'var(--text-muted)' }}>Contenido</p>
+          <ol className="space-y-2 text-[14px] border-l rule">
             {sections.map((s, i) => (
               <li key={s.title}>
-                <a href={`#s${i + 1}`} className="hover:underline underline-offset-4" style={{ color: 'var(--text-primary)' }}>
-                  {i + 1}. {s.title}
+                <a href={`#s${i + 1}`} className="block pl-4 -ml-px border-l-2 border-transparent hover:border-[#EC2424] transition-colors" style={{ color: 'var(--text-secondary)' }}>
+                  {s.title}
                 </a>
               </li>
             ))}
           </ol>
         </nav>
 
-        <div className="mt-10 space-y-9">
-          {sections.map((s, i) => (
-            <section key={s.title} id={`s${i + 1}`}>
-              <h2 className="text-xl sm:text-2xl font-black tracking-tight mb-3" style={{ color: 'var(--text-primary)' }}>
-                {i + 1}. {s.title}
-              </h2>
-              <div className="legal-body space-y-3 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{s.body}</div>
-            </section>
-          ))}
-        </div>
+        <div className="max-w-[720px]">
+          <div className="t-lead">{intro}</div>
+          <div className="mt-12 space-y-10">
+            {sections.map((s, i) => (
+              <section key={s.title} id={`s${i + 1}`} className="pt-8 border-t rule">
+                <h2 className="t-h3 mb-3" style={{ color: 'var(--text-primary)' }}>
+                  <span className="mr-3 text-sm font-semibold tabular-nums" style={{ color: 'var(--text-muted)' }}>{String(i + 1).padStart(2, '0')}</span>
+                  {s.title}
+                </h2>
+                <div className="legal-body t-body space-y-3">{s.body}</div>
+              </section>
+            ))}
+          </div>
 
-        <div className="mt-12 rounded-2xl p-6 sm:p-7 text-white" style={{ backgroundColor: 'var(--panel-dark)' }}>
-          <p className="text-lg font-black">¿Preguntas sobre este documento?</p>
-          <p className="mt-1 text-sm text-white/70">Escríbenos o llámanos y te respondemos.</p>
-          <div className="mt-4 flex flex-col sm:flex-row gap-3 sm:gap-6 text-sm font-bold">
-            <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 hover:text-[#FCEE02]"><Mail className="w-4 h-4" style={{ color: YELLOW }} /> {EMAIL}</a>
-            <a href="tel:+18092472104" className="inline-flex items-center gap-2 hover:text-[#FCEE02]"><Phone className="w-4 h-4" style={{ color: YELLOW }} /> {PHONE_TXT}</a>
+          <div className="mt-14 p-6 sm:p-8 border-l-[3px] border-[#FCEE02]" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+            <p className="text-[17px] font-bold" style={{ color: 'var(--text-primary)' }}>¿Preguntas sobre este documento?</p>
+            <p className="t-body mt-1">Escríbenos o llámanos y te respondemos.</p>
+            <div className="mt-4 flex flex-col sm:flex-row gap-3 sm:gap-8 text-[15px] font-semibold">
+              <a href={`mailto:${EMAIL}`} className="inline-flex items-center gap-2 hover:underline underline-offset-4" style={{ color: 'var(--text-primary)' }}><Mail className="w-4 h-4" /> {EMAIL}</a>
+              <a href="tel:+18092472104" className="inline-flex items-center gap-2 hover:underline underline-offset-4" style={{ color: 'var(--text-primary)' }}><Phone className="w-4 h-4" /> {PHONE_TXT}</a>
+            </div>
           </div>
         </div>
       </div>

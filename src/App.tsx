@@ -12,35 +12,19 @@ import { PricesSection } from './components/PricesSection';
 import { StationsSection } from './components/StationsSection';
 import { CareersSection } from './components/CareersSection';
 import { Footer } from './components/Footer';
-import { WhatsAppButton, MobileActionBar } from './components/WhatsAppButton';
+import { WhatsAppButton, MobileActionBar, WA_URL } from './components/WhatsAppButton';
+import { fuels } from './components/PricesSection';
 import { PAGES } from './seo';
 import { scrollToId } from './scroll';
-import { DeliveryBar, DeliverySection } from './components/DeliverySection';
+import { DeliverySection } from './components/DeliverySection';
 import { CreditBanner } from './components/CreditBanner';
 import { SolicitarPage } from './pages/SolicitarPage';
 import { ContactoPage } from './pages/ContactoPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacidadPage, TerminosPage } from './pages/LegalPage';
 import { Sun, Moon, Menu, X, ArrowRight } from 'lucide-react';
-const scrollNavItems = [
-{
-  label: 'Nosotros',
-  id: 'nosotros'
-},
-{
-  label: 'Estaciones',
-  id: 'estaciones'
-},
-{
-  label: 'Carreras',
-  id: 'carreras'
-}];
 
-const routeNavItems = [
-{
-  label: 'Contacto',
-  route: '/contacto'
-}];
+
 
 function useTheme() {
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
@@ -79,232 +63,125 @@ function useTheme() {
     toggleTheme
   };
 }
+const NAV = [
+{ label: 'A domicilio', id: 'domicilio' },
+{ label: 'Empresas', id: 'credito' },
+{ label: 'Precios', id: 'precios' },
+{ label: 'Estaciones', id: 'estaciones' },
+{ label: 'Empleos', id: 'carreras' },
+{ label: 'Contacto', route: '/contacto' }] as const;
+
 function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const glp = fuels[0];
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [mobileMenuOpen]);
+    document.body.style.overflow = open ? 'hidden' : '';
+    return () => {document.body.style.overflow = '';};
+  }, [open]);
+  useEffect(() => setOpen(false), [location.pathname]);
   const scrollToSection = (id: string) => {
-    setMobileMenuOpen(false);
-    if (location.pathname !== '/') {
-      navigate('/#' + id);
-    } else {
+    setOpen(false);
+    if (location.pathname !== '/') navigate('/#' + id);else
+    {
       window.history.replaceState(null, '', '#' + id);
       setTimeout(() => scrollToId(id), 50);
     }
   };
   const goToRoute = (route: string) => {
-    setMobileMenuOpen(false);
+    setOpen(false);
     navigate(route);
     window.scrollTo(0, 0);
   };
-  const allNavItems = [
-  ...scrollNavItems.map((item) => ({
-    ...item,
-    type: 'scroll' as const
-  })),
-  ...routeNavItems.map((item) => ({
-    ...item,
-    type: 'route' as const,
-    id: item.route
-  }))];
+  const linkProps = (item: (typeof NAV)[number]) =>
+  'route' in item ?
+  { href: item.route, onClick: (e: React.MouseEvent) => {e.preventDefault();goToRoute(item.route);} } :
+  { href: `/#${item.id}`, onClick: (e: React.MouseEvent) => {e.preventDefault();scrollToSection(item.id);} };
 
   return (
-    <>
-      <nav
-        className="fixed top-0 left-0 w-full z-50 backdrop-blur-md border-b-2 border-[#FCEE02] shadow-lg transition-colors duration-300"
-        style={{
-          backgroundColor: 'var(--bg-nav)'
-        }}>
-        
-        <div className="container mx-auto px-4 sm:px-6 md:px-12 max-w-screen-2xl h-20 sm:h-28 flex items-center justify-between">
-          <div
-            className="flex items-center cursor-pointer"
-            onClick={() => {
-              navigate('/');
-              window.scrollTo(0, 0);
-            }}>
-            
-            <img
-              src="/logo-junquito-gas.webp"
-              alt="Junquito Gas"
-              width={600}
-              height={320}
-              className="h-12 sm:h-16 w-auto object-contain" />
-            <span className="hidden sm:block w-px h-10 mx-4" style={{ backgroundColor: 'var(--border-color-strong)' }} />
-            <span
-              className="hidden sm:block text-2xl xl:text-3xl font-black tracking-tight whitespace-nowrap"
-              style={{ color: 'var(--text-primary)' }}>
-              Junquito{' '}
-              <span
-                className="text-transparent bg-clip-text"
-                style={{ backgroundImage: 'linear-gradient(90deg, #F59E0B, #EA580C)' }}>
-                Gas
-              </span>
-            </span>
-            
-          </div>
-
-          {/* Desktop Nav */}
-          <div className="hidden xl:flex items-center gap-2">
-            {scrollNavItems.map((item) =>
-            <a
-              key={item.id}
-              href={`/#${item.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection(item.id);
-              }}
-              className="text-sm font-bold uppercase tracking-widest hover:text-[#FCEE02] transition-colors relative group px-3 py-2 border-2 border-transparent hover:border-[#FCEE02] rounded-lg"
-              style={{
-                color: 'var(--text-primary)'
-              }}>
-              
-                {item.label}
-              </a>
-            )}
-            {routeNavItems.map((item) =>
-            <a
-              key={item.route}
-              href={item.route}
-              onClick={(e) => {
-                e.preventDefault();
-                goToRoute(item.route);
-              }}
-              className="text-sm font-bold uppercase tracking-widest hover:text-[#FCEE02] transition-colors relative group px-3 py-2 border-2 border-transparent hover:border-[#FCEE02] rounded-lg"
-              style={{
-                color: 'var(--text-primary)'
-              }}>
-              
-                {item.label}
-              </a>
-            )}
-          </div>
-
-          <div className="flex items-center gap-2 sm:gap-4">
-            <button
-              onClick={toggleTheme}
-              className="p-2 rounded-full hover:bg-black/5 transition-colors"
-              aria-label="Toggle theme">
-              
-              {theme === 'light' ?
-              <Moon className="w-5 h-5 sm:w-6 sm:h-6 text-gray-700" /> :
-
-              <Sun className="w-5 h-5 sm:w-6 sm:h-6 text-[#FCEE02]" />
-              }
-            </button>
-
-            <a
-              href="/solicitar"
-              onClick={(e) => {
-                e.preventDefault();
-                goToRoute('/solicitar');
-              }}
-              className="hidden md:inline-flex items-center gap-2 px-6 py-3 text-white font-black uppercase text-sm tracking-wider rounded-xl transition-transform duration-200 hover:-translate-y-0.5"
-              style={{
-                backgroundColor: '#EC2424',
-                boxShadow: '0 12px 24px -12px rgba(236,36,36,0.8)'
-              }}>
-              
-              Solicitar servicio
-              <ArrowRight className="w-4 h-4" />
+    <header id="site-header" className="fixed inset-x-0 top-0 z-50">
+      {/* Barra de servicio: precio del día y contacto directo */}
+      <div className="hidden md:block bg-[#251F1F] text-white/80 text-[13px]">
+        <div className="wrap h-9 flex items-center justify-between">
+          <p className="flex items-center gap-2">
+            <span className="w-1.5 h-1.5 bg-[#FCEE02]" aria-hidden="true" />
+            GLP y gasoil a domicilio en todo el país
+          </p>
+          <div className="flex items-center gap-6">
+            <a href="/#precios" onClick={(e) => {e.preventDefault();scrollToSection('precios');}} className="hover:text-white transition-colors">
+              GLP hoy <strong className="text-white font-semibold tabular-nums">RD$ {glp.price}</strong>/gal
             </a>
+            <span className="w-px h-3.5 bg-white/20" aria-hidden="true" />
+            <a href="tel:+18092472104" className="hover:text-white transition-colors">809-247-2104</a>
+            <a href={WA_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors">WhatsApp</a>
+          </div>
+        </div>
+      </div>
 
-            <button
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="xl:hidden p-2 rounded-lg transition-colors"
-              style={{
-                color: 'var(--text-primary)'
-              }}
-              aria-label="Toggle menu">
-              
-              {mobileMenuOpen ?
-              <X className="w-6 h-6" /> :
+      <nav aria-label="Principal" className="border-b transition-colors" style={{ backgroundColor: 'var(--bg-primary)', borderColor: 'var(--border-color)' }}>
+        <div className="wrap h-16 lg:h-20 flex items-center gap-6">
+          <a href="/" onClick={(e) => {e.preventDefault();goToRoute('/');}} className="flex-shrink-0" aria-label="Junquito Gas, inicio">
+            <img src="/logo-junquito-gas.webp" alt="Junquito Gas" width={600} height={320} className="h-10 lg:h-12 w-auto" />
+          </a>
 
-              <Menu className="w-6 h-6" />
-              }
+          <ul className="hidden xl:flex items-center gap-1 ml-6">
+            {NAV.map((item) =>
+            <li key={item.label}>
+                <a {...linkProps(item)} className="relative px-3 py-2 text-[15px] font-semibold transition-colors after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:bg-[#EC2424] after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-200" style={{ color: 'var(--text-primary)' }}>
+                  {item.label}
+                </a>
+              </li>
+            )}
+          </ul>
+
+          <div className="ml-auto flex items-center gap-2">
+            <button onClick={toggleTheme} className="w-10 h-10 inline-flex items-center justify-center rounded-sm transition-colors hover:bg-[var(--card-bg-hover)]" aria-label={theme === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'} style={{ color: 'var(--text-primary)' }}>
+              {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+            </button>
+            <a href="/solicitar" onClick={(e) => {e.preventDefault();goToRoute('/solicitar');}} className="btn-primary btn-sm hidden md:inline-flex">
+              Solicitar servicio
+            </a>
+            <button onClick={() => setOpen(!open)} className="xl:hidden w-10 h-10 inline-flex items-center justify-center rounded-sm" style={{ color: 'var(--text-primary)' }} aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open}>
+              {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
       </nav>
 
-      {/* MOBILE MENU OVERLAY */}
-      <div
-        className={`fixed inset-0 z-40 xl:hidden transition-all duration-300 ${mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}>
-        
-        <div
-          className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-          onClick={() => setMobileMenuOpen(false)} />
-        
-
-        <div
-          className="absolute top-20 sm:top-28 right-0 w-full sm:w-80 h-[calc(100vh-5rem)] sm:h-[calc(100vh-7rem)] border-l-2 border-[#FCEE02] overflow-y-auto transition-transform duration-300 sm:rounded-bl-2xl"
-          style={{
-            backgroundColor: 'var(--bg-primary)',
-            transform: mobileMenuOpen ? 'translateX(0)' : 'translateX(100%)'
-          }}>
-          
-          <div className="p-6 space-y-2">
-            {allNavItems.map((item, index) =>
-            <a
-              key={item.id}
-              href={item.type === 'scroll' ? `/#${item.id}` : (item as any).route}
-              onClick={(e) => {
-                e.preventDefault();
-                item.type === 'scroll' ?
-                scrollToSection(item.id) :
-                goToRoute((item as any).route);
-              }}
-              className="block w-full text-left px-4 py-4 font-bold uppercase tracking-widest text-base border-b transition-all duration-200 hover:pl-6 hover:text-[#FCEE02] rounded-lg"
-              style={{
-                color: 'var(--text-primary)',
-                borderColor: 'var(--border-color)',
-                opacity: mobileMenuOpen ? 1 : 0,
-                transform: mobileMenuOpen ?
-                'translateX(0)' :
-                'translateX(20px)',
-                transition: `all 0.3s ease ${index * 0.05 + 0.1}s`
-              }}>
-              
-                {item.type === 'scroll' ? item.label : (item as any).label}
-              </a>
+      {/* Menú en celular y tableta */}
+      <div className={`xl:hidden fixed inset-x-0 bottom-0 top-16 md:top-[100px] lg:top-[116px] transition-opacity duration-200 ${open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`} style={{ backgroundColor: 'var(--bg-primary)' }}>
+        <div className="wrap h-full flex flex-col pt-2 pb-28 overflow-y-auto">
+          <ul>
+            {NAV.map((item) =>
+            <li key={item.label} className="border-b rule">
+                <a {...linkProps(item)} className="flex items-center justify-between py-4 text-xl font-bold tracking-[-0.01em]" style={{ color: 'var(--text-primary)' }}>
+                  {item.label}
+                  <ArrowRight className="w-5 h-5 opacity-40" />
+                </a>
+              </li>
             )}
-
-            <a
-              href="/solicitar"
-              onClick={(e) => {
-                e.preventDefault();
-                goToRoute('/solicitar');
-              }}
-              className="block w-full mt-6 px-6 py-4 text-white font-black uppercase tracking-wider text-center rounded-xl"
-              style={{
-                backgroundColor: '#EC2424',
-                opacity: mobileMenuOpen ? 1 : 0,
-                transition: 'all 0.3s ease 0.4s'
-              }}>
-              
-              Solicitar Servicio
+          </ul>
+          <a href="/solicitar" onClick={(e) => {e.preventDefault();goToRoute('/solicitar');}} className="btn-primary mt-8 w-full">Solicitar servicio</a>
+          <div className="mt-8 grid grid-cols-2 gap-px rule border" style={{ backgroundColor: 'var(--border-color)' }}>
+            <div className="p-4" style={{ backgroundColor: 'var(--bg-primary)' }}>
+              <p className="t-small">GLP esta semana</p>
+              <p className="mt-1 text-lg font-bold tabular-nums" style={{ color: 'var(--text-primary)' }}>RD$ {glp.price}</p>
+            </div>
+            <a href="tel:+18092472104" className="p-4" style={{ backgroundColor: 'var(--bg-primary)' }}>
+              <p className="t-small">Llámanos</p>
+              <p className="mt-1 text-lg font-bold" style={{ color: 'var(--text-primary)' }}>809-247-2104</p>
             </a>
           </div>
         </div>
       </div>
-    </>);
+    </header>);
 
 }
 function HomePage() {
   return (
-    <main className="pt-20 sm:pt-28">
-      <DeliveryBar />
+    <main className="pt-16 md:pt-[100px] lg:pt-[116px]">
       <section id="nosotros">
         <HeroSection />
       </section>
@@ -313,11 +190,11 @@ function HomePage() {
         <DeliverySection />
       </section>
 
+      <StatsGrid />
+
       <section id="credito">
         <CreditBanner />
       </section>
-
-      <StatsGrid />
 
       <section id="servicios">
         <ServicesSection />
@@ -380,7 +257,7 @@ export function App() {
         </Routes>
         <WhatsAppButton />
         <MobileActionBar />
-        <div className="h-[76px] lg:hidden" style={{ backgroundColor: '#251F1F' }} aria-hidden="true" />
+        <div className="h-[72px] lg:hidden" style={{ backgroundColor: '#1C1717' }} aria-hidden="true" />
       </div>
     </>);
 

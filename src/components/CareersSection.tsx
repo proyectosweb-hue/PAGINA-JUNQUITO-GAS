@@ -27,14 +27,9 @@ const positions = [
 'Chofer',
 'Otro'];
 
-const ACCENT = '#FB900D';
-const inputStyle = {
-  backgroundColor: 'var(--input-bg)',
-  borderColor: 'var(--border-color)',
-  color: 'var(--text-primary)'
-};
-const inputClass =
-'w-full px-4 py-3 border focus:outline-none focus:border-[#FB900D] focus:ring-2 focus:ring-[#FB900D]/25 transition-all rounded-xl';
+const ACCENT = 'var(--text-muted)';
+const inputStyle = {};
+const inputClass = 'field';
 export function CareersSection() {
   const [formData, setFormData] = useState({
     nombre: '',
@@ -94,63 +89,43 @@ export function CareersSection() {
     if (nextRef.current) nextRef.current.value = `${window.location.origin}/?cv=enviado#carreras`;
     setSending(true);
   };
-  const labelClass =
-  'text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2';
+  const labelClass = 'field-label';
   return (
-    <section
-      className="relative py-14 sm:py-28 transition-colors duration-300"
-      style={{
-        backgroundColor: DARK
-      }}>
-      <BlurBg src="/equipo-junquito.webp" position="50% 40%" />
-      
-      <div className="relative z-10 container mx-auto px-6 md:px-12 max-w-screen-2xl">
-        <AnimateOnScroll>
-          <div style={ON_DARK}>
-          <SectionHeading
-            kicker="Únete al equipo"
-            title="Trabaja con"
-            accent="nosotros"
-            description="Buscamos talento comprometido con la excelencia y el servicio. Envíanos tu CV y forma parte de la familia Junquito Gas." />
+    <section className="section" style={{ backgroundColor: 'var(--bg-secondary)' }}>
+      <div className="wrap">
+        <div className="grid lg:grid-cols-[5fr_7fr] gap-12 lg:gap-16 items-start">
+          <div>
+            <p className="eyebrow">Empleos</p>
+            <h2 className="t-h2 mt-4" style={{ color: 'var(--text-primary)' }}>Trabaja con nosotros</h2>
+            <p className="t-lead mt-4 max-w-[460px]">
+              Buscamos talento comprometido con la excelencia y el servicio. Envíanos tu CV y forma parte de la familia Junquito Gas.
+            </p>
+            <figure className="mt-8">
+              <img
+                src="/equipo-junquito.webp"
+                alt="Equipo de Junquito Gas en la estación Herradura Gas"
+                width={1080}
+                height={1350}
+                loading="lazy"
+                className="w-full aspect-[4/3] object-cover object-[50%_55%] rounded-md" />
+              <figcaption className="t-small mt-2">Equipo de Herradura Gas, Santiago</figcaption>
+            </figure>
+            <dl className="mt-8 grid grid-cols-2 border-t rule">
+              {[['Áreas', 'Estaciones, transporte y oficina'], ['Puestos', 'Operadores, técnicos, choferes y administrativos']].map(([k, v]) =>
+              <div key={k} className="pt-4 pr-4">
+                  <dt className="t-small">{k}</dt>
+                  <dd className="mt-1 text-[15px] font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>{v}</dd>
+                </div>
+              )}
+            </dl>
           </div>
-        </AnimateOnScroll>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[5fr_7fr] gap-6 lg:gap-8 items-stretch">
-          <AnimateOnScroll direction="left" className="h-full">
-            <div className="h-full rounded-2xl overflow-hidden flex flex-col" style={{ backgroundColor: DARK }}>
-              <div className="relative flex-1 min-h-[320px]">
-                <img
-                  src="/equipo-junquito.webp"
-                  alt="Equipo de Junquito Gas en la estación Herradura Gas"
-                  width={1080}
-                  height={1350}
-                  loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover object-[50%_60%]" />
-                
-              </div>
-              <div className="relative p-6 sm:p-7 text-white">
-                <span className="absolute inset-x-0 top-0 h-1" style={{ backgroundColor: YELLOW }} />
-                <p className="text-xl sm:text-2xl font-black leading-tight">Forma parte de nuestra familia</p>
-                <p className="mt-2 text-sm text-white/70">
-                  Operadores, técnicos, choferes y personal administrativo en nuestras estaciones.
-                </p>
-              </div>
-            </div>
-          </AnimateOnScroll>
-
-          <AnimateOnScroll direction="up" className="h-full">
-            <div
-              className="h-full rounded-2xl p-7 sm:p-9 border"
-              style={{
-                backgroundColor: 'var(--card-bg)',
-                borderColor: 'var(--border-color)'
-              }}>
-              
-
+          <div className="surface p-6 sm:p-8 lg:p-10">
+              <h3 className="t-h3 mb-6" style={{ color: 'var(--text-primary)' }}>Envía tu solicitud</h3>
               {sent ?
               <div className="h-full flex flex-col items-center justify-center text-center py-10">
                   <CheckCircle className="w-14 h-14 text-[#16A34A]" />
-                  <p className="mt-4 text-2xl font-black" style={{ color: 'var(--text-primary)' }}>¡Recibimos tu solicitud!</p>
+                  <p className="mt-4 t-h3" style={{ color: 'var(--text-primary)' }}>Recibimos tu solicitud</p>
                   <p className="mt-2 max-w-sm" style={{ color: 'var(--text-secondary)' }}>
                     Gracias por tu interés en Junquito Gas. Nuestro equipo de Recursos Humanos revisará tu CV y te contactará si tu perfil encaja con una vacante.
                   </p>
@@ -160,14 +135,14 @@ export function CareersSection() {
                 method="POST"
                 encType="multipart/form-data"
                 onSubmit={handleSubmit}
-                className="space-y-6">
+                className="space-y-5">
                 <input type="hidden" name="_subject" value={`Solicitud de empleo: ${formData.posicion || 'General'} - ${formData.nombre}`} />
                 <input type="hidden" name="_cc" value={CC_EMAILS.join(',')} />
                 <input type="hidden" name="_template" value="table" />
                 <input type="hidden" name="_next" ref={nextRef} defaultValue="https://junquitogas.com/?cv=enviado#carreras" />
                 <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
                     <label
                       htmlFor="nombre"
                       className={labelClass}
@@ -175,13 +150,7 @@ export function CareersSection() {
                         color: 'var(--text-primary)'
                       }}>
                       
-                      <User
-                        className="w-4 h-4"
-                        style={{
-                          color: ACCENT
-                        }} />
-                      
-                      Nombre Completo *
+                      Nombre completo *
                     </label>
                     <input
                       type="text"
@@ -195,7 +164,7 @@ export function CareersSection() {
                       placeholder="Ej. Juan Pérez" />
                     
                   </div>
-                  <div className="space-y-2">
+                  <div>
                     <label
                       htmlFor="email"
                       className={labelClass}
@@ -203,13 +172,7 @@ export function CareersSection() {
                         color: 'var(--text-primary)'
                       }}>
                       
-                      <Mail
-                        className="w-4 h-4"
-                        style={{
-                          color: ACCENT
-                        }} />
-                      
-                      Correo Electrónico *
+                      Correo electrónico *
                     </label>
                     <input
                       type="email"
@@ -225,20 +188,14 @@ export function CareersSection() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
                     <label
                       htmlFor="telefono"
                       className={labelClass}
                       style={{
                         color: 'var(--text-primary)'
                       }}>
-                      
-                      <Phone
-                        className="w-4 h-4"
-                        style={{
-                          color: ACCENT
-                        }} />
                       
                       Teléfono *
                     </label>
@@ -258,7 +215,7 @@ export function CareersSection() {
                       placeholder="(809) 000-0000" />
                     
                   </div>
-                  <div className="space-y-2">
+                  <div>
                     <label
                       htmlFor="posicion"
                       className={labelClass}
@@ -266,13 +223,7 @@ export function CareersSection() {
                         color: 'var(--text-primary)'
                       }}>
                       
-                      <Briefcase
-                        className="w-4 h-4"
-                        style={{
-                          color: ACCENT
-                        }} />
-                      
-                      Posición Deseada *
+                      Posición deseada *
                     </label>
                     <select
                       id="posicion"
@@ -295,7 +246,7 @@ export function CareersSection() {
                   </div>
                 </div>
 
-                <div className="space-y-2">
+                <div>
                   <label
                     htmlFor="mensaje"
                     className={labelClass}
@@ -303,13 +254,7 @@ export function CareersSection() {
                       color: 'var(--text-primary)'
                     }}>
                     
-                    <MessageSquare
-                      className="w-4 h-4"
-                      style={{
-                        color: ACCENT
-                      }} />
-                    
-                    Mensaje / Carta de Presentación
+                    Mensaje o carta de presentación
                   </label>
                   <textarea
                     id="mensaje"
@@ -323,14 +268,13 @@ export function CareersSection() {
                   
                 </div>
 
-                <div className="space-y-2">
+                <div>
                   <label htmlFor="cv" className={labelClass} style={{ color: 'var(--text-primary)' }}>
-                    <Paperclip className="w-4 h-4" style={{ color: ACCENT }} />
-                    Tu CV / hoja de vida *
+                    Tu CV u hoja de vida *
                   </label>
                   <label
                     htmlFor="cv"
-                    className="flex items-center gap-3 rounded-xl border-2 border-dashed px-4 py-4 cursor-pointer transition-colors hover:border-[#FB900D]"
+                    className="flex items-center gap-3 rounded-sm border border-dashed px-4 py-4 cursor-pointer transition-colors hover:border-[var(--text-primary)]"
                     style={{ borderColor: 'var(--border-color-strong)', backgroundColor: 'var(--input-bg)' }}>
                     <FileText className="w-6 h-6 flex-shrink-0" style={{ color: ACCENT }} />
                     <span className="min-w-0 flex-1">
@@ -357,16 +301,9 @@ export function CareersSection() {
                 }
 
                 <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={sending}
-                    className="w-full sm:w-auto px-8 py-4 text-white font-black uppercase tracking-wider rounded-xl flex items-center justify-center gap-3 group transition-transform duration-300 hover:-translate-y-0.5 disabled:opacity-70"
-                    style={{
-                      backgroundColor: RED,
-                      boxShadow: '0 16px 32px -14px rgba(236,36,36,0.8)'
-                    }}>
+                  <button type="submit" disabled={sending} className="btn-primary w-full sm:w-auto">
                     {sending ? 'Enviando…' : 'Enviar solicitud'}
-                    <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                    <Send className="w-4 h-4" />
                   </button>
                   <p className="mt-4 text-xs" style={{ color: 'var(--text-muted)' }}>
                     Al enviar, se te pedirá confirmar que no eres un robot. Tus datos se usan solo para evaluar tu candidatura. Ver la <a href="/privacidad" target="_blank" className="underline underline-offset-2">Política de privacidad</a>.
@@ -374,8 +311,7 @@ export function CareersSection() {
                 </div>
               </form>
               }
-            </div>
-          </AnimateOnScroll>
+          </div>
         </div>
       </div>
     </section>);

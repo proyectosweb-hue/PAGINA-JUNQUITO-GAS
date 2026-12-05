@@ -1,4 +1,5 @@
 /* URL IMPORTS (SUCH AS FONT IMPORTS) SHOULD BE KEPT ABOVE TAILWIND IMPORTS - DO NOT DELETE THIS COMMENT */
+@import '@fontsource-variable/manrope/wght.css';
 
 /* PLEASE NOTE: THESE TAILWIND IMPORTS SHOULD NEVER BE DELETED - DO NOT DELETE THIS COMMENT */
 @import 'tailwindcss/base';
@@ -16,53 +17,57 @@
     --color-red: #EC2424;
     /* Light Mode (Default) */
     --bg-primary: #FFFFFF;
-    --bg-secondary: #F9FAFB;
-    --bg-tertiary: #F3F4F6;
+    --bg-secondary: #F6F3EF;
+    --bg-tertiary: #EFEAE4;
     --bg-nav: rgba(255, 255, 255, 0.95);
-    --text-primary: #111827;
-    --text-secondary: #4B5563;
-    --text-muted: #6B7280;
+    --text-primary: #251F1F;
+    --text-secondary: #4A403B;
+    --text-muted: #6B5E57;
     /* Readable yellow for text on light backgrounds — darker for better contrast */
     --accent-yellow-text: #7A6600;
     --accent-yellow-bg: #FCEE02;
-    --border-color: #E5E7EB;
-    --border-color-strong: #D1D5DB;
+    --border-color: #E6E0DA;
+    --border-color-strong: #CFC7C2;
     --input-bg: #FFFFFF;
     --card-bg: #FFFFFF;
-    --card-bg-hover: #F9FAFB;
+    --card-bg-hover: #F8F6F3;
     --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
     --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
     --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
     --dropdown-bg: #FFFFFF;
-    --dropdown-hover: #F3F4F6;
+    --dropdown-hover: #F2EEEA;
   }
   [data-theme='dark'] {
-    --panel-dark: #3A3131;
-    --bg-primary: #251F1F;
-    --bg-secondary: #2A2424;
-    --bg-tertiary: #332D2D;
+    --panel-dark: #2E2726;
+    --bg-primary: #1C1717;
+    --bg-secondary: #231D1D;
+    --bg-tertiary: #2B2423;
     --bg-nav: rgba(37, 31, 31, 0.95);
-    --text-primary: #FFFFFF;
-    --text-secondary: #9CA3AF;
-    --text-muted: #6B7280;
+    --text-primary: #F5F1ED;
+    --text-secondary: #C9BFB8;
+    --text-muted: #9A8F88;
     /* Yellow is readable on dark backgrounds */
     --accent-yellow-text: #FCEE02;
     --accent-yellow-bg: #FCEE02;
-    --border-color: #332D2D;
-    --border-color-strong: #443D3D;
-    --input-bg: #251F1F;
-    --card-bg: #2A2424;
-    --card-bg-hover: #2D2727;
+    --border-color: #3A3131;
+    --border-color-strong: #4A403B;
+    --input-bg: #1C1717;
+    --card-bg: #231D1D;
+    --card-bg-hover: #2B2423;
     --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
     --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
     --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
-    --dropdown-bg: #2A2424;
-    --dropdown-hover: #332D2D;
+    --dropdown-bg: #231D1D;
+    --dropdown-hover: #2B2423;
   }
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    font-family: theme('fontFamily.sans');
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: 'ss01', 'cv01';
   }
   html {
     scroll-behavior: smooth;
@@ -77,4 +82,58 @@
   [id] {
     scroll-margin-top: 7rem;
   }
+}
+
+/* ============================================================
+   Sistema de diseño Junquito Gas
+   Escala tipográfica, botones (3 niveles), campos y etiquetas.
+   Espaciado en múltiplos de 4/8 px; radios pequeños; sin degradados ni brillos.
+   ============================================================ */
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10; }
+  .section { @apply py-16 sm:py-20 lg:py-24; }
+
+  .eyebrow { @apply inline-flex items-center gap-3 text-[13px] font-semibold tracking-[0.08em] uppercase; color: var(--text-muted); }
+  .eyebrow::before { content: ''; width: 20px; height: 2px; background: #EC2424; display: inline-block; }
+  .on-dark .eyebrow { color: rgba(255,255,255,0.7); }
+  .on-dark .eyebrow::before { background: #FCEE02; }
+
+  .t-display { @apply text-[40px] leading-[1.04] sm:text-[56px] lg:text-[64px] font-extrabold tracking-[-0.035em]; }
+  .t-h1 { @apply text-[34px] leading-[1.1] sm:text-[44px] lg:text-[48px] font-extrabold tracking-[-0.03em]; }
+  .t-h2 { @apply text-[30px] leading-[1.12] sm:text-[36px] lg:text-[40px] font-extrabold tracking-[-0.025em]; }
+  .t-h3 { @apply text-[20px] leading-[1.25] sm:text-[22px] font-bold tracking-[-0.015em]; }
+  .t-lead { @apply text-[17px] leading-[1.6] sm:text-[19px]; color: var(--text-secondary); }
+  .t-body { @apply text-[15px] leading-[1.65] sm:text-base; color: var(--text-secondary); }
+  .t-small { @apply text-[13px] leading-[1.5]; color: var(--text-muted); }
+
+  .btn { @apply inline-flex items-center justify-center gap-2 h-12 px-6 rounded-sm text-[15px] font-bold tracking-[-0.005em] whitespace-nowrap select-none transition-[background-color,border-color,color,box-shadow,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#FB900D] disabled:opacity-50 disabled:pointer-events-none; }
+  .btn-sm { @apply h-10 px-4 text-sm; }
+  .btn-primary { @apply btn bg-[#EC2424] text-white hover:bg-[#D11B1B] active:bg-[#B91616]; }
+  .btn-dark { @apply btn bg-[#251F1F] text-white hover:bg-black; }
+  .btn-secondary { @apply btn border; border-color: var(--border-color-strong); color: var(--text-primary); background: transparent; }
+  .btn-secondary:hover { background: var(--card-bg-hover); border-color: var(--text-primary); }
+  .on-dark .btn-secondary { border-color: rgba(255,255,255,0.4); color: #fff; }
+  .on-dark .btn-secondary:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+  .btn-wa { @apply btn bg-[#1FAF54] text-white hover:bg-[#188F44]; }
+  .link-arrow { @apply inline-flex items-center gap-1.5 text-[15px] font-bold underline-offset-4 decoration-2 hover:underline transition-colors duration-200; color: var(--text-primary); }
+  .link-arrow svg { @apply transition-transform duration-200; }
+  .link-arrow:hover svg { transform: translateX(3px); }
+
+  .field-label { @apply block text-sm font-semibold mb-2; color: var(--text-primary); }
+  .field-hint { @apply mt-1.5 text-[13px]; color: var(--text-muted); }
+  .field { @apply w-full h-12 px-4 rounded-sm border text-base transition-[border-color,box-shadow] duration-150 outline-none; background: var(--input-bg); border-color: var(--border-color-strong); color: var(--text-primary); }
+  textarea.field { @apply h-auto py-3; }
+  .field::placeholder { color: var(--text-muted); opacity: .8; }
+  .field:hover { border-color: var(--text-muted); }
+  .field:focus { border-color: #251F1F; box-shadow: 0 0 0 1px #251F1F; }
+  [data-theme='dark'] .field:focus { border-color: #FCEE02; box-shadow: 0 0 0 1px #FCEE02; }
+  .field:disabled { @apply opacity-60 cursor-not-allowed; }
+  .field[aria-invalid='true'], .field:user-invalid { border-color: #EC2424; box-shadow: 0 0 0 1px #EC2424; }
+
+  .rule { border-color: var(--border-color); }
+  .surface { background: var(--card-bg); border: 1px solid var(--border-color); @apply rounded-md; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
