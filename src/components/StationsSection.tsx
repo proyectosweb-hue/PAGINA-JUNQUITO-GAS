@@ -26,6 +26,8 @@ export const stations: Station[] = [
 {
   name: 'Baitoa Gas',
   location: 'Santiago',
+  address: 'Carretera Baitoa km 5, Baitoa, Santiago',
+  hours: [{ days: 'Todos los días', open: '06:00', close: '20:00' }],
   mapsUrl:
   'https://www.google.com/maps/search/?api=1&query=Baitoa+Gas+Santiago+RD'
 },
@@ -50,6 +52,8 @@ export const stations: Station[] = [
 {
   name: 'Junquito Gas',
   location: 'Valverde Mao',
+  address: 'Carretera Mao - Esperanza, Mao, Valverde',
+  hours: [{ days: 'Todos los días', open: '05:30', close: '18:00' }],
   mapsUrl:
   'https://www.google.com/maps/search/?api=1&query=Junquito+Gas+Mao+RD'
 },
@@ -74,6 +78,8 @@ export const stations: Station[] = [
 {
   name: 'Estación El Puente',
   location: 'Santiago - Plaza Jardines Bella Vista',
+  address: 'Plaza Jardines de Bella Vista, Av. Antonio Guzmán Fernández, Santiago',
+  hours: [{ days: 'Todos los días', open: '06:00', close: '23:00' }],
   mapsUrl: 'https://maps.app.goo.gl/WA1ZwSVmuasLcXxb8'
 }];
 
